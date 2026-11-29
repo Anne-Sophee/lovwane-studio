@@ -25,7 +25,7 @@ const TXT = {
 fr:{
   'bv.aria':"Bienvenue", 'bv.titre':"Bienvenue<br>dans votre studio vocal",
   'aria.parametres':"Paramètres",
-  'nav.accueil':"Accueil", 'nav.training':"Échauffement", 'nav.exercices':"Exercices", 'nav.karaoke':"Karaoké", 'nav.suivi':"Suivi",
+  'nav.accueil':"Accueil", 'nav.echauffement':"Échauffement", 'nav.exercices':"Exercices", 'nav.karaoke':"Karaoké", 'nav.suivi':"Suivi",
   'acc.bonjour':"Bonjour Anne-Sophie&nbsp;!", 'acc.commencer':"🌬️ Commencer mon échauffement",
   'acc.conseil':"Conseil du jour", 'acc.source':"Source :", 'acc.autreConseil':"Un autre conseil", 'acc.nouvelOnglet':"s'ouvre dans un nouvel onglet",
   'acc.semaine':"Ma semaine", 'acc.seances7':"séances (7 jours)", 'acc.minutes':"minutes chantées",
@@ -103,7 +103,7 @@ fr:{
   'r.1':"😣 Difficile", 'r.2':"🙁 Moyenne", 'r.3':"😐 Correcte", 'r.4':"🙂 Bonne", 'r.5':"😍 Excellente",
   'sv.placeholder':"Ce que j'ai travaillé, ce qui était facile ou difficile…", 'sv.ajouter':"Ajouter au journal",
   'sv.choisir':"Choisissez un ressenti ou écrivez une note", 'sv.ajoute':"Ajouté à votre journal 💜",
-  'sv.histo':"Historique", 'sv.training': v => "🌬️ Échauffement · "+v.n+" min", 'sv.interrompu':" · interrompu", 'sv.note':"Note",
+  'sv.histo':"Historique", 'sv.echauffement': v => "🌬️ Échauffement · "+v.n+" min", 'sv.interrompu':" · interrompu", 'sv.note':"Note",
   'sv.vide':"Votre historique apparaîtra ici après votre premier échauffement ou votre première note.",
   'sv.supprAria':"Supprimer", 'sv.confirmSuppr':"Supprimer cet élément ?",
 
@@ -134,7 +134,7 @@ fr:{
 en:{
   'bv.aria':"Welcome", 'bv.titre':"Welcome<br>to your vocal studio",
   'aria.parametres':"Settings",
-  'nav.accueil':"Home", 'nav.training':"Warm-up", 'nav.exercices':"Exercises", 'nav.karaoke':"Karaoke", 'nav.suivi':"Progress",
+  'nav.accueil':"Home", 'nav.echauffement':"Warm-up", 'nav.exercices':"Exercises", 'nav.karaoke':"Karaoke", 'nav.suivi':"Progress",
   'acc.bonjour':"Hello Anne-Sophie!", 'acc.commencer':"🌬️ Start my warm-up",
   'acc.conseil':"Tip of the day", 'acc.source':"Source:", 'acc.autreConseil':"Another tip", 'acc.nouvelOnglet':"opens in a new tab",
   'acc.semaine':"My week", 'acc.seances7':"sessions (7 days)", 'acc.minutes':"minutes sung",
@@ -212,7 +212,7 @@ en:{
   'r.1':"😣 Hard", 'r.2':"🙁 So-so", 'r.3':"😐 OK", 'r.4':"🙂 Good", 'r.5':"😍 Excellent",
   'sv.placeholder':"What I worked on, what felt easy or hard…", 'sv.ajouter':"Add to journal",
   'sv.choisir':"Pick a feeling or write a note", 'sv.ajoute':"Added to your journal 💜",
-  'sv.histo':"History", 'sv.training': v => "🌬️ Warm-up · "+v.n+" min", 'sv.interrompu':" · interrupted", 'sv.note':"Note",
+  'sv.histo':"History", 'sv.echauffement': v => "🌬️ Warm-up · "+v.n+" min", 'sv.interrompu':" · interrupted", 'sv.note':"Note",
   'sv.vide':"Your history will appear here after your first warm-up or your first note.",
   'sv.supprAria':"Delete", 'sv.confirmSuppr':"Delete this item?",
 
