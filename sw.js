@@ -11,7 +11,7 @@ const FILES = [
   "./audio.js",
   "./training.js",
   "./karaoke.js",
-  "./apps.js",
+  "./app.js",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
