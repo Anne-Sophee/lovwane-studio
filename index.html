@@ -103,6 +103,17 @@ nav.barre{position:fixed;bottom:0;left:0;right:0;background:var(--blanc);border-
 .carte.section .objectif{background:var(--ivoire);border:1px solid var(--ivoire-fonce)}
 .section-titre{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:600;line-height:1.25;letter-spacing:normal;text-transform:none;color:#7b3f81;margin:0 4px 14px}
 .citation{border-left:3px solid var(--rose);padding:2px 0 2px 18px;margin:0 4px;font-family:"Noto Serif",Georgia,serif;font-style:italic;font-size:1.06rem;line-height:1.65;color:var(--ardoise)}
+
+/* Conseil du jour : source cliquable */
+.conseil-pied{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--ivoire-fonce)}
+.source-lien{display:inline-flex;align-items:flex-start;gap:6px;min-width:0;font-size:.82rem;line-height:1.4;color:var(--mauve-fonce);text-decoration:none;overflow-wrap:anywhere}
+.source-lien span{border-bottom:1px solid var(--mauve-clair);transition:border-color .2s,color .2s}
+.source-lien:hover span,.source-lien:focus-visible span{color:#7b3f81;border-color:#7b3f81}
+.source-lien:focus-visible{outline:2px solid var(--mauve-clair);outline-offset:3px;border-radius:4px}
+.source-lien svg{flex:none;width:14px;height:14px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.conseil-autre{flex:none;margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--mauve-clair);background:var(--blanc);color:var(--mauve-fonce);font-size:1.05rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.conseil-autre:active{background:var(--mauve-voile)}
+
 .semaine{display:flex;background:var(--blanc);border-radius:var(--rayon);box-shadow:var(--ombre);padding:22px 6px;border:1px solid rgba(122,106,136,.08)}
 .semaine>div{flex:1;text-align:center;padding:0 6px}
 .semaine>div+div{border-left:1px solid var(--ivoire-fonce)}
@@ -259,6 +270,8 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 .infos li span:last-child{font-weight:600;color:var(--ardoise);text-align:right}
 .pa-derniere{margin:10px 0 14px}
 .btn-danger{background:#f7e4e8;color:#9b3d4f}
+.langues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.langues .puce{text-align:center;padding:12px 10px;font-size:1rem}
 
 /* Message temporaire */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ardoise);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center}
@@ -267,9 +280,9 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 </head>
 <body>
 
-<div id="bienvenue" role="status" aria-label="Bienvenue">
+<div id="bienvenue" role="status" aria-label="Bienvenue" data-i18n-attr="aria-label:bv.aria">
   <img src="icon.svg" alt="">
-  <h1>Bienvenue<br>dans votre studio vocal</h1>
+  <h1 data-i18n-html="bv.titre">Bienvenue<br>dans votre studio vocal</h1>
   <div class="bv-onde"><span></span><span></span><span></span><span></span><span></span></div>
   <p>Lovwane Studio</p>
 </div>
@@ -277,7 +290,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 <header class="entete">
   <img src="icon.svg" alt="">
   <div class="marque">Lovwane <span>Studio</span></div>
-  <button class="reglages" data-aller="parametres" aria-label="Paramètres">
+  <button class="reglages" data-aller="parametres" aria-label="Paramètres" data-i18n-attr="aria-label:aria.parametres">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
   </button>
 </header>
@@ -287,38 +300,42 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 <!-- ============ ACCUEIL ============ -->
 <section class="page active" id="accueil">
   <div class="carte hero hero-accueil">
-    <h1>Bonjour Anne-Sophie&nbsp;!</h1>
+    <h1 data-i18n-html="acc.bonjour">Bonjour Anne-Sophie&nbsp;!</h1>
     <div class="date" id="date-jour"></div>
-    <button class="btn btn-blanc" data-aller="echauffement">🌬️ Commencer mon échauffement</button>
+    <button class="btn btn-blanc" data-aller="echauffement" data-i18n="acc.commencer">🌬️ Commencer mon échauffement</button>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Conseil du jour</h2>
+    <h2 class="section-titre" data-i18n="acc.conseil">Conseil du jour</h2>
     <p class="citation" id="conseil-jour"></p>
+    <div class="conseil-pied">
+      <a class="source-lien cache" id="conseil-source" target="_blank" rel="noopener noreferrer"></a>
+      <button class="conseil-autre" id="conseil-autre" aria-label="Un autre conseil" title="Un autre conseil" data-i18n-attr="aria-label:acc.autreConseil;title:acc.autreConseil">↻</button>
+    </div>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Ma semaine</h2>
+    <h2 class="section-titre" data-i18n="acc.semaine">Ma semaine</h2>
     <div class="stats">
-      <div class="stat"><b id="acc-seances">0</b><small>séances (7 jours)</small></div>
-      <div class="stat"><b id="acc-minutes">0</b><small>minutes chantées</small></div>
-      <div class="stat"><b id="acc-serie">0</b><small>jours d'affilée</small></div>
-      <div class="stat"><b id="acc-tenue">–</b><small>meilleure note tenue</small></div>
+      <div class="stat"><b id="acc-seances">0</b><small data-i18n="acc.seances7">séances (7 jours)</small></div>
+      <div class="stat"><b id="acc-minutes">0</b><small data-i18n="acc.minutes">minutes chantées</small></div>
+      <div class="stat"><b id="acc-serie">0</b><small data-i18n="stat.serie">jours d'affilée</small></div>
+      <div class="stat"><b id="acc-tenue">–</b><small data-i18n="stat.tenue">meilleure note tenue</small></div>
     </div>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Accès rapide</h2>
+    <h2 class="section-titre" data-i18n="acc.acces">Accès rapide</h2>
     <div class="grille">
-      <button class="tuile" data-aller="exercices"><span class="ico">🎵</span><b>Exercices</b><small>Piano et chrono</small></button>
-      <button class="tuile" data-aller="karaoke"><span class="ico">🎤</span><b>Karaoké</b><small>M'enregistrer</small></button>
-      <button class="tuile" data-aller="suivi"><span class="ico">📖</span><b>Journal</b><small>Mon ressenti</small></button>
-      <button class="tuile" data-aller="suivi"><span class="ico">📈</span><b>Progrès</b><small>Mes statistiques</small></button>
+      <button class="tuile" data-aller="exercices"><span class="ico">🎵</span><b data-i18n="tuile.exercices">Exercices</b><small data-i18n="tuile.exercicesSub">Piano et chrono</small></button>
+      <button class="tuile" data-aller="karaoke"><span class="ico">🎤</span><b data-i18n="tuile.karaoke">Karaoké</b><small data-i18n="tuile.karaokeSub">M'enregistrer</small></button>
+      <button class="tuile" data-aller="suivi"><span class="ico">📖</span><b data-i18n="tuile.journal">Journal</b><small data-i18n="tuile.journalSub">Mon ressenti</small></button>
+      <button class="tuile" data-aller="suivi"><span class="ico">📈</span><b data-i18n="tuile.progres">Progrès</b><small data-i18n="tuile.progresSub">Mes statistiques</small></button>
     </div>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Mes objectifs</h2>
+    <h2 class="section-titre" data-i18n="acc.objectifs">Mes objectifs</h2>
     <div class="objectifs">
       <div class="objectif">
         <svg class="vignette" viewBox="0 0 56 56" aria-hidden="true">
@@ -327,7 +344,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
           <path d="M8 30 C13 22 17 22 21 28 S29 36 34 29 S42 25 48 28" fill="none" stroke="#faf7f1" stroke-width="2.6" stroke-linecap="round"/>
           <circle cx="44" cy="15" r="3" fill="#faf7f1" opacity=".9"/>
         </svg>
-        <div><b>I Will Always Love You</b><div class="doux">Notes tenues, souffle et puissance maîtrisée</div></div>
+        <div><b>I Will Always Love You</b><div class="doux" data-i18n="obj.iwal">Notes tenues, souffle et puissance maîtrisée</div></div>
       </div>
       <div class="objectif">
         <svg class="vignette" viewBox="0 0 56 56" aria-hidden="true">
@@ -339,7 +356,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
           <g fill="#d6cce0"><path d="M14 26 l2.5 5 -2.5 5 -2.5-5z"/><path d="M28 28 l3 6 -3 6 -3-6z"/><path d="M42 26 l2.5 5 -2.5 5 -2.5-5z"/></g>
           <circle cx="28" cy="45" r="2.2" fill="#e3b3bd"/>
         </svg>
-        <div><b>Chandelier</b><div class="doux">Bascules poitrine / tête et aigus puissants</div></div>
+        <div><b>Chandelier</b><div class="doux" data-i18n="obj.chandelier">Bascules poitrine / tête et aigus puissants</div></div>
       </div>
       <div class="objectif">
         <svg class="vignette" viewBox="0 0 56 56" aria-hidden="true">
@@ -348,7 +365,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
           <path d="M33 13 A15 15 0 1 0 43 36 A12 12 0 1 1 33 13z" fill="#faf7f1"/>
           <circle cx="16" cy="16" r="1.6" fill="#5e5070"/><circle cx="44" cy="12" r="1.2" fill="#5e5070"/><circle cx="46" cy="22" r="1.8" fill="#e3b3bd"/>
         </svg>
-        <div><b>Voix de tête</b><div class="doux">Un son plus net et une cassure plus douce</div></div>
+        <div><b data-i18n="obj.tete">Voix de tête</b><div class="doux" data-i18n="obj.teteSub">Un son plus net et une cassure plus douce</div></div>
       </div>
     </div>
   </div>
@@ -359,11 +376,11 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 
   <!-- Questionnaire -->
   <div class="vue active" id="ech-config">
-    <h1 class="titre-page">Échauffement vocal</h1>
-    <p class="sous-titre">Choisissez vos préférences, je compose votre séance.</p>
+    <h1 class="titre-page" data-i18n="ech.titre">Échauffement vocal</h1>
+    <p class="sous-titre" data-i18n="ech.sousTitre">Choisissez vos préférences, je compose votre séance.</p>
     <div class="carte">
       <div class="groupe">
-        <h3>⏱️ Durée</h3>
+        <h3 data-i18n="ech.duree">⏱️ Durée</h3>
         <div class="puces" data-nom="duree">
           <button class="puce" data-val="5">5 min</button>
           <button class="puce" data-val="10">10 min</button>
@@ -372,42 +389,42 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
         </div>
       </div>
       <div class="groupe">
-        <h3>🎚️ Style</h3>
+        <h3 data-i18n="ech.style">🎚️ Style</h3>
         <div class="puces" data-nom="style">
-          <button class="puce" data-val="doux">Doux</button>
-          <button class="puce" data-val="progressif">Progressif</button>
-          <button class="puce" data-val="energique">Énergique</button>
+          <button class="puce" data-val="doux" data-i18n="p.doux">Doux</button>
+          <button class="puce" data-val="progressif" data-i18n="p.progressif">Progressif</button>
+          <button class="puce" data-val="energique" data-i18n="p.energique">Énergique</button>
         </div>
       </div>
       <div class="groupe">
-        <h3>💗 État de ma voix aujourd'hui</h3>
+        <h3 data-i18n="ech.etat">💗 État de ma voix aujourd'hui</h3>
         <div class="puces" data-nom="etat">
-          <button class="puce" data-val="fatiguee">Fatiguée</button>
-          <button class="puce" data-val="normale">Normale</button>
-          <button class="puce" data-val="enforme">En forme</button>
-          <button class="puce" data-val="enrouee">Enrouée</button>
+          <button class="puce" data-val="fatiguee" data-i18n="p.fatiguee">Fatiguée</button>
+          <button class="puce" data-val="normale" data-i18n="p.normale">Normale</button>
+          <button class="puce" data-val="enforme" data-i18n="p.enforme">En forme</button>
+          <button class="puce" data-val="enrouee" data-i18n="p.enrouee">Enrouée</button>
         </div>
-        <div class="alerte cache" id="alerte-enrouee">Voix enrouée : la séance sera très douce, sans aigus ni effort. Arrêtez au moindre inconfort. Si l'enrouement dure plus de deux semaines, consultez un médecin ORL.</div>
+        <div class="alerte cache" id="alerte-enrouee" data-i18n="ech.alerteEnrouee">Voix enrouée : la séance sera très douce, sans aigus ni effort. Arrêtez au moindre inconfort. Si l'enrouement dure plus de deux semaines, consultez un médecin ORL.</div>
       </div>
       <div class="groupe">
-        <h3>🎹 Accompagnement</h3>
+        <h3 data-i18n="ech.accomp">🎹 Accompagnement</h3>
         <div class="puces" data-nom="mode">
-          <button class="puce" data-val="ecrit">Instructions écrites</button>
-          <button class="puce" data-val="demo">Démonstrations sonores</button>
-          <button class="puce" data-val="piano">Accompagnement au piano</button>
+          <button class="puce" data-val="ecrit" data-i18n="p.ecrit">Instructions écrites</button>
+          <button class="puce" data-val="demo" data-i18n="p.demo">Démonstrations sonores</button>
+          <button class="puce" data-val="piano" data-i18n="p.piano">Accompagnement au piano</button>
         </div>
       </div>
       <div class="groupe">
-        <h3>🎯 Objectif</h3>
+        <h3 data-i18n="ech.objectif">🎯 Objectif</h3>
         <div class="puces" data-nom="objectif">
-          <button class="puce" data-val="complet">Échauffement complet</button>
-          <button class="puce" data-val="aigus">Aigus</button>
-          <button class="puce" data-val="tete">Voix de tête</button>
-          <button class="puce" data-val="transitions">Transitions</button>
-          <button class="puce" data-val="souffle">Souffle</button>
+          <button class="puce" data-val="complet" data-i18n="p.complet">Échauffement complet</button>
+          <button class="puce" data-val="aigus" data-i18n="p.aigus">Aigus</button>
+          <button class="puce" data-val="tete" data-i18n="p.tete">Voix de tête</button>
+          <button class="puce" data-val="transitions" data-i18n="p.transitions">Transitions</button>
+          <button class="puce" data-val="souffle" data-i18n="p.souffle">Souffle</button>
         </div>
       </div>
-      <button class="btn btn-principal btn-large" id="btn-generer">✨ Créer mon échauffement</button>
+      <button class="btn btn-principal btn-large" id="btn-generer" data-i18n="ech.creer">✨ Créer mon échauffement</button>
     </div>
   </div>
 
@@ -419,10 +436,10 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
     <div class="carte">
       <ol class="programme" id="apercu-liste"></ol>
     </div>
-    <button class="btn btn-principal btn-large" id="btn-commencer">▶ Commencer la séance</button>
+    <button class="btn btn-principal btn-large" id="btn-commencer" data-i18n="ap.commencer">▶ Commencer la séance</button>
     <div class="rangee">
-      <button class="btn btn-secondaire" id="btn-autre">🔄 Une autre version</button>
-      <button class="btn btn-discret" id="btn-modifier">Modifier mes choix</button>
+      <button class="btn btn-secondaire" id="btn-autre" data-i18n="ap.autre">🔄 Une autre version</button>
+      <button class="btn btn-discret" id="btn-modifier" data-i18n="ap.modifier">Modifier mes choix</button>
     </div>
   </div>
 
@@ -441,43 +458,43 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
         <div class="temps"><span id="lec-temps">0:00</span><small id="lec-etat">en cours</small></div>
       </div>
       <div class="controles">
-        <button class="btn btn-secondaire rond" id="lec-prec" aria-label="Précédent">⏮</button>
+        <button class="btn btn-secondaire rond" id="lec-prec" aria-label="Précédent" data-i18n-attr="aria-label:lec.prec">⏮</button>
         <button class="btn btn-principal rond grand" id="lec-pause" aria-label="Pause">⏸</button>
-        <button class="btn btn-secondaire rond" id="lec-suiv" aria-label="Suivant">⏭</button>
+        <button class="btn btn-secondaire rond" id="lec-suiv" aria-label="Suivant" data-i18n-attr="aria-label:lec.suiv">⏭</button>
       </div>
       <ul class="consignes" id="lec-consignes"></ul>
       <div class="zone-son" id="lec-son"></div>
     </div>
-    <button class="btn btn-discret btn-large" id="lec-arreter">Arrêter la séance</button>
+    <button class="btn btn-discret btn-large" id="lec-arreter" data-i18n="lec.arreter">Arrêter la séance</button>
   </div>
 
   <!-- Fin -->
   <div class="vue" id="ech-fin">
     <div class="carte hero" style="text-align:center">
       <div style="font-size:2.5rem">🌸</div>
-      <h1>Bravo Anne-Sophie&nbsp;!</h1>
+      <h1 data-i18n-html="fin.bravo">Bravo Anne-Sophie&nbsp;!</h1>
       <p class="date" id="fin-resume" style="text-transform:none"></p>
-      <div class="conseil">Buvez un peu d'eau, puis notez votre ressenti : c'est ce qui rend vos progrès visibles.</div>
+      <div class="conseil" data-i18n="fin.conseil">Buvez un peu d'eau, puis notez votre ressenti : c'est ce qui rend vos progrès visibles.</div>
     </div>
-    <button class="btn btn-principal btn-large" data-aller="suivi">📖 Écrire dans mon journal</button>
-    <div class="rangee"><button class="btn btn-secondaire" id="fin-nouveau">Nouvel échauffement</button></div>
+    <button class="btn btn-principal btn-large" data-aller="suivi" data-i18n="fin.journal">📖 Écrire dans mon journal</button>
+    <div class="rangee"><button class="btn btn-secondaire" id="fin-nouveau" data-i18n="fin.nouveau">Nouvel échauffement</button></div>
   </div>
 </section>
 
 <!-- ============ EXERCICES ============ -->
 <section class="page" id="exercices">
-  <h1 class="titre-page">Exercices</h1>
-  <p class="sous-titre">Votre boîte à outils vocale.</p>
+  <h1 class="titre-page" data-i18n="ex.titre">Exercices</h1>
+  <p class="sous-titre" data-i18n="ex.sousTitre">Votre boîte à outils vocale.</p>
 
   <div class="carte">
-    <h2>🎹 Donner la note</h2>
-    <p class="doux">Touchez une touche pour entendre la note.</p>
+    <h2 data-i18n="ex.note">🎹 Donner la note</h2>
+    <p class="doux" data-i18n="ex.noteAide">Touchez une touche pour entendre la note.</p>
     <div class="piano" id="piano"></div>
   </div>
 
   <div class="carte">
-    <h2>⏱️ Chrono des notes tenues</h2>
-    <p class="doux">Inspirez, démarrez, tenez une note confortable, arrêtez quand le son faiblit.</p>
+    <h2 data-i18n="ex.chrono">⏱️ Chrono des notes tenues</h2>
+    <p class="doux" data-i18n="ex.chronoAide">Inspirez, démarrez, tenez une note confortable, arrêtez quand le son faiblit.</p>
     <div class="chrono-affiche" id="chrono-affiche">0,0 s</div>
     <button class="btn btn-principal btn-large" id="chrono-btn">Démarrer</button>
     <p class="doux" style="margin-top:12px" id="chrono-infos"></p>
@@ -485,7 +502,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 
   <div class="carte">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h2 style="margin:0">🎧 Bibliothèque sonore</h2>
+      <h2 style="margin:0" data-i18n="ex.biblio">🎧 Bibliothèque sonore</h2>
       <button class="btn btn-discret btn-petit" id="biblio-stop">■ Stop</button>
     </div>
     <div class="puces" id="biblio-filtres" style="margin:12px 0"></div>
@@ -495,37 +512,37 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 
 <!-- ============ KARAOKÉ ============ -->
 <section class="page" id="karaoke">
-  <h1 class="titre-page">Studio karaoké</h1>
-  <p class="sous-titre">Chantez sur votre musique et écoutez-vous.</p>
+  <h1 class="titre-page" data-i18n="k.titre">Studio karaoké</h1>
+  <p class="sous-titre" data-i18n="k.sousTitre">Chantez sur votre musique et écoutez-vous.</p>
 
   <div class="carte">
-    <h2>🎶 Ma musique</h2>
-    <p class="doux">Choisissez un fichier audio de votre téléphone (version karaoké ou originale).</p>
+    <h2 data-i18n="k.musique">🎶 Ma musique</h2>
+    <p class="doux" data-i18n="k.musiqueAide">Choisissez un fichier audio de votre téléphone (version karaoké ou originale).</p>
     <input type="file" id="k-fichier" accept="audio/*" style="margin-top:10px">
     <audio id="k-audio" controls class="cache"></audio>
     <div id="k-vitesse-zone" class="cache" style="margin-top:12px">
-      <div class="doux">Vitesse : <b id="k-vitesse-val">100 %</b> (pour apprendre un passage)</div>
+      <div class="doux"><span data-i18n="k.vitesse">Vitesse :</span> <b id="k-vitesse-val">100 %</b> <span data-i18n="k.vitesseAide">(pour apprendre un passage)</span></div>
       <input type="range" id="k-vitesse" min="70" max="100" step="5" value="100">
     </div>
   </div>
 
   <div class="carte">
-    <h2>🎙️ M'enregistrer</h2>
-    <p class="doux">Avec des écouteurs, seule votre voix est enregistrée. Sans écouteurs, la musique s'entend aussi. Le micro n'est utilisé que pendant l'enregistrement, et vos prises restent sur ce téléphone.</p>
-    <label class="case"><input type="checkbox" id="k-avec" checked> Lancer la musique en même temps</label>
+    <h2 data-i18n="k.rec">🎙️ M'enregistrer</h2>
+    <p class="doux" data-i18n="k.recAide">Avec des écouteurs, seule votre voix est enregistrée. Sans écouteurs, la musique s'entend aussi. Le micro n'est utilisé que pendant l'enregistrement, et vos prises restent sur ce téléphone.</p>
+    <label class="case"><input type="checkbox" id="k-avec" checked> <span data-i18n="k.avec">Lancer la musique en même temps</span></label>
     <button class="btn btn-ardoise btn-large" id="k-rec" style="margin-top:12px">● Démarrer l'enregistrement</button>
     <div id="k-rec-etat" class="doux" style="margin-top:8px"></div>
     <div id="k-attente"></div>
   </div>
 
   <div class="carte">
-    <h2>🎧 Mes enregistrements</h2>
+    <h2 data-i18n="k.mesPrises">🎧 Mes enregistrements</h2>
     <p class="doux" id="k-resume"></p>
     <ul class="prises" id="k-liste"></ul>
   </div>
 
   <div class="carte cache" id="k-comp">
-    <h2>⚖️ Comparer deux prises</h2>
+    <h2 data-i18n="k.compTitre">⚖️ Comparer deux prises</h2>
     <div class="comp-grille">
       <button class="comp-col actif" id="comp-a" data-cote="a"></button>
       <button class="comp-col" id="comp-b" data-cote="b"></button>
@@ -536,98 +553,97 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
       <button class="btn btn-principal" id="comp-lecture">▶ Écouter</button>
       <button class="btn btn-secondaire" id="comp-bascule">⇄ Passer à B</button>
     </div>
-    <p class="doux" style="margin-top:12px">Astuce : basculez pendant l'écoute pour entendre le même passage dans les deux prises.</p>
+    <p class="doux" style="margin-top:12px" data-i18n="k.compAstuce">Astuce : basculez pendant l'écoute pour entendre le même passage dans les deux prises.</p>
   </div>
 
   <div class="carte">
     <h2>💫 I Will Always Love You</h2>
-    <ul class="astuces">
-      <li>L'introduction se chante doucement et sans accompagnement : travaillez la stabilité avec la « messa di voce ».</li>
-      <li>Les phrases sont longues : préparez-les avec la respiration 4 – 4 – 6 et le « sss » régulier.</li>
-      <li>Le dernier refrain monte d'un ton et devient puissant : chantez-le seulement après un échauffement complet, d'abord à mi-voix.</li>
-      <li>Commencez avec une version karaoké plus grave (−2 ou −3 demi-tons), puis remontez peu à peu.</li>
-    </ul>
+    <ul class="astuces" data-i18n-html="k.iwalAstuces"></ul>
   </div>
   <div class="carte">
     <h2>✨ Chandelier</h2>
-    <ul class="astuces">
-      <li>Le refrain alterne voix de poitrine puissante et bascules rapides vers la voix de tête : c'est précisément votre zone de cassure.</li>
-      <li>Les exercices « Octave sur gué » et « Sirène sur ng » rendent ces bascules volontaires et contrôlées.</li>
-      <li>Ce refrain fatigue vite : limitez-vous à deux ou trois passages par séance.</li>
-      <li>Hydratez-vous et arrêtez au moindre enrouement.</li>
-    </ul>
+    <ul class="astuces" data-i18n-html="k.chandAstuces"></ul>
   </div>
 </section>
 
 <!-- ============ SUIVI ============ -->
 <section class="page" id="suivi">
-  <h1 class="titre-page">Journal &amp; progrès</h1>
-  <p class="sous-titre">Votre voix, jour après jour.</p>
+  <h1 class="titre-page" data-i18n="sv.titre">Journal &amp; progrès</h1>
+  <p class="sous-titre" data-i18n="sv.sousTitre">Votre voix, jour après jour.</p>
 
   <div class="carte">
     <div class="stats">
-      <div class="stat"><b id="sv-seances">0</b><small>séances au total</small></div>
-      <div class="stat"><b id="sv-minutes">0</b><small>minutes au total</small></div>
-      <div class="stat"><b id="sv-serie">0</b><small>jours d'affilée</small></div>
-      <div class="stat"><b id="sv-tenue">–</b><small>meilleure note tenue</small></div>
+      <div class="stat"><b id="sv-seances">0</b><small data-i18n="sv.seances">séances au total</small></div>
+      <div class="stat"><b id="sv-minutes">0</b><small data-i18n="sv.minutes">minutes au total</small></div>
+      <div class="stat"><b id="sv-serie">0</b><small data-i18n="stat.serie">jours d'affilée</small></div>
+      <div class="stat"><b id="sv-tenue">–</b><small data-i18n="stat.tenue">meilleure note tenue</small></div>
     </div>
   </div>
 
   <div class="carte">
-    <h2>Mes 7 derniers jours</h2>
+    <h2 data-i18n="sv.7jours">Mes 7 derniers jours</h2>
     <div class="barres" id="sv-barres"></div>
   </div>
 
   <div class="carte">
-    <h2>📖 Écrire dans mon journal</h2>
+    <h2 data-i18n="sv.ecrire">📖 Écrire dans mon journal</h2>
     <div class="groupe" style="margin-top:10px">
-      <h3>Comment était ma voix ?</h3>
+      <h3 data-i18n="sv.comment">Comment était ma voix ?</h3>
       <div class="puces" id="sv-ressenti">
-        <button class="puce" data-val="1">😣 Difficile</button>
-        <button class="puce" data-val="2">🙁 Moyenne</button>
-        <button class="puce" data-val="3">😐 Correcte</button>
-        <button class="puce" data-val="4">🙂 Bonne</button>
-        <button class="puce" data-val="5">😍 Excellente</button>
+        <button class="puce" data-val="1" data-i18n="r.1">😣 Difficile</button>
+        <button class="puce" data-val="2" data-i18n="r.2">🙁 Moyenne</button>
+        <button class="puce" data-val="3" data-i18n="r.3">😐 Correcte</button>
+        <button class="puce" data-val="4" data-i18n="r.4">🙂 Bonne</button>
+        <button class="puce" data-val="5" data-i18n="r.5">😍 Excellente</button>
       </div>
     </div>
-    <textarea id="sv-note" placeholder="Ce que j'ai travaillé, ce qui était facile ou difficile…"></textarea>
-    <button class="btn btn-principal btn-large" id="sv-ajouter" style="margin-top:12px">Ajouter au journal</button>
+    <textarea id="sv-note" placeholder="Ce que j'ai travaillé, ce qui était facile ou difficile…" data-i18n-attr="placeholder:sv.placeholder"></textarea>
+    <button class="btn btn-principal btn-large" id="sv-ajouter" style="margin-top:12px" data-i18n="sv.ajouter">Ajouter au journal</button>
   </div>
 
   <div class="carte">
-    <h2>Historique</h2>
+    <h2 data-i18n="sv.histo">Historique</h2>
     <ul class="histo" id="sv-histo"></ul>
   </div>
 </section>
 
 <!-- ============ PARAMÈTRES ============ -->
 <section class="page" id="parametres">
-  <h1 class="titre-page">Paramètres</h1>
-  <p class="sous-titre">Vos données et votre application.</p>
+  <h1 class="titre-page" data-i18n="pa.titre">Paramètres</h1>
+  <p class="sous-titre" data-i18n="pa.sousTitre">Vos données et votre application.</p>
 
   <div class="carte section">
-    <h2 class="section-titre">Mes données</h2>
-    <p class="confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.</p>
+    <h2 class="section-titre" data-i18n="pa.langue">Langue</h2>
+    <p class="doux" data-i18n="pa.langueAide">Choisissez la langue de l'application.</p>
+    <div class="langues" id="pa-langue">
+      <button class="puce" data-langue="fr" lang="fr">Français</button>
+      <button class="puce" data-langue="en" lang="en">English</button>
+    </div>
+  </div>
+
+  <div class="carte section">
+    <h2 class="section-titre" data-i18n="pa.donnees">Mes données</h2>
+    <p class="confiance" data-i18n="pa.confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.</p>
     <ul class="infos" id="pa-infos"></ul>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Sauvegarder</h2>
-    <p class="doux">Téléchargez un fichier de sauvegarde et gardez-le en lieu sûr (Google Drive, e-mail…). Il permet de tout retrouver si vous changez de téléphone ou si le navigateur efface ses données. Les enregistrements audio n'y sont pas inclus (ils seraient trop lourds) : téléchargez ceux que vous tenez à garder depuis le Karaoké.</p>
+    <h2 class="section-titre" data-i18n="pa.sauver">Sauvegarder</h2>
+    <p class="doux" data-i18n="pa.sauverAide">Téléchargez un fichier de sauvegarde et gardez-le en lieu sûr.</p>
     <p class="doux pa-derniere" id="pa-derniere"></p>
-    <button class="btn btn-principal btn-large" id="pa-exporter">⬇ Télécharger ma sauvegarde</button>
+    <button class="btn btn-principal btn-large" id="pa-exporter" data-i18n="pa.exporter">⬇ Télécharger ma sauvegarde</button>
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Restaurer</h2>
-    <p class="doux">Choisissez un fichier de sauvegarde Lovwane Studio. Vos données actuelles seront remplacées par celles du fichier.</p>
+    <h2 class="section-titre" data-i18n="pa.restaurer">Restaurer</h2>
+    <p class="doux" data-i18n="pa.restaurerAide">Choisissez un fichier de sauvegarde Lovwane Studio. Vos données actuelles seront remplacées par celles du fichier.</p>
     <input type="file" id="pa-fichier" accept="application/json,.json" style="margin-top:12px">
   </div>
 
   <div class="carte section">
-    <h2 class="section-titre">Supprimer mes données</h2>
-    <p class="doux">Efface définitivement de ce téléphone vos séances, votre journal, vos mesures, vos enregistrements et vos préférences.</p>
-    <button class="btn btn-danger btn-large" id="pa-supprimer" style="margin-top:12px">Supprimer toutes mes données</button>
+    <h2 class="section-titre" data-i18n="pa.supprTitre">Supprimer mes données</h2>
+    <p class="doux" data-i18n="pa.supprAide">Efface définitivement de ce téléphone vos séances, votre journal, vos mesures, vos enregistrements et vos préférences.</p>
+    <button class="btn btn-danger btn-large" id="pa-supprimer" style="margin-top:12px" data-i18n="pa.supprBtn">Supprimer toutes mes données</button>
   </div>
 
   <p class="doux" style="text-align:center;margin:8px 0 20px" id="pa-version"></p>
@@ -636,11 +652,11 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 </main>
 
 <nav class="barre">
-  <button class="nav-btn active" data-aller="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
-  <button class="nav-btn" data-aller="echauffement"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>Échauffement</button>
-  <button class="nav-btn" data-aller="exercices"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Exercices</button>
-  <button class="nav-btn" data-aller="karaoke"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>Karaoké</button>
-  <button class="nav-btn" data-aller="suivi"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Suivi</button>
+  <button class="nav-btn active" data-aller="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nav.accueil">Accueil</span></button>
+  <button class="nav-btn" data-aller="echauffement"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg><span data-i18n="nav.echauffement">Échauffement</span></button>
+  <button class="nav-btn" data-aller="exercices"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span data-i18n="nav.exercices">Exercices</span></button>
+  <button class="nav-btn" data-aller="karaoke"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><span data-i18n="nav.karaoke">Karaoké</span></button>
+  <button class="nav-btn" data-aller="suivi"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span data-i18n="nav.suivi">Suivi</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -656,10 +672,252 @@ const mmss = s => Math.floor(s/60)+':'+pad(Math.max(0,s%60));
 let toastTimer = null;
 function toast(txt){ const t=$('#toast'); t.textContent=txt; t.classList.add('visible'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('visible'),2600); }
 
+/* =====================================================================
+   LANGUES (français / anglais)
+   Chaque texte de l'interface a une clé. Dans le HTML :
+     data-i18n="clé"        → remplace le texte
+     data-i18n-html="clé"   → remplace le contenu HTML
+     data-i18n-attr="aria-label:clé;placeholder:clé2" → remplace des attributs
+   Dans le JavaScript : t('clé') ou t('clé', {variables}).
+   ===================================================================== */
+const LANGUES = ['fr','en'];
+const CLE_LANGUE = 'lovwane-langue';
+let langue = 'fr';
+const LOC = () => langue==='en' ? 'en-CA' : 'fr-FR';
+
+const TXT = {
+fr:{
+  'bv.aria':"Bienvenue", 'bv.titre':"Bienvenue<br>dans votre studio vocal",
+  'aria.parametres':"Paramètres",
+  'nav.accueil':"Accueil", 'nav.echauffement':"Échauffement", 'nav.exercices':"Exercices", 'nav.karaoke':"Karaoké", 'nav.suivi':"Suivi",
+  'acc.bonjour':"Bonjour Anne-Sophie&nbsp;!", 'acc.commencer':"🌬️ Commencer mon échauffement",
+  'acc.conseil':"Conseil du jour", 'acc.source':"Source :", 'acc.autreConseil':"Un autre conseil", 'acc.nouvelOnglet':"s'ouvre dans un nouvel onglet",
+  'acc.semaine':"Ma semaine", 'acc.seances7':"séances (7 jours)", 'acc.minutes':"minutes chantées",
+  'stat.serie':"jours d'affilée", 'stat.tenue':"meilleure note tenue",
+  'acc.acces':"Accès rapide",
+  'tuile.exercices':"Exercices", 'tuile.exercicesSub':"Piano et chrono", 'tuile.karaoke':"Karaoké", 'tuile.karaokeSub':"M'enregistrer",
+  'tuile.journal':"Journal", 'tuile.journalSub':"Mon ressenti", 'tuile.progres':"Progrès", 'tuile.progresSub':"Mes statistiques",
+  'acc.objectifs':"Mes objectifs", 'obj.iwal':"Notes tenues, souffle et puissance maîtrisée", 'obj.chandelier':"Bascules poitrine / tête et aigus puissants",
+  'obj.tete':"Voix de tête", 'obj.teteSub':"Un son plus net et une cassure plus douce",
+
+  'ech.titre':"Échauffement vocal", 'ech.sousTitre':"Choisissez vos préférences, je compose votre séance.",
+  'ech.duree':"⏱️ Durée", 'ech.style':"🎚️ Style", 'ech.etat':"💗 État de ma voix aujourd'hui", 'ech.accomp':"🎹 Accompagnement", 'ech.objectif':"🎯 Objectif",
+  'ech.alerteEnrouee':"Voix enrouée : la séance sera très douce, sans aigus ni effort. Arrêtez au moindre inconfort. Si l'enrouement dure plus de deux semaines, consultez un médecin ORL.",
+  'ech.creer':"✨ Créer mon échauffement",
+  'p.doux':"Doux", 'p.progressif':"Progressif", 'p.energique':"Énergique",
+  'p.fatiguee':"Fatiguée", 'p.normale':"Normale", 'p.enforme':"En forme", 'p.enrouee':"Enrouée",
+  'p.ecrit':"Instructions écrites", 'p.demo':"Démonstrations sonores", 'p.piano':"Accompagnement au piano",
+  'p.complet':"Échauffement complet", 'p.aigus':"Aigus", 'p.tete':"Voix de tête", 'p.transitions':"Transitions", 'p.souffle':"Souffle",
+
+  'ap.titre': v => "Votre échauffement de "+v.n+" min",
+  'ap.resume': v => "Style "+v.style+" · "+v.etat+" · "+v.objectif+" · "+v.mode+".",
+  'ap.alerteEnrouee':"Séance spéciale voix enrouée : uniquement des exercices doux, à faible volume. Arrêtez si la gorge gratte ou fait mal.",
+  'ap.alerteFatiguee':"Voix fatiguée : pas d'exercices intenses aujourd'hui, et une tessiture un peu plus basse.",
+  'ap.commencer':"▶ Commencer la séance", 'ap.autre':"🔄 Une autre version", 'ap.modifier':"Modifier mes choix",
+
+  'lec.numero': v => "Exercice "+v.i+" / "+v.n, 'lec.reste': v => "reste ≈ "+v.n+" min",
+  'lec.enCours':"en cours", 'lec.enPause':"en pause", 'lec.prec':"Précédent", 'lec.suiv':"Suivant", 'lec.arreter':"Arrêter la séance",
+  'lec.confirmArret':"Arrêter la séance ? Le temps déjà fait sera enregistré.",
+  'lec.pasDeSon':"Pas de son pour cet exercice : suivez simplement les consignes.",
+  'lec.lancerAcc':"🎹 Lancer l'accompagnement", 'lec.arreterAcc':"■ Arrêter l'accompagnement", 'lec.relancerAcc':"🎹 Relancer l'accompagnement",
+  'lec.demo':"▶ Écouter la démonstration", 'lec.exemple':"▶ Écouter un exemple (facultatif)",
+  'lec.depart':"Départ :", 'lec.grave':"Plus grave", 'lec.aigu':"Plus aigu",
+  'lec.enregistree': v => "Séance enregistrée ("+v.n+" min)", 'lec.arretee':"Séance arrêtée",
+
+  'fin.bravo':"Bravo Anne-Sophie&nbsp;!", 'fin.conseil':"Buvez un peu d'eau, puis notez votre ressenti : c'est ce qui rend vos progrès visibles.",
+  'fin.journal':"📖 Écrire dans mon journal", 'fin.nouveau':"Nouvel échauffement",
+  'fin.resume': v => v.n+" minute"+(v.n>1?"s":"")+" d'échauffement · "+v.objectif+".",
+
+  'ex.titre':"Exercices", 'ex.sousTitre':"Votre boîte à outils vocale.",
+  'ex.note':"🎹 Donner la note", 'ex.noteAide':"Touchez une touche pour entendre la note.",
+  'ex.chrono':"⏱️ Chrono des notes tenues", 'ex.chronoAide':"Inspirez, démarrez, tenez une note confortable, arrêtez quand le son faiblit.",
+  'ex.demarrer':"Démarrer", 'ex.arreter':"Arrêter", 'ex.aucuneMesure':"Aucune mesure pour le moment.",
+  'ex.record': v => "Record : <b>"+v.best+"</b><br>Dernières : "+v.last, 'ex.nouveauRecord':"Nouveau record ! 🌟",
+  'ex.biblio':"🎧 Bibliothèque sonore", 'ex.tous':"Tous", 'ex.demoBtn':"▶ Démonstration", 'ex.pianoBtn':"🎹 Au piano",
+
+  'k.titre':"Studio karaoké", 'k.sousTitre':"Chantez sur votre musique et écoutez-vous.",
+  'k.musique':"🎶 Ma musique", 'k.musiqueAide':"Choisissez un fichier audio de votre téléphone (version karaoké ou originale).",
+  'k.vitesse':"Vitesse :", 'k.vitesseAide':"(pour apprendre un passage)", 'k.chargee': v => "Musique chargée : "+v.nom,
+  'k.rec':"🎙️ M'enregistrer",
+  'k.recAide':"Avec des écouteurs, seule votre voix est enregistrée. Sans écouteurs, la musique s'entend aussi. Le micro n'est utilisé que pendant l'enregistrement, et vos prises restent sur ce téléphone.",
+  'k.avec':"Lancer la musique en même temps",
+  'k.demarrer':"● Démarrer l'enregistrement", 'k.arreter':"■ Arrêter l'enregistrement", 'k.enCours':"Enregistrement… ",
+  'k.auto':"Arrêt automatique après 15 minutes", 'k.indispo':"Enregistrement non disponible sur cet appareil",
+  'k.microRefuse':"Micro refusé : autorisez-le dans les réglages de l'application ou du navigateur.",
+  'k.microAbsent':"Aucun micro détecté sur cet appareil.", 'k.microOccupe':"Le micro est déjà utilisé par une autre application.", 'k.microErreur':"Impossible d'accéder au micro.",
+  'k.tropCourte':"Prise trop courte, rien n'a été enregistré", 'k.priseDu': v => "Prise du "+v.date,
+  'k.nouvelle':"Nouvelle prise · ", 'k.nomPrise':"Nom de la prise", 'k.garder':"💾 Garder", 'k.refaire':"↺ Refaire", 'k.jeter':"Supprimer",
+  'k.confirmJeter':"Supprimer cette prise sans la garder ?", 'k.gardee':"Prise gardée 💾",
+  'k.erreurAppareil':"Cet appareil ne permet pas de garder les prises. Vous pouvez la télécharger avec le menu ⋮ du lecteur.",
+  'k.erreurPlein':"La prise n'a pas pu être gardée : l'espace de stockage est peut-être plein.",
+  'k.confirmRemplacer':"La prise précédente n'a pas été gardée. La remplacer par une nouvelle ?",
+  'k.mesPrises':"🎧 Mes enregistrements",
+  'k.resume': v => v.n+" prise"+(v.n>1?"s":"")+" · "+v.taille+(v.n>1?" · cochez deux prises pour les comparer":""),
+  'k.vide':"Aucune prise gardée pour le moment. Enregistrez-vous puis touchez « Garder ».", 'k.videIndispo':"Cet appareil ne permet pas de garder les prises.",
+  'k.comparer':"Comparer", 'k.renommer':"✏️ Renommer", 'k.telecharger':"⬇ Télécharger", 'k.supprimer':"🗑 Supprimer",
+  'k.promptNom':"Nouveau nom de la prise :", 'k.renommee':"Prise renommée", 'k.confirmSuppr': v => "Supprimer définitivement « "+v.nom+" » ?", 'k.supprimee':"Prise supprimée",
+  'k.compTitre':"⚖️ Comparer deux prises", 'k.ecouter':"▶ Écouter", 'k.pauseBtn':"⏸ Pause", 'k.passerA': v => "⇄ Passer à "+v.c,
+  'k.compAstuce':"Astuce : basculez pendant l'écoute pour entendre le même passage dans les deux prises.",
+  'k.iwalAstuces':"<li>L'introduction se chante doucement et sans accompagnement : travaillez la stabilité avec la « messa di voce ».</li><li>Les phrases sont longues : préparez-les avec la respiration 4 – 4 – 6 et le « sss » régulier.</li><li>Le dernier refrain monte d'un ton et devient puissant : chantez-le seulement après un échauffement complet, d'abord à mi-voix.</li><li>Commencez avec une version karaoké plus grave (−2 ou −3 demi-tons), puis remontez peu à peu.</li>",
+  'k.chandAstuces':"<li>Le refrain alterne voix de poitrine puissante et bascules rapides vers la voix de tête : c'est précisément votre zone de cassure.</li><li>Les exercices « Octave sur gué » et « Sirène sur ng » rendent ces bascules volontaires et contrôlées.</li><li>Ce refrain fatigue vite : limitez-vous à deux ou trois passages par séance.</li><li>Hydratez-vous et arrêtez au moindre enrouement.</li>",
+
+  'sv.titre':"Journal & progrès", 'sv.sousTitre':"Votre voix, jour après jour.",
+  'sv.seances':"séances au total", 'sv.minutes':"minutes au total", 'sv.7jours':"Mes 7 derniers jours",
+  'sv.ecrire':"📖 Écrire dans mon journal", 'sv.comment':"Comment était ma voix ?",
+  'r.1':"😣 Difficile", 'r.2':"🙁 Moyenne", 'r.3':"😐 Correcte", 'r.4':"🙂 Bonne", 'r.5':"😍 Excellente",
+  'sv.placeholder':"Ce que j'ai travaillé, ce qui était facile ou difficile…", 'sv.ajouter':"Ajouter au journal",
+  'sv.choisir':"Choisissez un ressenti ou écrivez une note", 'sv.ajoute':"Ajouté à votre journal 💜",
+  'sv.histo':"Historique", 'sv.echauffement': v => "🌬️ Échauffement · "+v.n+" min", 'sv.interrompu':" · interrompu", 'sv.note':"Note",
+  'sv.vide':"Votre historique apparaîtra ici après votre premier échauffement ou votre première note.",
+  'sv.supprAria':"Supprimer", 'sv.confirmSuppr':"Supprimer cet élément ?",
+
+  'pa.titre':"Paramètres", 'pa.sousTitre':"Vos données et votre application.",
+  'pa.langue':"Langue", 'pa.langueAide':"Choisissez la langue de l'application.", 'pa.langueChangee':"Langue : français",
+  'pa.donnees':"Mes données", 'pa.confiance':"🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.",
+  'pa.iSeances':"Séances d'échauffement", 'pa.iJournal':"Notes de journal", 'pa.iTenues':"Mesures de notes tenues", 'pa.iPrises':"Enregistrements",
+  'pa.iStockage':"Stockage", 'pa.base':"Base de l'appareil", 'pa.secours':"Mode de secours", 'pa.iProtege':"Stockage protégé", 'pa.oui':"Oui", 'pa.pasEncore':"Pas encore", 'pa.iEspace':"Espace utilisé",
+  'pa.sauver':"Sauvegarder",
+  'pa.sauverAide':"Téléchargez un fichier de sauvegarde et gardez-le en lieu sûr (Google Drive, e-mail…). Il permet de tout retrouver si vous changez de téléphone ou si le navigateur efface ses données. Les enregistrements audio n'y sont pas inclus (ils seraient trop lourds) : téléchargez ceux que vous tenez à garder depuis le Karaoké.",
+  'pa.derniere': v => "Dernière sauvegarde : <b>"+v.date+"</b>", 'pa.aucune':"Aucune sauvegarde pour le moment.",
+  'pa.exporter':"⬇ Télécharger ma sauvegarde", 'pa.exportee':"Sauvegarde téléchargée 💾",
+  'pa.restaurer':"Restaurer", 'pa.restaurerAide':"Choisissez un fichier de sauvegarde Lovwane Studio. Vos données actuelles seront remplacées par celles du fichier.",
+  'pa.pasSauvegarde':"Ce fichier n'est pas une sauvegarde Lovwane Studio.", 'pa.tropGros':"Ce fichier est trop volumineux.",
+  'pa.confirmRestaurer': v => "Restaurer la sauvegarde"+(v.quand?" du "+v.quand:"")+" ?\n\nElle contient "+v.s+" séance(s), "+v.j+" note(s) de journal et "+v.m+" mesure(s).\n\nVos données actuelles seront remplacées.",
+  'pa.restauree':"Sauvegarde restaurée ✅", 'pa.illisible':"Ce fichier est illisible : ce n'est pas une sauvegarde Lovwane Studio.",
+  'pa.supprTitre':"Supprimer mes données",
+  'pa.supprAide':"Efface définitivement de ce téléphone vos séances, votre journal, vos mesures, vos enregistrements et vos préférences.",
+  'pa.supprBtn':"Supprimer toutes mes données",
+  'pa.confirmSuppr1':"Supprimer toutes vos données de ce téléphone ?\n\nSéances, journal, mesures, enregistrements et préférences seront effacés.",
+  'pa.confirmSuppr2':"Dernière vérification : cette action est définitive. Pensez à télécharger une sauvegarde avant si vous voulez les garder.\n\nSupprimer définitivement ?",
+  'pa.supprimees':"Toutes vos données ont été supprimées",
+  'pa.version': v => "Lovwane Studio · version "+v.v,
+
+  'date.heure': v => v.d+" à "+v.h, 'unit.ko':"Ko", 'unit.mo':"Mo", 'pct': v => v.n+" %",
+  'toast.echecSauvegarde':"Attention : l'enregistrement des données a échoué", 'toast.echecChargement':"Impossible de charger vos données"
+},
+en:{
+  'bv.aria':"Welcome", 'bv.titre':"Welcome<br>to your vocal studio",
+  'aria.parametres':"Settings",
+  'nav.accueil':"Home", 'nav.echauffement':"Warm-up", 'nav.exercices':"Exercises", 'nav.karaoke':"Karaoke", 'nav.suivi':"Progress",
+  'acc.bonjour':"Hello Anne-Sophie!", 'acc.commencer':"🌬️ Start my warm-up",
+  'acc.conseil':"Tip of the day", 'acc.source':"Source:", 'acc.autreConseil':"Another tip", 'acc.nouvelOnglet':"opens in a new tab",
+  'acc.semaine':"My week", 'acc.seances7':"sessions (7 days)", 'acc.minutes':"minutes sung",
+  'stat.serie':"day streak", 'stat.tenue':"longest held note",
+  'acc.acces':"Quick access",
+  'tuile.exercices':"Exercises", 'tuile.exercicesSub':"Piano & timer", 'tuile.karaoke':"Karaoke", 'tuile.karaokeSub':"Record myself",
+  'tuile.journal':"Journal", 'tuile.journalSub':"How I feel", 'tuile.progres':"Progress", 'tuile.progresSub':"My stats",
+  'acc.objectifs':"My goals", 'obj.iwal':"Held notes, breath and controlled power", 'obj.chandelier':"Chest / head switches and powerful high notes",
+  'obj.tete':"Head voice", 'obj.teteSub':"A clearer tone and a smoother break",
+
+  'ech.titre':"Vocal warm-up", 'ech.sousTitre':"Choose your preferences and I'll build your session.",
+  'ech.duree':"⏱️ Length", 'ech.style':"🎚️ Style", 'ech.etat':"💗 How my voice feels today", 'ech.accomp':"🎹 Accompaniment", 'ech.objectif':"🎯 Goal",
+  'ech.alerteEnrouee':"Hoarse voice: the session will be very gentle, with no high notes or strain. Stop at the slightest discomfort. If hoarseness lasts more than two weeks, see an ENT doctor.",
+  'ech.creer':"✨ Create my warm-up",
+  'p.doux':"Gentle", 'p.progressif':"Progressive", 'p.energique':"Energetic",
+  'p.fatiguee':"Tired", 'p.normale':"Normal", 'p.enforme':"Great", 'p.enrouee':"Hoarse",
+  'p.ecrit':"Written instructions", 'p.demo':"Audio demos", 'p.piano':"Piano accompaniment",
+  'p.complet':"Full warm-up", 'p.aigus':"High notes", 'p.tete':"Head voice", 'p.transitions':"Transitions", 'p.souffle':"Breath",
+
+  'ap.titre': v => "Your "+v.n+"-minute warm-up",
+  'ap.resume': v => v.style.charAt(0).toUpperCase()+v.style.slice(1)+" style · "+v.etat+" · "+v.objectif+" · "+v.mode+".",
+  'ap.alerteEnrouee':"Special hoarse-voice session: gentle exercises only, at low volume. Stop if your throat feels scratchy or sore.",
+  'ap.alerteFatiguee':"Tired voice: no intense exercises today, and a slightly lower range.",
+  'ap.commencer':"▶ Start the session", 'ap.autre':"🔄 Another version", 'ap.modifier':"Change my choices",
+
+  'lec.numero': v => "Exercise "+v.i+" / "+v.n, 'lec.reste': v => "≈ "+v.n+" min left",
+  'lec.enCours':"running", 'lec.enPause':"paused", 'lec.prec':"Previous", 'lec.suiv':"Next", 'lec.arreter':"Stop the session",
+  'lec.confirmArret':"Stop the session? The time already done will be saved.",
+  'lec.pasDeSon':"No sound for this exercise: just follow the instructions.",
+  'lec.lancerAcc':"🎹 Start accompaniment", 'lec.arreterAcc':"■ Stop accompaniment", 'lec.relancerAcc':"🎹 Restart accompaniment",
+  'lec.demo':"▶ Play the demo", 'lec.exemple':"▶ Play an example (optional)",
+  'lec.depart':"Start:", 'lec.grave':"Lower", 'lec.aigu':"Higher",
+  'lec.enregistree': v => "Session saved ("+v.n+" min)", 'lec.arretee':"Session stopped",
+
+  'fin.bravo':"Well done Anne-Sophie!", 'fin.conseil':"Drink some water, then note how you feel: that's what makes your progress visible.",
+  'fin.journal':"📖 Write in my journal", 'fin.nouveau':"New warm-up",
+  'fin.resume': v => v.n+" minute"+(v.n>1?"s":"")+" of warm-up · "+v.objectif+".",
+
+  'ex.titre':"Exercises", 'ex.sousTitre':"Your vocal toolbox.",
+  'ex.note':"🎹 Find the note", 'ex.noteAide':"Tap a key to hear the note.",
+  'ex.chrono':"⏱️ Held-note timer", 'ex.chronoAide':"Breathe in, start, hold a comfortable note, stop when the sound fades.",
+  'ex.demarrer':"Start", 'ex.arreter':"Stop", 'ex.aucuneMesure':"No measurements yet.",
+  'ex.record': v => "Best: <b>"+v.best+"</b><br>Latest: "+v.last, 'ex.nouveauRecord':"New record! 🌟",
+  'ex.biblio':"🎧 Sound library", 'ex.tous':"All", 'ex.demoBtn':"▶ Demo", 'ex.pianoBtn':"🎹 On piano",
+
+  'k.titre':"Karaoke studio", 'k.sousTitre':"Sing along to your music and listen back.",
+  'k.musique':"🎶 My music", 'k.musiqueAide':"Choose an audio file from your phone (karaoke or original version).",
+  'k.vitesse':"Speed:", 'k.vitesseAide':"(to learn a passage)", 'k.chargee': v => "Music loaded: "+v.nom,
+  'k.rec':"🎙️ Record myself",
+  'k.recAide':"With headphones, only your voice is recorded. Without them, the music is picked up too. The mic is only used while recording, and your takes stay on this phone.",
+  'k.avec':"Play the music at the same time",
+  'k.demarrer':"● Start recording", 'k.arreter':"■ Stop recording", 'k.enCours':"Recording… ",
+  'k.auto':"Stopped automatically after 15 minutes", 'k.indispo':"Recording isn't available on this device",
+  'k.microRefuse':"Microphone blocked: allow it in the app or browser settings.",
+  'k.microAbsent':"No microphone found on this device.", 'k.microOccupe':"The microphone is already in use by another app.", 'k.microErreur':"Couldn't access the microphone.",
+  'k.tropCourte':"Take too short, nothing was recorded", 'k.priseDu': v => "Take from "+v.date,
+  'k.nouvelle':"New take · ", 'k.nomPrise':"Take name", 'k.garder':"💾 Keep", 'k.refaire':"↺ Redo", 'k.jeter':"Delete",
+  'k.confirmJeter':"Delete this take without keeping it?", 'k.gardee':"Take kept 💾",
+  'k.erreurAppareil':"This device can't keep takes. You can download it from the player's ⋮ menu.",
+  'k.erreurPlein':"The take couldn't be kept: storage may be full.",
+  'k.confirmRemplacer':"The previous take wasn't kept. Replace it with a new one?",
+  'k.mesPrises':"🎧 My recordings",
+  'k.resume': v => v.n+" take"+(v.n>1?"s":"")+" · "+v.taille+(v.n>1?" · tick two takes to compare them":""),
+  'k.vide':"No takes kept yet. Record yourself, then tap “Keep”.", 'k.videIndispo':"This device can't keep takes.",
+  'k.comparer':"Compare", 'k.renommer':"✏️ Rename", 'k.telecharger':"⬇ Download", 'k.supprimer':"🗑 Delete",
+  'k.promptNom':"New name for the take:", 'k.renommee':"Take renamed", 'k.confirmSuppr': v => "Permanently delete “"+v.nom+"”?", 'k.supprimee':"Take deleted",
+  'k.compTitre':"⚖️ Compare two takes", 'k.ecouter':"▶ Play", 'k.pauseBtn':"⏸ Pause", 'k.passerA': v => "⇄ Switch to "+v.c,
+  'k.compAstuce':"Tip: switch while listening to hear the same passage in both takes.",
+  'k.iwalAstuces':"<li>The intro is sung softly and unaccompanied: work on stability with “messa di voce”.</li><li>The phrases are long: prepare them with 4 – 4 – 6 breathing and the steady “sss”.</li><li>The last chorus goes up a key and gets powerful: only sing it after a full warm-up, at half voice first.</li><li>Start with a lower karaoke version (−2 or −3 semitones), then work your way back up.</li>",
+  'k.chandAstuces':"<li>The chorus alternates powerful chest voice with quick switches into head voice: that's exactly your break zone.</li><li>The “Octave on geh” and “Ng siren” exercises make those switches deliberate and controlled.</li><li>This chorus tires the voice quickly: limit yourself to two or three run-throughs per session.</li><li>Stay hydrated and stop at the first sign of hoarseness.</li>",
+
+  'sv.titre':"Journal & progress", 'sv.sousTitre':"Your voice, day after day.",
+  'sv.seances':"total sessions", 'sv.minutes':"total minutes", 'sv.7jours':"My last 7 days",
+  'sv.ecrire':"📖 Write in my journal", 'sv.comment':"How was my voice?",
+  'r.1':"😣 Hard", 'r.2':"🙁 So-so", 'r.3':"😐 OK", 'r.4':"🙂 Good", 'r.5':"😍 Excellent",
+  'sv.placeholder':"What I worked on, what felt easy or hard…", 'sv.ajouter':"Add to journal",
+  'sv.choisir':"Pick a feeling or write a note", 'sv.ajoute':"Added to your journal 💜",
+  'sv.histo':"History", 'sv.echauffement': v => "🌬️ Warm-up · "+v.n+" min", 'sv.interrompu':" · interrupted", 'sv.note':"Note",
+  'sv.vide':"Your history will appear here after your first warm-up or your first note.",
+  'sv.supprAria':"Delete", 'sv.confirmSuppr':"Delete this item?",
+
+  'pa.titre':"Settings", 'pa.sousTitre':"Your data and your app.",
+  'pa.langue':"Language", 'pa.langueAide':"Choose the app's language.", 'pa.langueChangee':"Language: English",
+  'pa.donnees':"My data", 'pa.confiance':"🔒 All your data stays on this phone. Nothing is sent over the internet.",
+  'pa.iSeances':"Warm-up sessions", 'pa.iJournal':"Journal entries", 'pa.iTenues':"Held-note measurements", 'pa.iPrises':"Recordings",
+  'pa.iStockage':"Storage", 'pa.base':"On-device database", 'pa.secours':"Fallback mode", 'pa.iProtege':"Protected storage", 'pa.oui':"Yes", 'pa.pasEncore':"Not yet", 'pa.iEspace':"Space used",
+  'pa.sauver':"Back up",
+  'pa.sauverAide':"Download a backup file and keep it somewhere safe (Google Drive, email…). It lets you recover everything if you change phones or the browser clears its data. Audio recordings aren't included (they'd be too large): download the ones you want to keep from Karaoke.",
+  'pa.derniere': v => "Last backup: <b>"+v.date+"</b>", 'pa.aucune':"No backup yet.",
+  'pa.exporter':"⬇ Download my backup", 'pa.exportee':"Backup downloaded 💾",
+  'pa.restaurer':"Restore", 'pa.restaurerAide':"Choose a Lovwane Studio backup file. Your current data will be replaced by the file's data.",
+  'pa.pasSauvegarde':"This file isn't a Lovwane Studio backup.", 'pa.tropGros':"This file is too large.",
+  'pa.confirmRestaurer': v => "Restore the backup"+(v.quand?" from "+v.quand:"")+"?\n\nIt contains "+v.s+" session(s), "+v.j+" journal entr"+(v.j===1?"y":"ies")+" and "+v.m+" measurement(s).\n\nYour current data will be replaced.",
+  'pa.restauree':"Backup restored ✅", 'pa.illisible':"This file can't be read: it isn't a Lovwane Studio backup.",
+  'pa.supprTitre':"Delete my data",
+  'pa.supprAide':"Permanently erases your sessions, journal, measurements, recordings and preferences from this phone.",
+  'pa.supprBtn':"Delete all my data",
+  'pa.confirmSuppr1':"Delete all your data from this phone?\n\nSessions, journal, measurements, recordings and preferences will be erased.",
+  'pa.confirmSuppr2':"Final check: this can't be undone. Download a backup first if you want to keep them.\n\nDelete permanently?",
+  'pa.supprimees':"All your data has been deleted",
+  'pa.version': v => "Lovwane Studio · version "+v.v,
+
+  'date.heure': v => v.d+" at "+v.h, 'unit.ko':"KB", 'unit.mo':"MB", 'pct': v => v.n+"%",
+  'toast.echecSauvegarde':"Warning: saving your data failed", 'toast.echecChargement':"Couldn't load your data"
+}
+};
+
+function t(cle, v){
+  let s = (TXT[langue] && TXT[langue][cle]);
+  if(s===undefined) s = TXT.fr[cle];
+  if(s===undefined) return cle;
+  return typeof s==='function' ? s(v||{}) : s;
+}
+function langueLocale(){ try{ const l=localStorage.getItem(CLE_LANGUE); return LANGUES.includes(l) ? l : null; }catch(e){ return null; } }
+
 /* ---------- Stockage des données (module isolé) ----------
    Toutes les lectures et écritures passent par ce module.
    Pour ajouter plus tard une synchronisation en ligne, seul ce module devra évoluer. */
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.3';
 const Stockage = (()=>{
   const NOM='lovwane-studio', VERSION=1;
   const MAGASINS=['etat','seances','journal','tenues','enregistrements','analyses','bilans','chansons'];
@@ -688,15 +946,16 @@ const Stockage = (()=>{
     try{ if(navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
     return mode;
   }
-  async function lireCollection(m){ if(mode!=='indexeddb') return []; return (await requete(db.transaction(m).objectStore(m).getAll()))||[]; }
-  async function remplacer(m, liste){ if(mode!=='indexeddb') return; await transaction([m],'readwrite',t=>{ const st=t.objectStore(m); st.clear(); liste.forEach(x=>st.put(x)); }); }
-  async function ajouter(m,obj){ if(mode!=='indexeddb') throw new Error('Stockage indisponible'); await transaction([m],'readwrite',t=>{ t.objectStore(m).put(obj); }); }
-  async function supprimer(m,id){ if(mode!=='indexeddb') return; await transaction([m],'readwrite',t=>{ t.objectStore(m).delete(id); }); }
-  async function lire(m,id){ if(mode!=='indexeddb') return null; return (await requete(db.transaction(m).objectStore(m).get(id)))||null; }
-  async function lireEtat(cle){ if(mode!=='indexeddb') return null; const r=await requete(db.transaction('etat').objectStore('etat').get(cle)); return r ? r.valeur : null; }
-  async function ecrireEtat(cle,valeur){ if(mode!=='indexeddb') return; await transaction(['etat'],'readwrite',t=>{ t.objectStore('etat').put({id:cle, valeur}); }); }
+  const pret = () => mode==='indexeddb' && db;
+  async function lireCollection(m){ if(!pret()) return []; return (await requete(db.transaction(m).objectStore(m).getAll()))||[]; }
+  async function remplacer(m, liste){ if(!pret()) return; await transaction([m],'readwrite',t=>{ const st=t.objectStore(m); st.clear(); liste.forEach(x=>st.put(x)); }); }
+  async function ajouter(m,obj){ if(!pret()) throw new Error('Stockage indisponible'); await transaction([m],'readwrite',t=>{ t.objectStore(m).put(obj); }); }
+  async function supprimer(m,id){ if(!pret()) return; await transaction([m],'readwrite',t=>{ t.objectStore(m).delete(id); }); }
+  async function lire(m,id){ if(!pret()) return null; return (await requete(db.transaction(m).objectStore(m).get(id)))||null; }
+  async function lireEtat(cle){ if(!pret()) return null; const r=await requete(db.transaction('etat').objectStore('etat').get(cle)); return r ? r.valeur : null; }
+  async function ecrireEtat(cle,valeur){ if(!pret()) return; await transaction(['etat'],'readwrite',t=>{ t.objectStore('etat').put({id:cle, valeur}); }); }
   async function toutEffacer(){
-    if(mode==='indexeddb') await transaction(MAGASINS,'readwrite',t=>{ MAGASINS.forEach(m=>t.objectStore(m).clear()); });
+    if(pret()) await transaction(MAGASINS,'readwrite',t=>{ MAGASINS.forEach(m=>t.objectStore(m).clear()); });
     try{ localStorage.removeItem(CLE_LS); }catch(e){}
   }
   function lireAncien(){ try{ const t=localStorage.getItem(CLE_LS); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
@@ -739,9 +998,17 @@ let fileEcriture = Promise.resolve();
 function sauver(){
   COLLECTIONS.forEach(c=>donnees[c]=avecIds(donnees[c]));
   Stockage.ecrireAncien(donnees);   // copie de secours sur l'appareil
-  fileEcriture = fileEcriture.then(ecrireTout).catch(e=>{ console.warn(e); toast("Attention : l'enregistrement des données a échoué"); });
+  fileEcriture = fileEcriture.then(ecrireTout).catch(e=>{ console.warn(e); toast(t('toast.echecSauvegarde')); });
   return fileEcriture;
 }
+
+/* ---------- Formats selon la langue ---------- */
+const fmtSec = s => new Intl.NumberFormat(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(s)+' s';
+const fmtMo = o => o < 1024*1024
+  ? Math.max(1,Math.round(o/1024))+' '+t('unit.ko')
+  : new Intl.NumberFormat(LOC(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(o/1024/1024)+' '+t('unit.mo');
+const fmtCourt = iso => t('date.heure',{ d:new Date(iso).toLocaleDateString(LOC(),{day:'numeric',month:'short'}), h:new Date(iso).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}) });
+const fmtDateHeure = iso => t('date.heure',{ d:new Date(iso).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'}), h:new Date(iso).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}) });
 
 /* ---------- Navigation ---------- */
 const PAGES = ['accueil','echauffement','exercices','karaoke','suivi','parametres'];
@@ -750,6 +1017,9 @@ function afficher(id){
   $$('.page').forEach(p => p.classList.toggle('active', p.id===id));
   $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.aller===id));
   window.scrollTo(0,0);
+  rendrePage(id);
+}
+function rendrePage(id){
   if(id==='accueil') rendreAccueil();
   if(id==='suivi') rendreSuivi();
   if(id==='parametres') rendreParametres();
@@ -773,8 +1043,12 @@ function audio(){
   return ctx;
 }
 const freq = m => 440*Math.pow(2,(m-69)/12);
-const NOMS = ['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'];
-const nomNote = m => NOMS[((m%12)+12)%12] + (Math.floor(m/12)-1);
+const NOMS_NOTES = {
+  fr:['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
+  en:['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B']
+};
+const nomSansOctave = m => (NOMS_NOTES[langue]||NOMS_NOTES.fr)[((m%12)+12)%12];
+const nomNote = m => nomSansOctave(m) + (Math.floor(m/12)-1);
 
 function note(m, t, d, inst){
   const c = audio(), g = c.createGain(), f = freq(m);
@@ -846,7 +1120,11 @@ function accompagnement(motif, base, montee, surPas){
 function carillon(){ if(!ctx) return; const t=ctx.currentTime+0.05; note(84,t,0.3,'piano'); note(88,t+0.18,0.5,'piano'); }
 
 /* ---------- Bibliothèque d'exercices ---------- */
-const CATS = { corps:'Détente', souffle:'Souffle', sovt:'Échauffement doux', tete:'Voix de tête', transition:'Transitions', aigus:'Aigus', tenue:'Notes tenues', energie:'Énergie', retour:'Retour au calme' };
+const CATS_LANG = {
+  fr:{ corps:'Détente', souffle:'Souffle', sovt:'Échauffement doux', tete:'Voix de tête', transition:'Transitions', aigus:'Aigus', tenue:'Notes tenues', energie:'Énergie', retour:'Retour au calme' },
+  en:{ corps:'Relaxation', souffle:'Breath', sovt:'Gentle warm-up', tete:'Head voice', transition:'Transitions', aigus:'High notes', tenue:'Held notes', energie:'Energy', retour:'Cool-down' }
+};
+const catNom = c => (CATS_LANG[langue]||CATS_LANG.fr)[c];
 const EXOS = [
  {id:'detente',cat:'corps',nom:'Détente du corps',intens:1,duree:60,enroue:true,decal:0,motif:null,consignes:[
   "Roulez doucement les épaules vers l'arrière, 5 fois.",
@@ -930,6 +1208,31 @@ const EXOS = [
   "Buvez un verre d'eau à température ambiante.",
   "Notez votre ressenti dans le journal vocal."]}
 ];
+// Traductions anglaises des exercices : [nom, consignes]
+const EXOS_EN = {
+  detente:["Body release",["Gently roll your shoulders backwards, 5 times.","Tilt your head to the right, then to the left, without forcing.","Massage your cheeks and jaw with your fingertips, mouth slightly open.","Yawn freely to open the back of your throat."]],
+  resp446:["4 – 4 – 6 breathing",["Place your hands on your lower ribs.","Breathe in through your nose for 4 counts: your ribs widen sideways, your shoulders stay low.","Hold that openness for 4 counts, without locking your throat.","Breathe out on an “sss” for 6 counts, then stretch it to 8, 10, 12."]],
+  sss:["The steady “sss”",["Breathe in calmly, then blow out on the steadiest “sss” you can.","The sound doesn't grow or fade: picture a tightly stretched thread.","Aim for 20 seconds, then a little more each session."]],
+  pulsations:["“F-f-f” pulses",["Blow short, energetic “f” sounds.","Your belly bounces with each pulse, your throat stays relaxed.","4 sets of 8, with a small breath between sets."]],
+  mmm:["“Mmm” humming",["Lips closed, teeth slightly apart, tongue relaxed.","Look for a buzz in your lips and nose.","Follow the pattern without pushing: the sound stays light and pleasant."]],
+  liptrill:["Lip trills",["Make your lips vibrate like a baby's “brrr”, adding voice.","If your lips stop, gently support your cheeks with your index fingers.","It's the steady airflow that makes your lips vibrate, not your throat."]],
+  paille:["Straw siren",["Sing through a straw, or with your lips in a very tight “oo”.","Do a gentle siren from low to high, then back down.","Keep the same comfort all the way: ideal for smoothing transitions."]],
+  hibou:["The owl “hoo-hoo”",["On a light “hoo”, like an owl, start on the high note and come down.","Your voice may be a little breathy at first; that's normal.","Gradually look for a clearer tone while keeping the same ease."]],
+  sirenetete:["Head-voice siren on “oo”",["Start in your middle range on a light “oo”.","Glide gently up into your high range, without jolts.","Think “forward and up”, jaw relaxed."]],
+  ngah:["“Ng” then “ah”",["First sing on “ng” (as at the end of “sing”), the sound in your nose.","On the same note, gently open to “ah” while keeping the resonance high.","This exercise helps make your head voice less breathy."]],
+  ngsirene:["“Ng” siren through the break",["On “ng”, do a slow siren that crosses your break zone.","Lower the volume slightly as you approach the break: don't push.","The goal isn't to remove the break in one day, but to smooth it out."]],
+  gue:["Octave on “geh”",["On “geh” (as in “get”), jump up the octave, then come back down.","The “g” consonant helps your vocal folds close well.","Keep the same vowel at the top and the bottom."]],
+  nie:["Scale on “nyeh”",["On “nyeh”, sing the scale up, then down.","The “n” helps keep an even tone across the whole scale.","Stay at a medium volume, especially through your break."]],
+  arpege:["Arpeggio on “nai”",["On “nai” (like “nigh”), sing the arpeggio.","On the top note, open your mouth a little more, chin relaxed.","Think of the high note as a light jump, not an effort."]],
+  mum:["Bright “mum”",["On “mum”, sing brightly and energetically, like a happy call.","The sound is “mixed”: a little chest, a little head.","Stop as soon as you feel tension in your throat."]],
+  messa:["Held note: “messa di voce”",["On “ah” or “oh”, hold the given note.","Start softly, make a slight crescendo, then return to soft.","Calm breath, steady tone, no wobble."]],
+  voyelles:["Held note through the vowels",["Hold a comfortable note while slowly moving from “ee” to “ay”, “ah”, “oh”, “oo”.","Pitch and volume stay the same.","Ideal for preparing the long notes in ballads."]],
+  staccato:["Staccato “ha-ha-ha”",["Short, detached, energetic “ha”s, driven from the belly.","Your throat stays open, as when laughing.","Wakes up your support and energy before singing."]],
+  descente:["Descending glides",["On a soft “oo”, glide from high to low, like a sigh.","Relax your jaw and shoulders."]],
+  mmfin:["Closing hum",["Finish with a very soft hum.","Drink a glass of room-temperature water.","Note how you feel in your vocal journal."]]
+};
+const nomExo = e => (langue==='en' && EXOS_EN[e.id]) ? EXOS_EN[e.id][0] : e.nom;
+const consignesExo = e => (langue==='en' && EXOS_EN[e.id]) ? EXOS_EN[e.id][1] : e.consignes;
 
 /* ---------- Échauffement : préférences ---------- */
 const BASE = { enforme:60, normale:58, fatiguee:57, enrouee:55 };
@@ -941,12 +1244,22 @@ const POOLS = {
   transitions:['transition','transition','tete','tenue'],
   souffle:['souffle','tenue','tenue','sovt']
 };
-const LIBELLES = {
-  style:{doux:'doux',progressif:'progressif',energique:'énergique'},
-  etat:{fatiguee:'voix fatiguée',normale:'voix normale',enforme:'voix en forme',enrouee:'voix enrouée'},
-  mode:{ecrit:'instructions écrites',demo:'démonstrations sonores',piano:'accompagnement au piano'},
-  objectif:{complet:'échauffement complet',aigus:'aigus',tete:'voix de tête',transitions:'transitions',souffle:'souffle'}
+const LIBELLES_LANG = {
+  fr:{
+    style:{doux:'doux',progressif:'progressif',energique:'énergique'},
+    etat:{fatiguee:'voix fatiguée',normale:'voix normale',enforme:'voix en forme',enrouee:'voix enrouée'},
+    mode:{ecrit:'instructions écrites',demo:'démonstrations sonores',piano:'accompagnement au piano'},
+    objectif:{complet:'échauffement complet',aigus:'aigus',tete:'voix de tête',transitions:'transitions',souffle:'souffle'}
+  },
+  en:{
+    style:{doux:'gentle',progressif:'progressive',energique:'energetic'},
+    etat:{fatiguee:'tired voice',normale:'normal voice',enforme:'voice in great shape',enrouee:'hoarse voice'},
+    mode:{ecrit:'written instructions',demo:'audio demos',piano:'piano accompaniment'},
+    objectif:{complet:'full warm-up',aigus:'high notes',tete:'head voice',transitions:'transitions',souffle:'breath'}
+  }
 };
+const LIBELLES = LIBELLES_LANG.fr;   // sert aussi à valider les valeurs
+const lib = (groupe, val) => (LIBELLES_LANG[langue]||LIBELLES)[groupe][val] || val;
 const PREFS_DEFAUT = {duree:10,style:'progressif',etat:'normale',mode:'piano',objectif:'complet'};
 let prefs = Object.assign({}, PREFS_DEFAUT);
 
@@ -1002,20 +1315,25 @@ function genererProgramme(p){
   return prog;
 }
 
-let programme = [];
+let programme = [], prefsProgramme = null, dernierFin = null;
 function montrerVue(id){ $$('#echauffement .vue').forEach(v=>v.classList.toggle('active', v.id===id)); window.scrollTo(0,0); }
 function creerEtAfficher(){
   donnees.prefs = prefs; sauver();
   programme = genererProgramme(prefs);
-  $('#apercu-titre').textContent = 'Votre échauffement de '+prefs.duree+' min';
-  $('#apercu-resume').textContent = 'Style '+LIBELLES.style[prefs.style]+' · '+LIBELLES.etat[prefs.etat]+' · '+LIBELLES.objectif[prefs.objectif]+' · '+LIBELLES.mode[prefs.mode]+'.';
+  prefsProgramme = {...prefs};
+  remplirApercu();
+  montrerVue('ech-apercu');
+}
+function remplirApercu(){
+  const p = prefsProgramme; if(!p) return;
+  $('#apercu-titre').textContent = t('ap.titre',{n:p.duree});
+  $('#apercu-resume').textContent = t('ap.resume',{style:lib('style',p.style), etat:lib('etat',p.etat), objectif:lib('objectif',p.objectif), mode:lib('mode',p.mode)});
   const al = $('#apercu-alerte');
-  if(prefs.etat==='enrouee'){ al.textContent="Séance spéciale voix enrouée : uniquement des exercices doux, à faible volume. Arrêtez si la gorge gratte ou fait mal."; al.classList.remove('cache'); }
-  else if(prefs.etat==='fatiguee'){ al.textContent="Voix fatiguée : pas d'exercices intenses aujourd'hui, et une tessiture un peu plus basse."; al.classList.remove('cache'); }
+  if(p.etat==='enrouee'){ al.textContent=t('ap.alerteEnrouee'); al.classList.remove('cache'); }
+  else if(p.etat==='fatiguee'){ al.textContent=t('ap.alerteFatiguee'); al.classList.remove('cache'); }
   else al.classList.add('cache');
   $('#apercu-liste').innerHTML = programme.map(e=>
-    '<li><div class="nom">'+echapper(e.nom)+'<small>'+CATS[e.cat]+'</small></div><span class="duree">'+mmss(e.sec)+'</span></li>').join('');
-  montrerVue('ech-apercu');
+    '<li><div class="nom">'+echapper(nomExo(e))+'<small>'+catNom(e.cat)+'</small></div><span class="duree">'+mmss(e.sec)+'</span></li>').join('');
 }
 $('#btn-generer').addEventListener('click', creerEtAfficher);
 $('#btn-autre').addEventListener('click', creerEtAfficher);
@@ -1031,7 +1349,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 const CIRC = 464.96;
 function demarrerSeance(){
   audio();
-  seance = { prog:programme, idx:0, restant:0, pause:false, timer:null, jeton:0, ecoule:0, decalage:0, prefs:{...prefs} };
+  seance = { prog:programme, idx:0, restant:0, pause:false, timer:null, jeton:0, ecoule:0, decalage:0, prefs:{...(prefsProgramme||prefs)} };
   garderEcran();
   montrerVue('ech-lecture');
   allerExo(0);
@@ -1045,24 +1363,27 @@ function allerExo(i){
   seance.idx = i; seance.jeton++;
   const e = seance.prog[i];
   seance.restant = e.sec; seance.pause = false;
-  const n = seance.prog.length;
-  $('#lec-numero').textContent = 'Exercice '+(i+1)+' / '+n;
-  const restantTotal = seance.prog.slice(i).reduce((s,x)=>s+x.sec,0);
-  $('#lec-total').textContent = 'reste ≈ '+Math.ceil(restantTotal/60)+' min';
-  $('#lec-barre').style.width = (i/n*100)+'%';
-  $('#lec-cat').textContent = CATS[e.cat];
-  $('#lec-nom').textContent = e.nom;
-  $('#lec-consignes').innerHTML = e.consignes.map(c=>'<li>'+echapper(c)+'</li>').join('');
+  $('#lec-barre').style.width = (i/seance.prog.length*100)+'%';
   $('#lec-pause').textContent = '⏸';
   $('#lec-prec').disabled = i===0;
+  majTextesExo();
   rendreSon();
   majTemps();
   lancerTimer();
 }
+function majTextesExo(){
+  const i = seance.idx, e = seance.prog[i], n = seance.prog.length;
+  $('#lec-numero').textContent = t('lec.numero',{i:i+1, n});
+  const restantTotal = seance.prog.slice(i).reduce((s,x)=>s+x.sec,0);
+  $('#lec-total').textContent = t('lec.reste',{n:Math.ceil(restantTotal/60)});
+  $('#lec-cat').textContent = catNom(e.cat);
+  $('#lec-nom').textContent = nomExo(e);
+  $('#lec-consignes').innerHTML = consignesExo(e).map(c=>'<li>'+echapper(c)+'</li>').join('');
+}
 function majTemps(){
   const e = seance.prog[seance.idx];
   $('#lec-temps').textContent = mmss(seance.restant);
-  $('#lec-etat').textContent = seance.pause ? 'en pause' : 'en cours';
+  $('#lec-etat').textContent = seance.pause ? t('lec.enPause') : t('lec.enCours');
   $('#lec-cercle').setAttribute('stroke-dashoffset', String(CIRC*(1 - seance.restant/e.sec)));
 }
 function lancerTimer(){
@@ -1084,19 +1405,19 @@ function lancerTimer(){
 }
 function rendreSon(){
   const e = seance.prog[seance.idx], z = $('#lec-son'), mode = seance.prefs.mode;
-  if(!e.motif){ z.innerHTML = '<span class="doux">Pas de son pour cet exercice : suivez simplement les consignes.</span>'; return; }
+  if(!e.motif){ z.innerHTML = '<span class="doux">'+t('lec.pasDeSon')+'</span>'; return; }
   let html = '';
-  if(mode==='piano') html = '<button class="btn btn-principal" id="son-accomp">🎹 Lancer l\'accompagnement</button>';
-  else if(mode==='demo') html = '<button class="btn btn-principal" id="son-demo">▶ Écouter la démonstration</button>';
-  else html = '<button class="btn btn-discret btn-petit" id="son-demo">▶ Écouter un exemple (facultatif)</button>';
-  html += '<div class="transpo"><button id="son-moins" aria-label="Plus grave">−</button><span>Départ : <span class="note-actuelle" id="son-note">'+nomNote(baseExo(e))+'</span></span><button id="son-plus" aria-label="Plus aigu">+</button></div>';
+  if(mode==='piano') html = '<button class="btn btn-principal" id="son-accomp">'+t('lec.lancerAcc')+'</button>';
+  else if(mode==='demo') html = '<button class="btn btn-principal" id="son-demo">'+t('lec.demo')+'</button>';
+  else html = '<button class="btn btn-discret btn-petit" id="son-demo">'+t('lec.exemple')+'</button>';
+  html += '<div class="transpo"><button id="son-moins" aria-label="'+t('lec.grave')+'">−</button><span>'+t('lec.depart')+' <span class="note-actuelle" id="son-note">'+nomNote(baseExo(e))+'</span></span><button id="son-plus" aria-label="'+t('lec.aigu')+'">+</button></div>';
   z.innerHTML = html;
   const acc = $('#son-accomp');
   if(acc) acc.addEventListener('click', ()=>{
-    if(boucleActive){ stopSons(); acc.textContent='🎹 Lancer l\'accompagnement'; $('#son-note').textContent=nomNote(baseExo(e)); return; }
-    acc.textContent = '■ Arrêter l\'accompagnement';
+    if(boucleActive){ stopSons(); acc.textContent=t('lec.lancerAcc'); $('#son-note').textContent=nomNote(baseExo(e)); return; }
+    acc.textContent = t('lec.arreterAcc');
     accompagnement(e.motif, baseExo(e), MONTEE[seance.prefs.etat], b=>{
-      if(b===null){ acc.textContent='🎹 Relancer l\'accompagnement'; const sn=$('#son-note'); if(sn) sn.textContent=nomNote(baseExo(e)); }
+      if(b===null){ acc.textContent=t('lec.relancerAcc'); const sn=$('#son-note'); if(sn) sn.textContent=nomNote(baseExo(e)); }
       else { const sn=$('#son-note'); if(sn) sn.textContent=nomNote(b); }
     });
   });
@@ -1114,7 +1435,7 @@ $('#lec-pause').addEventListener('click', ()=>{
 $('#lec-suiv').addEventListener('click', ()=>{ if(seance.idx < seance.prog.length-1) allerExo(seance.idx+1); else terminerSeance(true); });
 $('#lec-prec').addEventListener('click', ()=>{ if(seance.idx>0) allerExo(seance.idx-1); });
 $('#lec-arreter').addEventListener('click', ()=>{
-  if(!confirm('Arrêter la séance ? Le temps déjà fait sera enregistré.')) return;
+  if(!confirm(t('lec.confirmArret'))) return;
   terminerSeance(false);
 });
 function terminerSeance(complete){
@@ -1127,70 +1448,72 @@ function terminerSeance(complete){
   }
   const p = seance.prefs; seance = null;
   if(complete){
-    $('#fin-resume').textContent = minutes+' minute'+(minutes>1?'s':'')+' d\'échauffement · '+LIBELLES.objectif[p.objectif]+'.';
+    dernierFin = { n:minutes, objectif:p.objectif };
+    majFin();
     montrerVue('ech-fin');
   } else {
-    toast(minutes>=1 ? 'Séance enregistrée ('+minutes+' min)' : 'Séance arrêtée');
+    toast(minutes>=1 ? t('lec.enregistree',{n:minutes}) : t('lec.arretee'));
     montrerVue('ech-config');
   }
 }
+function majFin(){ if(dernierFin) $('#fin-resume').textContent = t('fin.resume',{n:dernierFin.n, objectif:lib('objectif',dernierFin.objectif)}); }
 
 /* ---------- Exercices : piano ---------- */
-(function construirePiano(){
-  const blanches=[60,62,64,65,67,69,71,72], nomsB=['Do','Ré','Mi','Fa','Sol','La','Si','Do'];
+const pianoEl = $('#piano');
+function construirePiano(){
+  const blanches=[60,62,64,65,67,69,71,72];
   const noires=[[61,0],[63,1],[66,3],[68,4],[70,5]];
-  const p=$('#piano');
-  p.innerHTML = blanches.map((m,i)=>'<div class="blanche" data-m="'+m+'">'+nomsB[i]+'</div>').join('') +
+  pianoEl.innerHTML = blanches.map(m=>'<div class="blanche" data-m="'+m+'">'+nomSansOctave(m)+'</div>').join('') +
     noires.map(([m,i])=>'<div class="noire" data-m="'+m+'" style="left:calc('+((i+1)*12.5)+'% - 4%)"></div>').join('');
-  p.addEventListener('pointerdown', e=>{
-    const k=e.target.closest('[data-m]'); if(!k) return;
-    e.preventDefault();
-    note(Number(k.dataset.m), audio().currentTime+0.02, 1.2, 'piano');
-    k.classList.add('joue'); setTimeout(()=>k.classList.remove('joue'),250);
-  });
-})();
+}
+pianoEl.addEventListener('pointerdown', e=>{
+  const k=e.target.closest('[data-m]'); if(!k) return;
+  e.preventDefault();
+  note(Number(k.dataset.m), audio().currentTime+0.02, 1.2, 'piano');
+  k.classList.add('joue'); setTimeout(()=>k.classList.remove('joue'),250);
+});
 
 /* ---------- Exercices : chrono notes tenues ---------- */
 let chronoDebut=null, chronoRaf=null;
-const fmtSec = s => s.toFixed(1).replace('.',',')+' s';
 function majChronoInfos(){
-  const t=donnees.tenues;
-  if(!t.length){ $('#chrono-infos').textContent='Aucune mesure pour le moment.'; return; }
-  const meilleur=Math.max(...t.map(x=>x.sec));
-  const derniers=t.slice(-5).reverse().map(x=>fmtSec(x.sec)).join(' · ');
-  $('#chrono-infos').innerHTML='Record : <b>'+fmtSec(meilleur)+'</b><br>Dernières : '+derniers;
+  const tn=donnees.tenues;
+  if(!tn.length){ $('#chrono-infos').textContent=t('ex.aucuneMesure'); return; }
+  const meilleur=Math.max(...tn.map(x=>x.sec));
+  const derniers=tn.slice(-5).reverse().map(x=>fmtSec(x.sec)).join(' · ');
+  $('#chrono-infos').innerHTML=t('ex.record',{best:fmtSec(meilleur), last:derniers});
 }
+function majChronoBouton(){ $('#chrono-btn').textContent = chronoDebut===null ? t('ex.demarrer') : t('ex.arreter'); }
 function boucleChrono(){ $('#chrono-affiche').textContent=fmtSec((performance.now()-chronoDebut)/1000); chronoRaf=requestAnimationFrame(boucleChrono); }
 $('#chrono-btn').addEventListener('click', ()=>{
   const b=$('#chrono-btn');
   if(chronoDebut===null){
-    chronoDebut=performance.now(); b.textContent='Arrêter'; b.classList.replace('btn-principal','btn-ardoise'); boucleChrono();
+    chronoDebut=performance.now(); majChronoBouton(); b.classList.replace('btn-principal','btn-ardoise'); boucleChrono();
   } else {
     cancelAnimationFrame(chronoRaf);
     const sec=Math.round((performance.now()-chronoDebut)/100)/10;
-    chronoDebut=null; b.textContent='Démarrer'; b.classList.replace('btn-ardoise','btn-principal');
+    chronoDebut=null; majChronoBouton(); b.classList.replace('btn-ardoise','btn-principal');
     $('#chrono-affiche').textContent=fmtSec(sec);
     if(sec>=1){
       const ancien = donnees.tenues.length ? Math.max(...donnees.tenues.map(x=>x.sec)) : 0;
       donnees.tenues.push({date:new Date().toISOString(),sec}); sauver();
-      if(sec>ancien && ancien>0) toast('Nouveau record ! 🌟');
+      if(sec>ancien && ancien>0) toast(t('ex.nouveauRecord'));
     }
     majChronoInfos();
   }
 });
-majChronoInfos();
 
 /* ---------- Exercices : bibliothèque sonore ---------- */
 let filtreBiblio='tous';
-const FILTRES=[['tous','Tous'],['souffle','Souffle'],['sovt','Échauffement doux'],['tete','Voix de tête'],['transition','Transitions'],['aigus','Aigus'],['tenue','Notes tenues'],['corps','Détente']];
+const FILTRES=['tous','souffle','sovt','tete','transition','aigus','tenue','corps'];
 function rendreBiblio(){
-  $('#biblio-filtres').innerHTML = FILTRES.map(([v,l])=>'<button class="puce'+(v===filtreBiblio?' active':'')+'" data-f="'+v+'">'+l+'</button>').join('');
+  const ouverts = $$('#biblio-liste details[open]').map(d=>d.dataset.id);
+  $('#biblio-filtres').innerHTML = FILTRES.map(v=>'<button class="puce'+(v===filtreBiblio?' active':'')+'" data-f="'+v+'">'+(v==='tous'?t('ex.tous'):catNom(v))+'</button>').join('');
   const liste = EXOS.filter(e=>filtreBiblio==='tous' ? e.cat!=='retour' : e.cat===filtreBiblio);
   $('#biblio-liste').innerHTML = liste.map(e=>
-    '<details class="exo-carte"><summary><span>'+echapper(e.nom)+'</span></summary>'+
-    '<span class="badge ardoise" style="margin-top:8px">'+CATS[e.cat]+'</span>'+
-    '<ul class="consignes">'+e.consignes.map(c=>'<li>'+echapper(c)+'</li>').join('')+'</ul>'+
-    (e.motif ? '<div class="rangee"><button class="btn btn-secondaire btn-petit" data-demo="'+e.id+'">▶ Démonstration</button><button class="btn btn-secondaire btn-petit" data-piano="'+e.id+'">🎹 Au piano</button></div>' : '')+
+    '<details class="exo-carte" data-id="'+e.id+'"'+(ouverts.includes(e.id)?' open':'')+'><summary><span>'+echapper(nomExo(e))+'</span></summary>'+
+    '<span class="badge ardoise" style="margin-top:8px">'+catNom(e.cat)+'</span>'+
+    '<ul class="consignes">'+consignesExo(e).map(c=>'<li>'+echapper(c)+'</li>').join('')+'</ul>'+
+    (e.motif ? '<div class="rangee"><button class="btn btn-secondaire btn-petit" data-demo="'+e.id+'">'+t('ex.demoBtn')+'</button><button class="btn btn-secondaire btn-petit" data-piano="'+e.id+'">'+t('ex.pianoBtn')+'</button></div>' : '')+
     '</details>').join('');
 }
 $('#biblio-filtres').addEventListener('click', e=>{ const b=e.target.closest('[data-f]'); if(!b) return; filtreBiblio=b.dataset.f; rendreBiblio(); });
@@ -1201,10 +1524,9 @@ $('#biblio-liste').addEventListener('click', e=>{
   const base=58+ex.decal;
   stopSons();
   if(d) jouerMotif(ex.motif, base, 'voix');
-  else { const t=audio().currentTime+0.05; accord(base,t); jouerMotif(ex.motif, base, 'piano', t+0.8); }
+  else { const tt=audio().currentTime+0.05; accord(base,tt); jouerMotif(ex.motif, base, 'piano', tt+0.8); }
 });
 $('#biblio-stop').addEventListener('click', stopSons);
-rendreBiblio();
 
 /* ---------- Karaoké ---------- */
 const audioK=$('#k-audio');
@@ -1216,19 +1538,18 @@ $('#k-fichier').addEventListener('change', e=>{
   audioK.classList.remove('cache'); $('#k-vitesse-zone').classList.remove('cache');
   audioK.playbackRate=Number($('#k-vitesse').value)/100;
   nomMusique=f.name.replace(/\.[^.]+$/,'').slice(0,50);
-  toast('Musique chargée : '+f.name);
+  toast(t('k.chargee',{nom:f.name}));
 });
+function majVitesse(){ $('#k-vitesse-val').textContent=t('pct',{n:Number($('#k-vitesse').value)}); }
 $('#k-vitesse').addEventListener('input', e=>{
-  const v=Number(e.target.value); $('#k-vitesse-val').textContent=v+' %';
+  const v=Number(e.target.value); majVitesse();
   audioK.playbackRate=v/100; try{ audioK.preservesPitch=true; }catch(err){}
 });
 /* ---------- Enregistrements vocaux ---------- */
 let rec=null, flux=null, morceaux=[], recDebut=0, recTimer=null, recDepartMusique=0, priseEnAttente=null, urlAttente=null;
 const MAX_PRISE = 15*60;   // arrêt automatique après 15 minutes
-const fmtCourt = iso => new Date(iso).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' à '+new Date(iso).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const extAudio = type => type.includes('mp4') ? 'm4a' : (type.includes('ogg') ? 'ogg' : 'webm');
 const nomFichier = (nom,type) => (nom||'prise').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,60)+'.'+extAudio(type);
-const fmtMo = o => o < 1024*1024 ? Math.max(1,Math.round(o/1024))+' Ko' : (o/1024/1024).toFixed(1).replace('.',',')+' Mo';
 
 // Les fichiers créés par le micro n'indiquent pas toujours leur durée : on force le navigateur à la calculer
 function reparerDuree(a){
@@ -1246,23 +1567,23 @@ function telecharger(blob, nom){
 }
 function boutonRec(enCours){
   const b=$('#k-rec');
-  b.textContent = enCours ? '■ Arrêter l\'enregistrement' : '● Démarrer l\'enregistrement';
+  b.textContent = enCours ? t('k.arreter') : t('k.demarrer');
   b.classList.toggle('btn-principal', enCours); b.classList.toggle('btn-ardoise', !enCours);
 }
 function messageMicro(err){
   const n = err && err.name;
-  if(n==='NotAllowedError' || n==='SecurityError') return 'Micro refusé : autorisez-le dans les réglages de l\'application ou du navigateur.';
-  if(n==='NotFoundError' || n==='OverconstrainedError') return 'Aucun micro détecté sur cet appareil.';
-  if(n==='NotReadableError') return 'Le micro est déjà utilisé par une autre application.';
-  return 'Impossible d\'accéder au micro.';
+  if(n==='NotAllowedError' || n==='SecurityError') return t('k.microRefuse');
+  if(n==='NotFoundError' || n==='OverconstrainedError') return t('k.microAbsent');
+  if(n==='NotReadableError') return t('k.microOccupe');
+  return t('k.microErreur');
 }
 async function demarrerPrise(){
-  if(!navigator.mediaDevices || !window.MediaRecorder){ toast('Enregistrement non disponible sur cet appareil'); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){ toast(t('k.indispo')); return; }
   try{ flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}); }
   catch(err){ alert(messageMicro(err)); return; }
   morceaux=[];
   let options={};
-  for(const t of ['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)){ options={mimeType:t}; break; } }
+  for(const ty of ['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus']){ if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(ty)){ options={mimeType:ty}; break; } }
   try{ rec=new MediaRecorder(flux, options); }catch(e){ rec=new MediaRecorder(flux); }
   rec.ondataavailable=ev=>{ if(ev.data && ev.data.size) morceaux.push(ev.data); };
   rec.onstop=finPrise;
@@ -1272,39 +1593,39 @@ async function demarrerPrise(){
   boutonRec(true);
   const majRec=()=>{
     const s=Math.floor((Date.now()-recDebut)/1000);
-    $('#k-rec-etat').innerHTML='<span class="point-rec"></span>Enregistrement… '+mmss(s);
-    if(s>=MAX_PRISE && rec && rec.state==='recording'){ rec.stop(); toast('Arrêt automatique après 15 minutes'); }
+    $('#k-rec-etat').innerHTML='<span class="point-rec"></span>'+t('k.enCours')+mmss(s);
+    if(s>=MAX_PRISE && rec && rec.state==='recording'){ rec.stop(); toast(t('k.auto')); }
   };
   majRec(); recTimer=setInterval(majRec,1000);
 }
 function finPrise(){
   clearInterval(recTimer);
-  if(flux) flux.getTracks().forEach(t=>t.stop());
+  if(flux) flux.getTracks().forEach(tr=>tr.stop());
   if($('#k-avec').checked) audioK.pause();
   boutonRec(false); $('#k-rec-etat').textContent='';
   const type=(rec && rec.mimeType) || 'audio/webm';
   const blob=new Blob(morceaux,{type});
   const duree=Math.max(1, Math.round((Date.now()-recDebut)/1000));
-  if(blob.size < 500){ toast('Prise trop courte, rien n\'a été enregistré'); return; }
+  if(blob.size < 500){ toast(t('k.tropCourte')); return; }
   const date=new Date().toISOString();
-  const base=(nomMusique ? nomMusique+' · ' : '')+'Prise du '+fmtCourt(date);
+  const base=(nomMusique ? nomMusique+' · ' : '')+t('k.priseDu',{date:fmtCourt(date)});
   priseEnAttente={ blob, type, duree, date, nomDefaut:base };
   afficherAttente();
 }
-function afficherAttente(){
+function afficherAttente(nomSaisi){
   const z=$('#k-attente');
   if(urlAttente){ URL.revokeObjectURL(urlAttente); urlAttente=null; }
   if(!priseEnAttente){ z.innerHTML=''; return; }
   urlAttente=URL.createObjectURL(priseEnAttente.blob);
-  z.innerHTML='<div class="attente"><b>Nouvelle prise · '+mmss(priseEnAttente.duree)+'</b>'+
+  z.innerHTML='<div class="attente"><b>'+t('k.nouvelle')+mmss(priseEnAttente.duree)+'</b>'+
     '<audio controls preload="metadata" src="'+urlAttente+'"></audio>'+
-    '<label class="doux" for="k-nom">Nom de la prise</label><input type="text" id="k-nom" maxlength="80">'+
-    '<div class="rangee"><button class="btn btn-principal" id="k-garder">💾 Garder</button><button class="btn btn-secondaire" id="k-refaire">↺ Refaire</button><button class="btn btn-discret" id="k-jeter">Supprimer</button></div></div>';
-  $('#k-nom').value=priseEnAttente.nomDefaut;
+    '<label class="doux" for="k-nom">'+t('k.nomPrise')+'</label><input type="text" id="k-nom" maxlength="80">'+
+    '<div class="rangee"><button class="btn btn-principal" id="k-garder">'+t('k.garder')+'</button><button class="btn btn-secondaire" id="k-refaire">'+t('k.refaire')+'</button><button class="btn btn-discret" id="k-jeter">'+t('k.jeter')+'</button></div></div>';
+  $('#k-nom').value = nomSaisi!==undefined ? nomSaisi : priseEnAttente.nomDefaut;
   reparerDuree(z.querySelector('audio'));
   $('#k-garder').addEventListener('click', garderPrise);
   $('#k-refaire').addEventListener('click', ()=>{ priseEnAttente=null; afficherAttente(); if(audioK.src) audioK.currentTime=recDepartMusique; demarrerPrise(); });
-  $('#k-jeter').addEventListener('click', ()=>{ if(!confirm('Supprimer cette prise sans la garder ?')) return; priseEnAttente=null; afficherAttente(); });
+  $('#k-jeter').addEventListener('click', ()=>{ if(!confirm(t('k.confirmJeter'))) return; priseEnAttente=null; afficherAttente(); });
 }
 async function garderPrise(){
   const p=priseEnAttente; if(!p) return;
@@ -1313,16 +1634,16 @@ async function garderPrise(){
   try{
     await Stockage.ajouter('enregistrements', prise);
     priseEnAttente=null; afficherAttente();
-    toast('Prise gardée 💾');
+    toast(t('k.gardee'));
     rendreEnregistrements();
   }catch(e){
     console.warn(e);
-    alert(Stockage.mode!=='indexeddb' ? 'Cet appareil ne permet pas de garder les prises. Vous pouvez la télécharger avec le menu ⋮ du lecteur.' : 'La prise n\'a pas pu être gardée : l\'espace de stockage est peut-être plein.');
+    alert(Stockage.mode!=='indexeddb' ? t('k.erreurAppareil') : t('k.erreurPlein'));
   }
 }
 $('#k-rec').addEventListener('click', ()=>{
   if(rec && rec.state==='recording'){ rec.stop(); return; }
-  if(priseEnAttente && !confirm('La prise précédente n\'a pas été gardée. La remplacer par une nouvelle ?')) return;
+  if(priseEnAttente && !confirm(t('k.confirmRemplacer'))) return;
   priseEnAttente=null; afficherAttente();
   demarrerPrise();
 });
@@ -1335,15 +1656,15 @@ async function rendreEnregistrements(){
   selection=selection.filter(id=>prises.some(p=>p.id===id));
   const total=prises.reduce((s,p)=>s+(p.taille||0),0);
   $('#k-resume').textContent = prises.length
-    ? prises.length+' prise'+(prises.length>1?'s':'')+' · '+fmtMo(total)+(prises.length>1?' · cochez deux prises pour les comparer':'')
-    : (Stockage.mode==='indexeddb' ? 'Aucune prise gardée pour le moment. Enregistrez-vous puis touchez « Garder ».' : 'Cet appareil ne permet pas de garder les prises.');
+    ? t('k.resume',{n:prises.length, taille:fmtMo(total)})
+    : (Stockage.mode==='indexeddb' ? t('k.vide') : t('k.videIndispo'));
   $('#k-liste').innerHTML = prises.map(p=>{
     const url=URL.createObjectURL(p.blob); urlsListe.push(url);
     return '<li class="prise" data-id="'+p.id+'">'+
-      '<div class="prise-tete">'+(prises.length>1?'<input type="checkbox" class="prise-comp" aria-label="Comparer"'+(selection.includes(p.id)?' checked':'')+'>':'')+
+      '<div class="prise-tete">'+(prises.length>1?'<input type="checkbox" class="prise-comp" aria-label="'+t('k.comparer')+'"'+(selection.includes(p.id)?' checked':'')+'>':'')+
       '<div class="prise-info"><b>'+echapper(p.nom)+'</b><small>'+fmtCourt(p.date)+' · '+mmss(p.duree)+' · '+fmtMo(p.taille||0)+'</small></div></div>'+
       '<audio controls preload="metadata" src="'+url+'"></audio>'+
-      '<div class="prise-actions"><button data-act="renommer">✏️ Renommer</button><button data-act="telecharger">⬇ Télécharger</button><button data-act="supprimer">🗑 Supprimer</button></div></li>';
+      '<div class="prise-actions"><button data-act="renommer">'+t('k.renommer')+'</button><button data-act="telecharger">'+t('k.telecharger')+'</button><button data-act="supprimer">'+t('k.supprimer')+'</button></div></li>';
   }).join('');
   $$('#k-liste audio').forEach(reparerDuree);
   majComparaison();
@@ -1355,15 +1676,15 @@ $('#k-liste').addEventListener('click', async e=>{
   const b=e.target.closest('[data-act]'); if(!b) return;
   const p=prises.find(x=>x.id===b.closest('.prise').dataset.id); if(!p) return;
   if(b.dataset.act==='renommer'){
-    const nom=prompt('Nouveau nom de la prise :', p.nom);
+    const nom=prompt(t('k.promptNom'), p.nom);
     if(nom===null || !nom.trim()) return;
     p.nom=nom.trim().slice(0,80);
-    await Stockage.ajouter('enregistrements', p); toast('Prise renommée'); rendreEnregistrements();
+    await Stockage.ajouter('enregistrements', p); toast(t('k.renommee')); rendreEnregistrements();
   }
   if(b.dataset.act==='telecharger') telecharger(p.blob, nomFichier(p.nom, p.type||'audio/webm'));
   if(b.dataset.act==='supprimer'){
-    if(!confirm('Supprimer définitivement « '+p.nom+' » ?')) return;
-    await Stockage.supprimer('enregistrements', p.id); toast('Prise supprimée'); rendreEnregistrements();
+    if(!confirm(t('k.confirmSuppr',{nom:p.nom}))) return;
+    await Stockage.supprimer('enregistrements', p.id); toast(t('k.supprimee')); rendreEnregistrements();
   }
 });
 $('#k-liste').addEventListener('change', e=>{
@@ -1378,7 +1699,7 @@ $('#k-liste').addEventListener('change', e=>{
 /* ---------- Comparer deux prises (bascule A/B à la même position) ---------- */
 const compA=new Audio(), compB=new Audio();
 let compActif='a', compUrls=[], compIds='', compDuree=0, compRaf=null, compGlisse=false;
-function arreterComparaison(){ compA.pause(); compB.pause(); cancelAnimationFrame(compRaf); $('#comp-lecture').textContent='▶ Écouter'; }
+function arreterComparaison(){ compA.pause(); compB.pause(); cancelAnimationFrame(compRaf); $('#comp-lecture').textContent=t('k.ecouter'); }
 function majComparaison(){
   const z=$('#k-comp');
   if(selection.length!==2){ arreterComparaison(); z.classList.add('cache'); compIds=''; return; }
@@ -1400,10 +1721,10 @@ function majComparaison(){
 const lecteur = c => c==='a' ? compA : compB;
 function choisirCote(c, garderPosition){
   const ancien=lecteur(compActif), nouveau=lecteur(c), jouait=!ancien.paused;
-  if(garderPosition && c!==compActif){ const t=ancien.currentTime; ancien.pause(); try{ nouveau.currentTime=t; }catch(e){} if(jouait) nouveau.play().catch(()=>{}); }
+  if(garderPosition && c!==compActif){ const tps=ancien.currentTime; ancien.pause(); try{ nouveau.currentTime=tps; }catch(e){} if(jouait) nouveau.play().catch(()=>{}); }
   compActif=c;
   $('#comp-a').classList.toggle('actif', c==='a'); $('#comp-b').classList.toggle('actif', c==='b');
-  $('#comp-bascule').textContent='⇄ Passer à '+(c==='a'?'B':'A');
+  $('#comp-bascule').textContent=t('k.passerA',{c: c==='a'?'B':'A'});
 }
 function suiviComparaison(){
   const a=lecteur(compActif);
@@ -1413,13 +1734,13 @@ function suiviComparaison(){
 [compA,compB].forEach(a=>a.addEventListener('ended', ()=>{ if(a===lecteur(compActif)) arreterComparaison(); }));
 $('#comp-lecture').addEventListener('click', ()=>{
   const a=lecteur(compActif);
-  if(a.paused){ $$('#k-liste audio, #k-attente audio').forEach(x=>x.pause()); audioK.pause(); a.play().then(()=>{ $('#comp-lecture').textContent='⏸ Pause'; suiviComparaison(); }).catch(()=>{}); }
+  if(a.paused){ $$('#k-liste audio, #k-attente audio').forEach(x=>x.pause()); audioK.pause(); a.play().then(()=>{ $('#comp-lecture').textContent=t('k.pauseBtn'); suiviComparaison(); }).catch(()=>{}); }
   else arreterComparaison();
 });
 $('#comp-bascule').addEventListener('click', ()=>{ choisirCote(compActif==='a'?'b':'a', true); });
 $$('.comp-col').forEach(c=>c.addEventListener('click', ()=>choisirCote(c.dataset.cote, true)));
 $('#comp-pos').addEventListener('input', e=>{ compGlisse=true; $('#comp-temps').textContent=mmss(Math.floor(e.target.value/1000*compDuree)); });
-$('#comp-pos').addEventListener('change', e=>{ compGlisse=false; const t=e.target.value/1000*compDuree; [compA,compB].forEach(a=>{ try{ a.currentTime=Math.min(t, Math.max(0,(a.duration&&isFinite(a.duration)?a.duration:t)-0.05)); }catch(err){} }); });
+$('#comp-pos').addEventListener('change', e=>{ compGlisse=false; const tps=e.target.value/1000*compDuree; [compA,compB].forEach(a=>{ try{ a.currentTime=Math.min(tps, Math.max(0,(a.duration&&isFinite(a.duration)?a.duration:tps)-0.05)); }catch(err){} }); });
 
 /* ---------- Statistiques ---------- */
 function serieJours(){
@@ -1431,25 +1752,109 @@ function serieJours(){
 }
 function meilleureTenue(){ return donnees.tenues.length ? fmtSec(Math.max(...donnees.tenues.map(x=>x.sec))) : '–'; }
 
-/* ---------- Accueil ---------- */
-const CONSEILS=[
-  "Une voix de tête soufflée se renforce avec des sons légers mais nets : « ng », « gué », « nié ».",
-  "Buvez de l'eau tout au long de la journée : vos cordes vocales s'hydratent de l'intérieur.",
-  "Dans les aigus, pensez « léger et vers l'avant » plutôt que « fort et vers le haut ».",
-  "Une cassure n'est pas un défaut : c'est un passage que l'on apprend à adoucir, jour après jour.",
-  "Avant une note tenue, inspirez calmement par le nez : les épaules restent basses.",
-  "Dix minutes chaque jour valent mieux qu'une heure une fois par semaine.",
-  "Si la gorge serre, revenez aux bulles des lèvres : elles remettent la voix en place.",
-  "Enregistrez-vous : l'oreille entend mieux de l'extérieur que de l'intérieur.",
-  "La mâchoire relâchée est la meilleure alliée des aigus.",
-  "Pour les ballades, la stabilité vient du souffle régulier, pas de la force.",
-  "Une voix fatiguée a besoin de douceur : réduisez le volume, pas le plaisir."
+/* ---------- Conseils (avec source cliquable) ---------- */
+const SOURCES = {
+  NIDCD: { nom:"NIDCD – National Institutes of Health", url:"https://www.nidcd.nih.gov/health/taking-care-your-voice" },
+  ASHA:  { nom:"ASHA – American Speech-Language-Hearing Association", url:"https://www.asha.org/practice-portal/clinical-topics/voice-disorders/" },
+  ENT:   { nom:"ENT Health – Hoarseness", url:"https://www.enthealth.org/conditions/hoarseness/" }
+};
+// c(source, texte français, texte anglais) — source null : conseil maison, sans lien
+const c = (src, fr, en) => ({ src, fr, en });
+const CONSEILS = [
+  // Respiration et posture
+  c('NIDCD',"Avant de chanter, prenez quelques respirations calmes : une bonne préparation aide à éviter les tensions inutiles.","Before singing, take a few calm breaths: good preparation helps avoid unnecessary tension."),
+  c('NIDCD',"Gardez les épaules détendues pendant l'inspiration : elles n'ont pas besoin de monter pour remplir les poumons.","Keep your shoulders relaxed as you breathe in: they don't need to rise to fill your lungs."),
+  c('NIDCD',"Imaginez que votre cage thoracique reste souple pendant que vous chantez : évitez de bloquer votre respiration.","Imagine your rib cage staying flexible while you sing: avoid holding your breath."),
+  c('ASHA',"Pour travailler votre souffle, essayez de produire un « sss » régulier pendant quelques secondes, sans forcer.","To work on your breath, try making a steady “sss” for a few seconds, without forcing."),
+  c('NIDCD',"Ne cherchez pas à vider complètement vos poumons avant chaque phrase : gardez une respiration confortable.","Don't try to empty your lungs completely before each phrase: keep your breathing comfortable."),
+  c('NIDCD',"Une posture équilibrée facilite le travail vocal : gardez la tête alignée avec le reste du corps.","A balanced posture makes vocal work easier: keep your head aligned with the rest of your body."),
+  c('ASHA',"Relâchez votre nuque avant de chanter : une posture crispée peut favoriser les tensions musculaires.","Relax your neck before singing: a tense posture can encourage muscle tension."),
+  c('NIDCD',"Pour une phrase longue, anticipez votre respiration plutôt que d'attendre d'être à bout de souffle.","For a long phrase, plan your breath rather than waiting until you run out of air."),
+  c('ASHA',"Entraînez-vous à expirer régulièrement sur un « fff » : observez si votre débit d'air reste stable.","Practise breathing out steadily on an “fff”: notice whether your airflow stays even."),
+  c('NIDCD',"Une respiration confortable commence sans précipitation : évitez les inspirations bruyantes et forcées.","Comfortable breathing starts unhurried: avoid noisy, forced breaths in."),
+  c('NIDCD',"Ne bloquez pas votre ventre pendant que vous chantez : laissez votre respiration s'adapter naturellement.","Don't lock your belly while you sing: let your breathing adapt naturally."),
+  c('ASHA',"Essayez de parler puis de chanter une même phrase : cela peut vous aider à retrouver une émission vocale naturelle.","Try speaking, then singing the same phrase: it can help you find a natural way of producing your voice."),
+  c('NIDCD',"Votre posture influence votre confort vocal : évitez de chanter avec la tête constamment projetée vers l'avant.","Your posture affects your vocal comfort: avoid singing with your head constantly pushed forward."),
+  c('ASHA',"Pour travailler votre endurance, commencez par des phrases courtes et augmentez progressivement leur longueur.","To build endurance, start with short phrases and gradually make them longer."),
+  c('NIDCD',"Le souffle ne doit pas devenir une compétition : privilégiez la régularité plutôt que la quantité d'air.","Breath isn't a competition: favour steadiness over the amount of air."),
+  // Échauffement et résonance
+  c('ASHA',"Commencez votre échauffement par un léger bourdonnement sur « mmm » : gardez une sensation confortable.","Start your warm-up with a gentle hum on “mmm”: keep it feeling comfortable."),
+  c('ASHA',"Les vibrations des lèvres, ou « lip trills », permettent de travailler la voix avec une occlusion partielle du conduit vocal.","Lip trills let you work your voice with your vocal tract partly closed."),
+  c('ASHA',"Essayez de faire glisser doucement votre voix du grave vers l'aigu sur « ou » sans chercher à atteindre vos limites.","Try gently sliding your voice from low to high on “oo”, without trying to reach your limits."),
+  c('ASHA',"Le son « ng », comme à la fin du mot « parking », peut servir à explorer différentes sensations de résonance.","The “ng” sound, as at the end of “sing”, can help you explore different resonance sensations."),
+  c('NIDCD',"Un échauffement progressif prépare votre voix aux exigences du chant : évitez de commencer directement par vos notes extrêmes.","A gradual warm-up prepares your voice for the demands of singing: avoid starting straight on your extreme notes."),
+  c('ASHA',"Alternez les sons « m », « n » et « ou » pour explorer différentes sensations de résonance.","Alternate “m”, “n” and “oo” sounds to explore different resonance sensations."),
+  c('ASHA',"Les sirènes vocales permettent de parcourir votre tessiture sans rester bloqué sur une seule note.","Vocal sirens let you travel through your range without getting stuck on one note."),
+  c('ASHA',"Essayez les gammes sur « mi-me-ma-mo-mou » pour associer précision des voyelles et régularité vocale.","Try scales on “mee-meh-mah-moh-moo” to combine precise vowels with an even voice."),
+  c('ASHA',"Une paille peut servir à pratiquer la phonation avec un conduit vocal semi-occlus : commencez doucement et sans douleur.","A straw can be used to practise singing with a semi-occluded vocal tract: start gently and without pain."),
+  c('ASHA',"Un échauffement efficace n'a pas besoin d'être spectaculaire : recherchez avant tout une émission confortable.","An effective warm-up doesn't need to be spectacular: above all, aim for a comfortable sound."),
+  c('ASHA',"Après une séance exigeante, quelques vocalises douces peuvent accompagner un retour progressif au calme.","After a demanding session, a few gentle vocalises can help you wind down gradually."),
+  c('ASHA',"Ne cherchez pas à obtenir immédiatement un son puissant pendant l'échauffement : commencez par une intensité modérée.","Don't aim for a powerful sound straight away during your warm-up: start at a moderate intensity."),
+  c('ASHA',"Variez les vocalises plutôt que de répéter toujours le même exercice : chaque son permet d'explorer une coordination différente.","Vary your vocalises rather than always repeating the same exercise: each sound explores a different coordination."),
+  c('ENT',"Si un exercice provoque une gêne, arrêtez-le et revenez à une émission vocale confortable.","If an exercise causes discomfort, stop it and go back to comfortable singing."),
+  c('ASHA',"La qualité d'un échauffement se mesure aussi à votre confort : chanter plus fort n'est pas forcément chanter mieux.","A warm-up's quality is also measured by your comfort: singing louder isn't necessarily singing better."),
+  // Justesse, registre et technique
+  c('ASHA',"Pour améliorer votre justesse, chantez une note après l'avoir écoutée attentivement, puis comparez les deux sons.","To improve your pitch, sing a note after listening to it carefully, then compare the two sounds."),
+  c('ASHA',"Travaillez les intervalles lentement avant d'augmenter la vitesse : la précision vient avant la rapidité.","Work on intervals slowly before speeding up: accuracy comes before speed."),
+  c('NIDCD',"Lorsque vous travaillez les aigus, essayez de réduire légèrement l'intensité plutôt que de pousser davantage.","When working on high notes, try reducing the intensity slightly rather than pushing harder."),
+  c('ASHA',"Une transition entre deux registres peut être travaillée avec des glissandos doux et progressifs.","A transition between two registers can be worked on with gentle, gradual glides."),
+  c('ASHA',"Ne confondez pas puissance et tension : un son plus fort ne nécessite pas forcément davantage de pression.","Don't confuse power with tension: a louder sound doesn't necessarily need more pressure."),
+  c('ASHA',"Pour stabiliser une note tenue, choisissez une hauteur confortable et observez la régularité de votre son.","To steady a held note, choose a comfortable pitch and listen to how even your sound is."),
+  c('ASHA',"Enregistrez une gamme puis réécoutez-la : vous pourrez repérer les notes imprécises plus facilement.","Record a scale and listen back: you'll spot the inaccurate notes more easily."),
+  c('ASHA',"Travaillez les passages difficiles à tempo lent avant de les replacer dans la chanson complète.","Work on difficult passages at a slow tempo before putting them back into the full song."),
+  c('ASHA',"Pour explorer votre voix de tête, commencez par des sons légers dans une zone confortable.","To explore your head voice, start with light sounds in a comfortable range."),
+  c('ASHA',"Les changements de voyelles peuvent modifier la sensation et la qualité du son : expérimentez sans rigidifier votre mâchoire.","Changing vowels can alter how the sound feels and its quality: experiment without stiffening your jaw."),
+  c('ASHA',"Essayez de chanter une phrase sur une seule voyelle avant d'ajouter les paroles : cela permet de se concentrer sur la ligne mélodique.","Try singing a phrase on a single vowel before adding the lyrics: it lets you focus on the melodic line."),
+  c('ASHA',"Pour améliorer votre vibrato, commencez par stabiliser une note confortable sans chercher à provoquer des oscillations.","To improve your vibrato, start by steadying a comfortable note without trying to force oscillations."),
+  c('ASHA',"La justesse dépend aussi de votre écoute : prenez le temps d'identifier la note de départ avant de chanter.","Pitch also depends on listening: take time to identify the starting note before you sing."),
+  c('ASHA',"Chantez une phrase à plusieurs intensités confortables : cela vous aide à explorer les nuances sans perdre le contrôle.","Sing a phrase at several comfortable volumes: it helps you explore dynamics without losing control."),
+  c('ASHA',"Une voix expressive ne repose pas uniquement sur les notes : le rythme, les nuances et l'articulation comptent aussi.","An expressive voice isn't only about notes: rhythm, dynamics and articulation matter too."),
+  // Santé vocale et habitudes
+  c('NIDCD',"Buvez régulièrement de l'eau au cours de la journée : une bonne hydratation participe à la santé de votre voix.","Drink water regularly throughout the day: good hydration supports a healthy voice."),
+  c('NIDCD',"Accordez des pauses à votre voix : les périodes de repos permettent de limiter la fatigue liée à une utilisation intensive.","Give your voice breaks: rest periods help limit the fatigue that comes from heavy use."),
+  c('NIDCD',"Évitez de chanter lorsque votre voix est enrouée ou particulièrement fatiguée : elle a besoin de récupérer.","Avoid singing when your voice is hoarse or very tired: it needs to recover."),
+  c('NIDCD',"Crier régulièrement peut solliciter excessivement vos plis vocaux : préservez votre voix en utilisant un volume modéré.","Shouting often can overwork your vocal folds: protect your voice by using a moderate volume."),
+  c('NIDCD',"Parler fort dans un environnement bruyant augmente l'effort vocal : rapprochez-vous de votre interlocuteur si possible.","Talking loudly in a noisy place increases vocal effort: move closer to the person you're talking to if you can."),
+  c('NIDCD',"Évitez de vous racler constamment la gorge : essayez plutôt de boire une gorgée d'eau ou d'avaler doucement.","Avoid constantly clearing your throat: try a sip of water or a gentle swallow instead."),
+  c('NIDCD',"Le sommeil participe à votre récupération physique : une bonne nuit peut aussi favoriser votre confort vocal.","Sleep supports your physical recovery: a good night can also help your vocal comfort."),
+  c('NIDCD',"La fumée de cigarette irrite les plis vocaux : évitez autant que possible le tabagisme et le tabagisme passif.","Cigarette smoke irritates the vocal folds: avoid smoking and second-hand smoke as much as possible."),
+  c('NIDCD',"Un air intérieur très sec peut accentuer l'inconfort : un humidificateur peut être utile lorsque l'environnement le nécessite.","Very dry indoor air can add to discomfort: a humidifier can help when needed."),
+  c('NIDCD',"Lorsque vous êtes malade, adaptez votre pratique vocale : une infection peut rendre votre voix plus vulnérable.","When you're ill, adapt your vocal practice: an infection can make your voice more vulnerable."),
+  c('NIDCD',"Évitez de chuchoter pour économiser votre voix lorsqu'elle est fatiguée : privilégiez plutôt le repos vocal.","Avoid whispering to spare a tired voice: vocal rest is a better choice."),
+  c('NIDCD',"Si vous utilisez beaucoup votre voix dans la journée, répartissez vos périodes de chant et de repos.","If you use your voice a lot during the day, spread out your singing and rest periods."),
+  c('NIDCD',"Une bonne condition physique générale contribue à l'endurance et à la posture nécessaires pour chanter confortablement.","Good general fitness supports the stamina and posture you need to sing comfortably."),
+  c('NIDCD',"Si vous perdez régulièrement vos aigus ou ressentez une douleur en chantant, ne forcez pas et demandez un avis spécialisé.","If you regularly lose your high notes or feel pain when singing, don't force it: get a specialist's opinion."),
+  c('ENT',"Un enrouement persistant mérite une évaluation médicale : ne considérez pas une voix constamment fatiguée comme normale.","Persistent hoarseness deserves a medical check: don't treat a constantly tired voice as normal.")
 ];
+let indexConseil = null;   // null = conseil du jour
+const ICONE_LIEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+function rendreConseil(){
+  if(indexConseil===null){
+    const d=new Date(), jourAn=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+    indexConseil = jourAn % CONSEILS.length;
+  }
+  const cs = CONSEILS[indexConseil];
+  $('#conseil-jour').textContent = cs[langue] || cs.fr;
+  const a = $('#conseil-source'), s = cs.src && SOURCES[cs.src];
+  if(s){
+    a.href = s.url;
+    a.innerHTML = ICONE_LIEN+'<span>'+echapper(t('acc.source')+' '+s.nom)+'</span>';
+    a.setAttribute('aria-label', t('acc.source')+' '+s.nom+' ('+t('acc.nouvelOnglet')+')');
+    a.classList.remove('cache');
+  } else {
+    a.removeAttribute('href'); a.innerHTML=''; a.classList.add('cache');
+  }
+}
+$('#conseil-autre').addEventListener('click', ()=>{
+  let i; do{ i=Math.floor(Math.random()*CONSEILS.length); }while(i===indexConseil && CONSEILS.length>1);
+  indexConseil=i; rendreConseil();
+});
+
+/* ---------- Accueil ---------- */
 function rendreAccueil(){
   const d=new Date();
-  $('#date-jour').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-  const jourAn=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
-  $('#conseil-jour').textContent=CONSEILS[jourAn%CONSEILS.length];
+  $('#date-jour').textContent=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
+  rendreConseil();
   const limite=Date.now()-7*86400000;
   const semaine=donnees.seances.filter(s=>new Date(s.date).getTime()>=limite);
   $('#acc-seances').textContent=semaine.length;
@@ -1460,7 +1865,6 @@ function rendreAccueil(){
 
 /* ---------- Suivi ---------- */
 let ressenti=null;
-const RESSENTIS={1:'😣 Difficile',2:'🙁 Moyenne',3:'😐 Correcte',4:'🙂 Bonne',5:'😍 Excellente'};
 $('#sv-ressenti').addEventListener('click', e=>{
   const p=e.target.closest('.puce'); if(!p) return;
   ressenti=Number(p.dataset.val);
@@ -1468,10 +1872,10 @@ $('#sv-ressenti').addEventListener('click', e=>{
 });
 $('#sv-ajouter').addEventListener('click', ()=>{
   const texte=$('#sv-note').value.trim();
-  if(!ressenti && !texte){ toast('Choisissez un ressenti ou écrivez une note'); return; }
+  if(!ressenti && !texte){ toast(t('sv.choisir')); return; }
   donnees.journal.push({date:new Date().toISOString(), ressenti, texte}); sauver();
   ressenti=null; $('#sv-note').value=''; $$('#sv-ressenti .puce').forEach(x=>x.classList.remove('active'));
-  toast('Ajouté à votre journal 💜');
+  toast(t('sv.ajoute'));
   rendreSuivi();
 });
 function rendreSuivi(){
@@ -1484,18 +1888,18 @@ function rendreSuivi(){
   const mins=jours.map(d=>donnees.seances.filter(s=>jourCle(s.date)===jourCle(d)).reduce((a,s)=>a+s.minutes,0));
   const max=Math.max(10,...mins);
   $('#sv-barres').innerHTML=jours.map((d,i)=>
-    '<div class="barre-j"><span>'+(mins[i]||'')+'</span><div class="b" style="height:'+(mins[i]/max*100)+'%"></div><span>'+d.toLocaleDateString('fr-FR',{weekday:'short'})+'</span></div>').join('');
+    '<div class="barre-j"><span>'+(mins[i]||'')+'</span><div class="b" style="height:'+(mins[i]/max*100)+'%"></div><span>'+d.toLocaleDateString(LOC(),{weekday:'short'})+'</span></div>').join('');
   const elements=[
-    ...donnees.seances.map((s,i)=>({type:'s',i,date:s.date,html:'<b>🌬️ Échauffement · '+s.minutes+' min</b><small>'+LIBELLES.objectif[s.objectif]+' · '+LIBELLES.etat[s.etat]+(s.complete?'':' · interrompu')+'</small>'})),
-    ...donnees.journal.map((j,i)=>({type:'j',i,date:j.date,html:'<b>📖 '+(j.ressenti?RESSENTIS[j.ressenti]:'Note')+'</b>'+(j.texte?'<div>'+echapper(j.texte).replace(/\n/g,'<br>')+'</div>':'')}))
+    ...donnees.seances.map((s,i)=>({type:'s',i,date:s.date,html:'<b>'+t('sv.echauffement',{n:s.minutes})+'</b><small>'+lib('objectif',s.objectif)+' · '+lib('etat',s.etat)+(s.complete?'':t('sv.interrompu'))+'</small>'})),
+    ...donnees.journal.map((j,i)=>({type:'j',i,date:j.date,html:'<b>📖 '+(j.ressenti?t('r.'+j.ressenti).replace(/^\S+\s/,''):t('sv.note'))+'</b>'+(j.texte?'<div>'+echapper(j.texte).replace(/\n/g,'<br>')+'</div>':'')}))
   ].sort((a,b)=>new Date(b.date)-new Date(a.date));
   $('#sv-histo').innerHTML = elements.length ? elements.map(x=>
-    '<li><div class="contenu"><small>'+new Date(x.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</small>'+x.html+'</div><button class="suppr" data-type="'+x.type+'" data-i="'+x.i+'" aria-label="Supprimer">✕</button></li>').join('')
-    : '<li class="doux">Votre historique apparaîtra ici après votre premier échauffement ou votre première note.</li>';
+    '<li><div class="contenu"><small>'+new Date(x.date).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'</small>'+x.html+'</div><button class="suppr" data-type="'+x.type+'" data-i="'+x.i+'" aria-label="'+t('sv.supprAria')+'">✕</button></li>').join('')
+    : '<li class="doux">'+t('sv.vide')+'</li>';
 }
 $('#sv-histo').addEventListener('click', e=>{
   const b=e.target.closest('.suppr'); if(!b) return;
-  if(!confirm('Supprimer cet élément ?')) return;
+  if(!confirm(t('sv.confirmSuppr'))) return;
   const liste = b.dataset.type==='s' ? donnees.seances : donnees.journal;
   liste.splice(Number(b.dataset.i),1); sauver(); rendreSuivi();
 });
@@ -1509,9 +1913,9 @@ function ajusterTitres(){
     while(h.scrollWidth>h.clientWidth+1 && taille>14 && n<40){ taille-=1; h.style.fontSize=taille+'px'; n++; }
   });
 }
-window.addEventListener('resize', ajusterTitres);
-window.addEventListener('orientationchange', ()=>setTimeout(ajusterTitres,200));
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajusterTitres);
+window.addEventListener('resize', ()=>ajusterTitres());
+window.addEventListener('orientationchange', ()=>setTimeout(()=>ajusterTitres(),200));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>ajusterTitres());
 // Sous-titres des tuiles : une seule ligne, même taille pour les quatre
 function ajusterTuiles(){
   const smalls=$$('.tuile small'); if(!smalls.length || !smalls[0].offsetParent) return;
@@ -1533,8 +1937,44 @@ const _montrerVue=montrerVue; montrerVue=function(id){ _montrerVue(id); ajusterT
   bv.addEventListener('click', fermer);   // un toucher permet de passer
 })();
 
+/* ---------- Appliquer la langue à toute l'interface ---------- */
+function appliquerLangue(){
+  document.documentElement.lang = langue;
+  $$('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-html]').forEach(el=>{ el.innerHTML = t(el.dataset.i18nHtml); });
+  $$('[data-i18n-attr]').forEach(el=>{
+    el.dataset.i18nAttr.split(';').forEach(paire=>{ const [attr,cle]=paire.split(':'); if(attr && cle) el.setAttribute(attr.trim(), t(cle.trim())); });
+  });
+  $$('#pa-langue .puce').forEach(b=>{ b.classList.toggle('active', b.dataset.langue===langue); b.setAttribute('aria-pressed', b.dataset.langue===langue); });
+  // Éléments construits par le code
+  construirePiano(); rendreBiblio(); majChronoInfos(); majChronoBouton(); majVitesse();
+  boutonRec(!!(rec && rec.state==='recording'));
+  if(!rec || rec.state!=='recording') $('#k-rec-etat').textContent='';
+  if(priseEnAttente){ const champ=$('#k-nom'); afficherAttente(champ ? champ.value : undefined); }
+  $('#comp-lecture').textContent = (lecteur(compActif).paused) ? t('k.ecouter') : t('k.pauseBtn');
+  choisirCote(compActif, false);
+  if(prefsProgramme) remplirApercu();
+  majFin();
+  if(seance){ majTextesExo(); majTemps(); stopSons(); rendreSon(); }
+  // Page affichée
+  const active = $('.page.active');
+  if(active) rendrePage(active.id);
+  ajusterTitres();
+}
+async function changerLangue(l, silencieux){
+  if(!LANGUES.includes(l)) return;
+  langue = l;
+  try{ localStorage.setItem(CLE_LANGUE, l); }catch(e){}
+  appliquerLangue();
+  try{ await Stockage.ecrireEtat('langue', l); }catch(e){}
+  if(!silencieux) toast(t('pa.langueChangee'));
+}
+$('#pa-langue').addEventListener('click', e=>{
+  const b=e.target.closest('[data-langue]'); if(!b || b.dataset.langue===langue) return;
+  changerLangue(b.dataset.langue);
+});
+
 /* ---------- Paramètres : sauvegarde, restauration, suppression ---------- */
-const fmtDateHeure = iso => new Date(iso).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+' à '+new Date(iso).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 async function rendreParametres(){
   $('.reglages').classList.add('active');
   const lesPrises = await Stockage.lireCollection('enregistrements').catch(()=>[]);
@@ -1543,34 +1983,34 @@ async function rendreParametres(){
   const pers = await Stockage.persistant();
   const ligne = (a,b) => '<li><span>'+a+'</span><span>'+b+'</span></li>';
   $('#pa-infos').innerHTML =
-    ligne('Séances d\'échauffement', donnees.seances.length) +
-    ligne('Notes de journal', donnees.journal.length) +
-    ligne('Mesures de notes tenues', donnees.tenues.length) +
-    ligne('Enregistrements', nbPrises ? nbPrises+' · '+fmtMo(taillePrises) : '0') +
-    ligne('Stockage', Stockage.mode==='indexeddb' ? 'Base de l\'appareil' : 'Mode de secours') +
-    ligne('Stockage protégé', pers ? 'Oui' : 'Pas encore') +
-    (est && est.usage!=null ? ligne('Espace utilisé', (est.usage/1024/1024).toFixed(1).replace('.',',')+' Mo') : '');
-  const derniere = await Stockage.lireEtat('derniereSauvegarde');
-  $('#pa-derniere').innerHTML = derniere ? 'Dernière sauvegarde : <b>'+fmtDateHeure(derniere)+'</b>' : 'Aucune sauvegarde pour le moment.';
-  $('#pa-version').textContent = 'Lovwane Studio · version '+APP_VERSION;
+    ligne(t('pa.iSeances'), donnees.seances.length) +
+    ligne(t('pa.iJournal'), donnees.journal.length) +
+    ligne(t('pa.iTenues'), donnees.tenues.length) +
+    ligne(t('pa.iPrises'), nbPrises ? nbPrises+' · '+fmtMo(taillePrises) : '0') +
+    ligne(t('pa.iStockage'), Stockage.mode==='indexeddb' ? t('pa.base') : t('pa.secours')) +
+    ligne(t('pa.iProtege'), pers ? t('pa.oui') : t('pa.pasEncore')) +
+    (est && est.usage!=null ? ligne(t('pa.iEspace'), fmtMo(est.usage)) : '');
+  const derniere = await Stockage.lireEtat('derniereSauvegarde').catch(()=>null);
+  $('#pa-derniere').innerHTML = derniere ? t('pa.derniere',{date:fmtDateHeure(derniere)}) : t('pa.aucune');
+  $('#pa-version').textContent = t('pa.version',{v:APP_VERSION});
 }
 window.addEventListener('hashchange', ()=>{ if(location.hash!=='#parametres') $('.reglages').classList.remove('active'); });
 
 $('#pa-exporter').addEventListener('click', async ()=>{
   const contenu = { application:'Lovwane Studio', format:1, version:APP_VERSION, exporteLe:new Date().toISOString(),
-    donnees:{ seances:donnees.seances, journal:donnees.journal, tenues:donnees.tenues, prefs:donnees.prefs } };
+    donnees:{ seances:donnees.seances, journal:donnees.journal, tenues:donnees.tenues, prefs:donnees.prefs, langue } };
   const blob = new Blob([JSON.stringify(contenu,null,2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href=url; a.download='lovwane-sauvegarde-'+jourCle(new Date())+'.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 3000);
   await Stockage.ecrireEtat('derniereSauvegarde', new Date().toISOString());
-  toast('Sauvegarde téléchargée 💾');
+  toast(t('pa.exportee'));
   rendreParametres();
 });
 
 function validerSauvegarde(obj){
-  if(!obj || obj.application!=='Lovwane Studio' || typeof obj.donnees!=='object' || !obj.donnees) throw new Error("Ce fichier n'est pas une sauvegarde Lovwane Studio.");
+  if(!obj || obj.application!=='Lovwane Studio' || typeof obj.donnees!=='object' || !obj.donnees) throw new Error(t('pa.pasSauvegarde'));
   const d = obj.donnees, estDate = v => typeof v==='string' && !isNaN(Date.parse(v)), liste = v => Array.isArray(v) ? v : [];
   const id = v => (typeof v==='string' && v.length<=64) ? v : nouvelId();
   const seances = liste(d.seances).filter(x=>x && estDate(x.date) && Number.isFinite(x.minutes)).map(x=>({
@@ -1585,46 +2025,53 @@ function validerSauvegarde(obj){
     const p=d.prefs;
     prefsOk = { duree:[5,10,15,20].includes(p.duree)?p.duree:10, style:LIBELLES.style[p.style]?p.style:'progressif', etat:LIBELLES.etat[p.etat]?p.etat:'normale', mode:LIBELLES.mode[p.mode]?p.mode:'piano', objectif:LIBELLES.objectif[p.objectif]?p.objectif:'complet' };
   }
-  return { seances:seances.sort(parDate), journal:journal.sort(parDate), tenues:tenues.sort(parDate), prefs:prefsOk, date:estDate(obj.exporteLe)?obj.exporteLe:null };
+  return { seances:seances.sort(parDate), journal:journal.sort(parDate), tenues:tenues.sort(parDate), prefs:prefsOk,
+    langue: LANGUES.includes(d.langue) ? d.langue : null, date:estDate(obj.exporteLe)?obj.exporteLe:null };
 }
 $('#pa-fichier').addEventListener('change', async e=>{
   const f = e.target.files[0]; e.target.value=''; if(!f) return;
   try{
-    if(f.size > 20*1024*1024) throw new Error('Ce fichier est trop volumineux.');
+    if(f.size > 20*1024*1024) throw new Error(t('pa.tropGros'));
     const r = validerSauvegarde(JSON.parse(await f.text()));
-    const quand = r.date ? ' du '+fmtDateHeure(r.date) : '';
-    if(!confirm('Restaurer la sauvegarde'+quand+' ?\n\nElle contient '+r.seances.length+' séance(s), '+r.journal.length+' note(s) de journal et '+r.tenues.length+' mesure(s).\n\nVos données actuelles seront remplacées.')) return;
+    if(!confirm(t('pa.confirmRestaurer',{ quand: r.date ? fmtDateHeure(r.date) : '', s:r.seances.length, j:r.journal.length, m:r.tenues.length }))) return;
     donnees = { seances:r.seances, journal:r.journal, tenues:r.tenues, prefs:r.prefs };
     prefs = Object.assign({}, PREFS_DEFAUT, donnees.prefs || {});
     await sauver();
-    majPuces(); majChronoInfos();
-    toast('Sauvegarde restaurée ✅');
-    rendreParametres();
+    majPuces();
+    if(r.langue && r.langue!==langue) await changerLangue(r.langue, true); else appliquerLangue();
+    toast(t('pa.restauree'));
   }catch(err){
-    alert(err instanceof SyntaxError ? "Ce fichier est illisible : ce n'est pas une sauvegarde Lovwane Studio." : err.message);
+    alert(err instanceof SyntaxError ? t('pa.illisible') : err.message);
   }
 });
 
 $('#pa-supprimer').addEventListener('click', async ()=>{
-  if(!confirm('Supprimer toutes vos données de ce téléphone ?\n\nSéances, journal, mesures, enregistrements et préférences seront effacés.')) return;
-  if(!confirm('Dernière vérification : cette action est définitive. Pensez à télécharger une sauvegarde avant si vous voulez les garder.\n\nSupprimer définitivement ?')) return;
+  if(!confirm(t('pa.confirmSuppr1'))) return;
+  if(!confirm(t('pa.confirmSuppr2'))) return;
   await fileEcriture;
   await Stockage.toutEffacer();
   await Stockage.ecrireEtat('migration', { date:new Date().toISOString(), depuis:'suppression' });
+  await Stockage.ecrireEtat('langue', langue);   // la langue de l'interface est conservée
   donnees = { seances:[], journal:[], tenues:[], prefs:null };
   prefs = Object.assign({}, PREFS_DEFAUT);
   majPuces(); majChronoInfos();
   selection=[]; rendreEnregistrements();
-  toast('Toutes vos données ont été supprimées');
+  toast(t('pa.supprimees'));
   rendreParametres();
 });
 
 /* ---------- Démarrage ---------- */
 (async ()=>{
-  try{ await chargerDonnees(); }catch(e){ console.warn(e); toast('Impossible de charger vos données'); }
+  langue = langueLocale() || 'fr';
+  appliquerLangue();                      // tout de suite, avant même le chargement des données
+  try{ await chargerDonnees(); }catch(e){ console.warn(e); toast(t('toast.echecChargement')); }
+  try{
+    const l = await Stockage.lireEtat('langue');
+    if(LANGUES.includes(l) && l!==langue){ langue=l; try{ localStorage.setItem(CLE_LANGUE,l); }catch(e){} }
+  }catch(e){}
   prefs = Object.assign({}, PREFS_DEFAUT, donnees.prefs || {});
   majPuces();
-  majChronoInfos();
+  appliquerLangue();
   afficher(location.hash.slice(1) || 'accueil');
 })();
 
