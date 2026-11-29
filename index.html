@@ -516,6 +516,19 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
     <h2 data-i18n="k.musique">🎶 Ma musique</h2>
     <p class="muted" data-i18n="k.musiqueAide">Choisissez un fichier audio de votre téléphone (version karaoké ou originale).</p>
     <input type="file" id="karaoke-file" accept="audio/*" style="margin-top:10px">
+    <div class="groupe" style="margin-top:20px">
+      <h3 data-i18n="k.ytTitre">▶ Pas de fichier ? Utilisez YouTube</h3>
+      <p class="doux" data-i18n="k.ytAide">Cherchez une version karaoké, copiez le lien de la vidéo (Partager → Copier le lien), collez-le ici, puis touchez « Lire ici ».</p>
+      <input type="text" id="yt-q" inputmode="url" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder" style="width:100%;margin-top:10px;border:1.5px solid var(--mauve-clair);border-radius:12px;padding:12px;font:inherit;background:var(--blanc)">
+      <div class="rangee">
+        <button class="btn btn-secondaire" id="yt-chercher" data-i18n="k.ytChercher">🔎 Chercher sur YouTube</button>
+        <button class="btn btn-principal" id="yt-lire" data-i18n="k.ytLire">▶ Lire ici</button>
+      </div>
+      <div id="yt-zone" class="cache" style="margin-top:12px">
+        <div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000"><iframe id="yt-cadre" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+        <button class="btn btn-discret btn-petit" id="yt-fermer" style="margin-top:10px" data-i18n="k.ytFermer">✕ Fermer la vidéo</button>
+      </div>
+    </div>
     <audio id="karaoke-audio" controls class="hidden"></audio>
     <div id="karaoke-speed-zone" class="hidden" style="margin-top:12px">
       <div class="muted"><span data-i18n="k.vitesse">Vitesse :</span> <b id="karaoke-speed-value">100 %</b> <span data-i18n="k.vitesseAide">(pour apprendre un passage)</span></div>
@@ -620,7 +633,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 
   <div class="card section">
     <h2 class="section-title" data-i18n="pa.donnees">Mes données</h2>
-    <p class="trust" data-i18n="pa.confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.</p>
+    <p class="trust" data-i18n="pa.confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet, sauf si vous utilisez YouTube dans le Karaoké.</p>
     <ul class="info" id="settings-info"></ul>
   </div>
 
@@ -733,7 +746,10 @@ fr:{
   'ex.biblio':"🎧 Bibliothèque sonore", 'ex.tous':"Tous", 'ex.demoBtn':"▶ Démonstration", 'ex.pianoBtn':"🎹 Au piano",
 
   'k.titre':"Studio karaoké", 'k.sousTitre':"Chantez sur votre musique et écoutez-vous.",
-  'k.musique':"🎶 Ma musique", 'k.musiqueAide':"Choisissez un fichier audio de votre téléphone (version karaoké ou originale).",
+  'k.musique':"🎶 Ma musique",
+  'k.ytTitre':"▶ Pas de fichier ? Utilisez YouTube", 'k.ytAide':"Cherchez une version karaoké, copiez le lien de la vidéo (Partager → Copier le lien), collez-le ici, puis touchez « Lire ici ».",
+  'k.ytPlaceholder':"Titre de la chanson ou lien YouTube", 'k.ytChercher':"🔎 Chercher sur YouTube", 'k.ytLire':"▶ Lire ici", 'k.ytFermer':"✕ Fermer la vidéo",
+  'k.ytLienInvalide':"Lien YouTube non reconnu : collez le lien de la vidéo", 'k.ytSaisir':"Écrivez le titre d'une chanson ou collez un lien", 'k.musiqueAide':"Choisissez un fichier audio de votre téléphone (version karaoké ou originale).",
   'k.vitesse':"Vitesse :", 'k.vitesseAide':"(pour apprendre un passage)", 'k.chargee': v => "Musique chargée : "+v.name,
   'k.rec':"🎙️ M'enregistrer",
   'k.recAide':"Avec des écouteurs, seule votre voix est enregistrée. Sans écouteurs, la musique s'entend aussi. Le micro n'est utilisé que pendant l'enregistrement, et vos prises restent sur ce téléphone.",
@@ -770,7 +786,7 @@ fr:{
 
   'pa.titre':"Paramètres", 'pa.sousTitre':"Vos données et votre application.",
   'pa.langue':"Langue", 'pa.langueAide':"Choisissez la langue de l'application.", 'pa.langueChangee':"Langue : français",
-  'pa.donnees':"Mes données", 'pa.confiance':"🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.",
+  'pa.donnees':"Mes données", 'pa.confiance':"🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet, sauf si vous utilisez YouTube dans le Karaoké.",
   'pa.iSeances':"Séances d'échauffement", 'pa.iJournal':"Notes de journal", 'pa.iTenues':"Mesures de notes tenues", 'pa.iPrises':"Enregistrements",
   'pa.iStockage':"Stockage", 'pa.base':"Base de l'appareil", 'pa.secours':"Mode de secours", 'pa.iProtege':"Stockage protégé", 'pa.oui':"Oui", 'pa.pasEncore':"Pas encore", 'pa.iEspace':"Espace utilisé",
   'pa.sauver':"Sauvegarder",
@@ -842,7 +858,10 @@ en:{
   'ex.biblio':"🎧 Sound library", 'ex.tous':"All", 'ex.demoBtn':"▶ Demo", 'ex.pianoBtn':"🎹 On piano",
 
   'k.titre':"Karaoke studio", 'k.sousTitre':"Sing along to your music and listen back.",
-  'k.musique':"🎶 My music", 'k.musiqueAide':"Choose an audio file from your phone (karaoke or original version).",
+  'k.musique':"🎶 My music",
+  'k.ytTitre':"▶ No file? Use YouTube", 'k.ytAide':"Search for a karaoke version, copy the video link (Share → Copy link), paste it here, then tap “Play here”.",
+  'k.ytPlaceholder':"Song title or YouTube link", 'k.ytChercher':"🔎 Search on YouTube", 'k.ytLire':"▶ Play here", 'k.ytFermer':"✕ Close video",
+  'k.ytLienInvalide':"YouTube link not recognised: paste the video link", 'k.ytSaisir':"Type a song title or paste a link", 'k.musiqueAide':"Choose an audio file from your phone (karaoke or original version).",
   'k.vitesse':"Speed:", 'k.vitesseAide':"(to learn a passage)", 'k.chargee': v => "Music loaded: "+v.name,
   'k.rec':"🎙️ Record myself",
   'k.recAide':"With headphones, only your voice is recorded. Without them, the music is picked up too. The mic is only used while recording, and your takes stay on this phone.",
@@ -879,7 +898,7 @@ en:{
 
   'pa.titre':"Settings", 'pa.sousTitre':"Your data and your app.",
   'pa.langue':"Language", 'pa.langueAide':"Choose the app's language.", 'pa.langueChangee':"Language: English",
-  'pa.donnees':"My data", 'pa.confiance':"🔒 All your data stays on this phone. Nothing is sent over the internet.",
+  'pa.donnees':"My data", 'pa.confiance':"🔒 All your data stays on this phone. Nothing is sent over the internet, unless you use YouTube in Karaoke.",
   'pa.iSeances':"Warm-up sessions", 'pa.iJournal':"Journal entries", 'pa.iTenues':"Held-note measurements", 'pa.iPrises':"Recordings",
   'pa.iStockage':"Storage", 'pa.base':"On-device database", 'pa.secours':"Fallback mode", 'pa.iProtege':"Protected storage", 'pa.oui':"Yes", 'pa.pasEncore':"Not yet", 'pa.iEspace':"Space used",
   'pa.sauver':"Back up",
@@ -1542,6 +1561,29 @@ $('#karaoke-speed').addEventListener('input', e=>{
   const v=Number(e.target.value); updateSpeed();
   audioKaraoke.playbackRate=v/100; try{ audioKaraoke.preservesPitch=true; }catch(err){}
 });
+/* ---------- YouTube (karaoké sans fichier) ---------- */
+let ytId = null;
+const ytExtraire = txt => { const m = String(txt).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/); return m ? m[1] : null; };
+function ytCmd(func, args){
+  const f = $('#yt-cadre'); if(!ytId || !f || !f.contentWindow) return;
+  try{ f.contentWindow.postMessage(JSON.stringify({event:'command', func, args:args||[]}), '*'); }catch(e){}
+}
+$('#yt-lire').addEventListener('click', ()=>{
+  const id = ytExtraire($('#yt-q').value);
+  if(!id){ toast(t('k.ytLienInvalide')); return; }
+  ytId = id;
+  $('#yt-cadre').src = 'https://www.youtube-nocookie.com/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0'+(location.protocol.startsWith('http') ? '&origin='+encodeURIComponent(location.origin) : '');
+  $('#yt-zone').classList.remove('cache');
+});
+$('#yt-chercher').addEventListener('click', ()=>{
+  const q = $('#yt-q').value.trim();
+  if(!q){ toast(t('k.ytSaisir')); return; }
+  if(ytExtraire(q)){ $('#yt-lire').click(); return; }
+  const mot = /karaok|instrumental/i.test(q) ? '' : ' karaoke';
+  window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q+mot), '_blank', 'noopener');
+});
+$('#yt-fermer').addEventListener('click', ()=>{ ytId = null; $('#yt-cadre').src = 'about:blank'; $('#yt-zone').classList.add('cache'); });
+
 /* ---------- Voice recordings ---------- */
 let rec=null, stream=null, chunks=[], recStart=0, recTimer=null, recStartMusic=0, pendingTake=null, pendingUrl=null;
 const MAX_TAKE = 15*60;   // automatic stop after 15 minutes
@@ -1586,6 +1628,7 @@ async function startTake(){
   rec.onstop=endTake;
   rec.start(1000);
   if($('#karaoke-with').checked && audioKaraoke.src){ recStartMusic=audioKaraoke.currentTime; audioKaraoke.play().catch(()=>{}); }
+  else if($('#karaoke-with').checked && ytId){ ytCmd('playVideo'); }
   recStart=Date.now();
   recButton(true);
   const updateRec=()=>{
@@ -1598,7 +1641,7 @@ async function startTake(){
 function endTake(){
   clearInterval(recTimer);
   if(stream) stream.getTracks().forEach(tr=>tr.stop());
-  if($('#karaoke-with').checked) audioKaraoke.pause();
+  if($('#karaoke-with').checked){ audioKaraoke.pause(); ytCmd('pauseVideo'); }
   recButton(false); $('#rec-status').textContent='';
   const type=(rec && rec.mimeType) || 'audio/webm';
   const blob=new Blob(chunks,{type});
