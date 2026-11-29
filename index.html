@@ -519,13 +519,17 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
     <div class="groupe" style="margin-top:20px">
       <h4 data-i18n="k.ytTitre">▶ Pas de fichier ? Utilisez YouTube</h3>
       <p class="muted" data-i18n="k.ytAide">Récupérez le lien de la vidéo Youtube, collez-le ici, puis touchez « Lire » ou Ecrivez le titre de la chanson et touchez « Chercher ».</p>
-      <div class="rangee">
-        <input type="text" id="yt-q" inputmode="url" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder" style="width:48%;margin-top:10px;border:1.5px solid var(--mauve-clair);border-radius:12px;padding:12px;font:inherit;font-style:italic;background:var(--slate-tint)">
-        <button class="btn btn-secondaire" id="yt-chercher" data-i18n="k.ytChercher">🔎 Chercher</button>
-        <button class="btn btn-principal" id="yt-lire" data-i18n="k.ytLire">▶ Lire</button>
-        <button class="btn btn-discret btn-petit" id="yt-fermer" style="margin-top:10px; padding-bottom:8px" data-i18n="k.ytFermer">✕</button>
+      <div class="rangee" style="display: flex;justify-content: space-between;align-items: center;width: 100%;">
+        <div>
+          <input type="text" id="yt-q" inputmode="url" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder" style="width:140%;margin-top:15px;border:1.5px solid var(--mauve-clair);border-radius:12px;padding:12px;font:inherit;font-style:italic;background:var(--mauve-tint)">
+        </div>
+        <div>
+          <button class="btn btn-secondaire" id="yt-chercher" data-i18n="k.ytChercher">🔎 Chercher</button>
+          <button class="btn btn-principal" id="yt-lire" data-i18n="k.ytLire">▶ Lire</button>
+          <button class="btn btn-discret btn-petit" id="yt-fermer" style="margin-top:10px; padding-bottom:8px" data-i18n="k.ytFermer">✕</button>
+        </div>
       </div>
-      <div id="yt-zone" class="cache" style="margin:15px 0px">
+      <div id="yt-zone" class="cache" style="margin-top:18px">
         <div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000"><iframe id="yt-cadre" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
       </div>
     </div>
