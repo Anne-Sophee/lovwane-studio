@@ -22,7 +22,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--ivory);color:var(--text)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:"Noto Serif",Georgia,"Times New Roman",serif;font-weight:600;color:var(--slate);line-height:1.25}
+h1,h2,h3,h4{font-family:"Noto Serif",Georgia,"Times New Roman",serif;font-weight:600;color:var(--slate);line-height:1.25}
 h2{color:#7b3f81}
 h1{white-space:nowrap;overflow:hidden}
 button{font-family:inherit}
@@ -517,16 +517,16 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
     <p class="muted" data-i18n="k.musiqueAide">Choisissez un fichier audio de votre téléphone (version karaoké ou originale).</p>
     <input type="file" id="karaoke-file" accept="audio/*" style="margin-top:10px">
     <div class="groupe" style="margin-top:20px">
-      <h3 data-i18n="k.ytTitre">▶ Pas de fichier ? Utilisez YouTube</h3>
-      <p class="doux" data-i18n="k.ytAide">Cherchez une version karaoké, copiez le lien de la vidéo (Partager → Copier le lien), collez-le ici, puis touchez « Lire ici ».</p>
-      <input type="text" id="yt-q" inputmode="url" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder" style="width:100%;margin-top:10px;border:1.5px solid var(--mauve-clair);border-radius:12px;padding:12px;font:inherit;background:var(--blanc)">
+      <h4 data-i18n="k.ytTitre">▶ Pas de fichier ? Utilisez YouTube</h3>
+      <p class="muted" data-i18n="k.ytAide">Récupérez le lien de la vidéo Youtube, collez-le ici, puis touchez « Lire » ou Ecrivez le titre de la chanson et touchez « Chercher ».</p>
       <div class="rangee">
-        <button class="btn btn-secondaire" id="yt-chercher" data-i18n="k.ytChercher">🔎 Chercher sur YouTube</button>
-        <button class="btn btn-principal" id="yt-lire" data-i18n="k.ytLire">▶ Lire ici</button>
+        <input type="text" id="yt-q" inputmode="url" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder" style="width:48%;margin-top:10px;border:1.5px solid var(--mauve-clair);border-radius:12px;padding:12px;font:inherit;font-style:italic;background:var(--slate-tint)">
+        <button class="btn btn-secondaire" id="yt-chercher" data-i18n="k.ytChercher">🔎 Chercher</button>
+        <button class="btn btn-principal" id="yt-lire" data-i18n="k.ytLire">▶ Lire</button>
+        <button class="btn btn-discret btn-petit" id="yt-fermer" style="margin-top:10px; padding-bottom:8px" data-i18n="k.ytFermer">✕</button>
       </div>
-      <div id="yt-zone" class="cache" style="margin-top:12px">
+      <div id="yt-zone" class="cache" style="margin:15px 0px">
         <div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000"><iframe id="yt-cadre" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
-        <button class="btn btn-discret btn-petit" id="yt-fermer" style="margin-top:10px" data-i18n="k.ytFermer">✕ Fermer la vidéo</button>
       </div>
     </div>
     <audio id="karaoke-audio" controls class="hidden"></audio>
@@ -747,8 +747,8 @@ fr:{
 
   'k.titre':"Studio karaoké", 'k.sousTitre':"Chantez sur votre musique et écoutez-vous.",
   'k.musique':"🎶 Ma musique",
-  'k.ytTitre':"▶ Pas de fichier ? Utilisez YouTube", 'k.ytAide':"Cherchez une version karaoké, copiez le lien de la vidéo (Partager → Copier le lien), collez-le ici, puis touchez « Lire ici ».",
-  'k.ytPlaceholder':"Titre de la chanson ou lien YouTube", 'k.ytChercher':"🔎 Chercher sur YouTube", 'k.ytLire':"▶ Lire ici", 'k.ytFermer':"✕ Fermer la vidéo",
+  'k.ytTitre':"▶ Pas de fichier ? Utilisez YouTube", 'k.ytAide':"Récupérez le lien de la vidéo Youtube, collez-le ici, puis touchez « Lire » ou Ecrivez le titre de la chanson et touchez « Chercher ».",
+  'k.ytPlaceholder':"Titre de la chanson ou lien YouTube", 'k.ytChercher':"🔎 Chercher", 'k.ytLire':"▶ Lire", 'k.ytFermer':"✕",
   'k.ytLienInvalide':"Lien YouTube non reconnu : collez le lien de la vidéo", 'k.ytSaisir':"Écrivez le titre d'une chanson ou collez un lien", 'k.musiqueAide':"Choisissez un fichier audio de votre téléphone (version karaoké ou originale).",
   'k.vitesse':"Vitesse :", 'k.vitesseAide':"(pour apprendre un passage)", 'k.chargee': v => "Musique chargée : "+v.name,
   'k.rec':"🎙️ M'enregistrer",
@@ -859,8 +859,8 @@ en:{
 
   'k.titre':"Karaoke studio", 'k.sousTitre':"Sing along to your music and listen back.",
   'k.musique':"🎶 My music",
-  'k.ytTitre':"▶ No file? Use YouTube", 'k.ytAide':"Search for a karaoke version, copy the video link (Share → Copy link), paste it here, then tap “Play here”.",
-  'k.ytPlaceholder':"Song title or YouTube link", 'k.ytChercher':"🔎 Search on YouTube", 'k.ytLire':"▶ Play here", 'k.ytFermer':"✕ Close video",
+  'k.ytTitre':"▶ No file? Use YouTube", 'k.ytAide':"Search for the Youtube video link, paste it here, then tap “Play”.",
+  'k.ytPlaceholder':"Song title or YouTube link", 'k.ytChercher':"🔎 Search on YouTube", 'k.ytLire':"▶ Play", 'k.ytFermer':"✕",
   'k.ytLienInvalide':"YouTube link not recognised: paste the video link", 'k.ytSaisir':"Type a song title or paste a link", 'k.musiqueAide':"Choose an audio file from your phone (karaoke or original version).",
   'k.vitesse':"Speed:", 'k.vitesseAide':"(to learn a passage)", 'k.chargee': v => "Music loaded: "+v.name,
   'k.rec':"🎙️ Record myself",
