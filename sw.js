@@ -9,7 +9,7 @@ const FILES = [
   "./styles.css",
   "./stockage.js",
   "./audio.js",
-  "./training.js",
+  "./warmup.js",
   "./karaoke.js",
   "./app.js",
   "./manifest.json",
