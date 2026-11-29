@@ -6,6 +6,12 @@ const CACHE = "lovwane-studio-v3";
 const FILES = [
   "./",
   "./index.html",
+  "./styles.css",
+  "./stockage.js",
+  "./audio.js",
+  "./training.js",
+  "./karaoke.js",
+  "./apps.js",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",
