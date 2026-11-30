@@ -2,7 +2,7 @@
 // Pages : réseau d'abord (les mises à jour s'affichent tout de suite), cache seulement hors connexion.
 // Autres fichiers : réponse immédiate depuis le cache, puis mise à jour en arrière-plan.
 // Changez ce numéro à chaque modification de ce fichier.
-const CACHE = "lovwane-studio-v3";
+const CACHE = "lovwane-studio-v4";
 const FILES = [
   "./",
   "./index.html",
