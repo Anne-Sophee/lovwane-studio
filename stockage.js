@@ -275,7 +275,7 @@ function languageLocale(){ try{ const l=localStorage.getItem(KEY_LANGUAGE); retu
    To add online sync later, only this module will need to change. */
 const APP_VERSION = '2.3';
 const DataStore = (()=>{
-  const DB_NAME='lovwane-studio', VERSION=1;
+  const DB_NAME='lovwane-studio-app', VERSION=1;
   const STORES=['appState','sessions','journal','heldNotes','recordings','analyses','reports','songs'];
   const KEY_LS='lovwane-studio-v2';
   let db=null, mode='indexeddb';
