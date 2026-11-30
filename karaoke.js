@@ -88,10 +88,6 @@ async function ytDetectRegion(){
     const j = await r.json();
     if(j && /^[A-Z]{2}$/.test(j.country)) code = j.country;
   }catch(e){}
-  if(!code){                                   // secours : région de la langue du téléphone
-    const m = /[-_]([A-Za-z]{2})\b/.exec(navigator.language || '');
-    if(m) code = m[1].toUpperCase();
-  }
   ytRegion = code || '';                       // '' = pays inconnu : pas de filtre par pays
   if(code){ try{ localStorage.setItem('lovwane-region', JSON.stringify({ code, date:Date.now() })); }catch(e){} }
   return ytRegion;
