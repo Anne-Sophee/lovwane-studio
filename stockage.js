@@ -279,12 +279,17 @@ const DataStore = (()=>{
   const STORES=['appState','sessions','journal','heldNotes','recordings','analyses','reports','songs'];
   const KEY_LS='lovwane-studio-v2';
   let db=null, mode='indexeddb';
-  function open(){
+    function open(version){
     return new Promise((ok,ko)=>{
       if(!('indexedDB' in window)) return ko(new Error('IndexedDB indisponible'));
-      const req=indexedDB.open(DB_NAME,VERSION);
+      const req = version ? indexedDB.open(DB_NAME, version) : indexedDB.open(DB_NAME);
       req.onupgradeneeded=()=>{ const d=req.result; STORES.forEach(m=>{ if(!d.objectStoreNames.contains(m)) d.createObjectStore(m,{keyPath:'id'}); }); };
-      req.onsuccess=()=>ok(req.result);
+      req.onsuccess=()=>{
+        const d=req.result;
+        if(STORES.some(m=>!d.objectStoreNames.contains(m))){      // tables manquantes : on monte la version pour les créer
+          const v=d.version+1; d.close(); open(v).then(ok,ko);
+        } else ok(d);
+      };
       req.onerror=()=>ko(req.error);
       req.onblocked=()=>ko(new Error('Base bloquée'));
     });
