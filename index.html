@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#faf7f1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Lovwane Studio</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -248,7 +249,13 @@
   <p class="sub-title" data-i18n="k.sousTitre">Chantez sur votre musique et écoutez-vous.</p>
 
   <div class="card">
-    <h2 data-i18n="k.musique">🎶 Ma musique</h2>
+  <h2 data-i18n="k.musique">🎶 Ma musique</h2>
+  <div class="chips" id="src-choice" style="margin:10px 0 14px">
+    <button class="chip active" data-src="file" data-i18n="k.srcFichier">📁 Fichier du téléphone</button>
+    <button class="chip" data-src="yt">▶️ YouTube</button>
+  </div>
+
+  <div id="src-file">
     <p class="muted" data-i18n="k.musiqueAide">Choisissez un fichier audio de votre téléphone (version karaoké ou originale).</p>
     <input type="file" id="karaoke-file" accept="audio/*" style="margin-top:10px">
     <audio id="karaoke-audio" controls class="hidden"></audio>
@@ -257,6 +264,40 @@
       <input type="range" id="karaoke-speed" min="70" max="100" step="5" value="100">
     </div>
   </div>
+
+  <div id="src-yt" class="hidden">
+    <p class="muted" data-i18n="k.ytAide">Cherchez une chanson ou collez un lien YouTube, puis touchez une vidéo : les paroles défilent en rythme quand elles sont disponibles.</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input type="text" id="yt-q" class="txt" style="background-color:var(--mauve-tint);font-style:italic;" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder">
+      <button class="btn btn-primary" id="yt-chercher" aria-label="Chercher">🔎</button>
+    </div>
+    <div class="chips" id="yt-mode" style="margin-top:10px">
+      <button class="chip active" data-mode="all" data-i18n="k.ytModeTous">Tous</button>
+      <button class="chip" data-mode="orig" data-i18n="k.ytModeOrig">🎤 Avec voix</button>
+      <button class="chip" data-mode="karaoke" data-i18n="k.ytModeKaraoke">🎹 Karaoké</button>
+    </div>
+    <ul id="yt-resultats" class="yt-list"></ul>
+
+    <div id="yt-zone" class="hidden">
+      <div class="yt-frame"><div id="yt-cadre"></div></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input type="text" id="ly-q" class="txt" placeholder="Artiste - Titre" data-i18n-attr="placeholder:ly.placeholder">
+        <button class="btn btn-secondary" id="ly-chercher" data-i18n="ly.chercher">Paroles</button>
+      </div>
+      <div class="muted" id="ly-status" style="margin-top:6px"></div>
+      <div class="lyrics" id="lyrics"></div>
+      <div class="ly-offset">
+        <button class="btn btn-secondary btn-small" id="ly-moins">−0,5 s</button>
+        <span class="muted"><span data-i18n="ly.decalage">Décalage</span> : <b id="ly-off">0,0 s</b></span>
+        <button class="btn btn-secondary btn-small" id="ly-plus">+0,5 s</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-subtle btn-small" id="ly-autre" data-i18n="ly.autre">↻ Autres paroles</button>
+        <button class="btn btn-subtle btn-small" id="yt-fermer">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
 
   <div class="card">
     <h2 data-i18n="k.rec">🎙️ M'enregistrer</h2>
@@ -355,7 +396,7 @@
 
   <div class="card section">
     <h2 class="section-title" data-i18n="pa.donnees">Mes données</h2>
-    <p class="trust" data-i18n="pa.confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet.</p>
+    <p class="trust" data-i18n="pa.confiance">🔒 Toutes vos données restent sur ce téléphone. Rien n'est envoyé sur Internet, sauf si vous utilisez YouTube ou les paroles dans le Karaoké.</p>
     <ul class="info" id="settings-info"></ul>
   </div>
 
