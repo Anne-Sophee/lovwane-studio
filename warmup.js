@@ -86,7 +86,7 @@ function createAndShow(){
   program = generateProgram(prefs);
   prefsProgram = {...prefs};
   fillPreview();
-  showView('ech-apercu');
+  showView('warmup-preview');
 }
 function fillPreview(){
   const p = prefsProgram; if(!p) return;
@@ -101,8 +101,8 @@ function fillPreview(){
 }
 $('#btn-generate').addEventListener('click', createAndShow);
 $('#btn-other').addEventListener('click', createAndShow);
-$('#btn-edit').addEventListener('click', ()=>showView('ech-config'));
-$('#end-new').addEventListener('click', ()=>showView('ech-config'));
+$('#btn-edit').addEventListener('click', ()=>showView('warmup-config'));
+$('#end-new').addEventListener('click', ()=>showView('warmup-config'));
 
 /* ---------- Warm-up: player ---------- */
 let session = null, lock = null;
@@ -115,7 +115,7 @@ function startSession(){
   audio();
   session = { steps:program, idx:0, remaining:0, pause:false, timer:null, token:0, elapsed:0, shift:0, prefs:{...(prefsProgram||prefs)} };
   keepScreen();
-  showView('ech-lecture');
+  showView('warmup-play');
   goExercise(0);
 }
 $('#btn-start').addEventListener('click', startSession);
@@ -214,10 +214,10 @@ function endSession(complete){
   if(complete){
     lastEnd = { n:minutes, goal:p.goal };
     updateEnd();
-    showView('ech-fin');
+    showView('warmup-end');
   } else {
     toast(minutes>=1 ? t('lec.enregistree',{n:minutes}) : t('lec.arretee'));
-    showView('ech-config');
+    showView('warmup-config');
   }
 }
 function updateEnd(){ if(lastEnd) $('#end-summary').textContent = t('fin.resume',{n:lastEnd.n, goal:label('goal',lastEnd.goal)}); }
