@@ -8,15 +8,15 @@ function audio(){
     master = ctx.createGain(); master.gain.value = 0.8;
     master.connect(compressor); compressor.connect(ctx.destination);
   }
-  if(ctx.state==='suspended') ctx.summary();
+  if(ctx.state==='suspended') ctx.resume();
   return ctx;
 }
 const freq = m => 440*Math.pow(2,(m-69)/12);
 const NAMES_NOTES = {
-  fr:['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
-  en:['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B']
+  en:['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],
+  fr:['Do','Do♯','Ré','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si']
 };
-const noteNameNoOctave = m => (NAMES_NOTES[language]||NAMES_NOTES.fr)[((m%12)+12)%12];
+const noteNameNoOctave = m => (NAMES_NOTES[language]||NAMES_NOTES.en)[((m%12)+12)%12];
 const noteName = m => noteNameNoOctave(m) + (Math.floor(m/12)-1);
 
 function note(m, t, d, inst){
@@ -89,119 +89,120 @@ function accompaniment(pattern, base, rise, onStep){
 function chime(){ if(!ctx) return; const t=ctx.currentTime+0.05; note(84,t,0.3,'piano'); note(88,t+0.18,0.5,'piano'); }
 
 /* ---------- Exercise library ---------- */
+// English is the source language (name + instructions); French lives in EXERCISES_FR below.
 const CATS_LANG = {
-  fr:{ body:'Détente', breath:'Souffle', sovt:'Échauffement doux', head:'Voix de tête', transition:'Transitions', high:'Aigus', held:'Notes tenues', energy:'Énergie', cooldown:'Retour au calme' },
-  en:{ body:'Relaxation', breath:'Breath', sovt:'Gentle warm-up', head:'Head voice', transition:'Transitions', high:'High notes', held:'Held notes', energy:'Energy', cooldown:'Cool-down' }
+  en:{ body:'Relaxation', breath:'Breath', sovt:'Gentle warm-up', head:'Head voice', transition:'Transitions', high:'High notes', held:'Held notes', energy:'Energy', cooldown:'Cool-down' },
+  fr:{ body:'Détente', breath:'Souffle', sovt:'Échauffement doux', head:'Voix de tête', transition:'Transitions', high:'Aigus', held:'Notes tenues', energy:'Énergie', cooldown:'Retour au calme' }
 };
-const categoryName = c => (CATS_LANG[language]||CATS_LANG.fr)[c];
+const categoryName = c => (CATS_LANG[language]||CATS_LANG.en)[c];
 const EXERCISES = [
- {id:'relax',category:'body',name:'Détente du corps',intensity:1,duration:60,hoarse:true,offset:0,pattern:null,instructions:[
-  "Roulez doucement les épaules vers l'arrière, 5 fois.",
-  "Inclinez la tête à droite puis à gauche, sans forcer.",
-  "Massez les joues et la mâchoire du bout des doigts, bouche entrouverte.",
-  "Bâillez librement pour ouvrir le fond de la gorge."]},
- {id:'breath446',category:'breath',name:'Respiration 4 – 4 – 6',intensity:1,duration:90,hoarse:true,offset:0,pattern:null,instructions:[
-  "Posez les mains sur le bas des côtes.",
-  "Inspirez par le nez sur 4 temps : les côtes s'ouvrent sur les côtés, les épaules restent basses.",
-  "Gardez cette ouverture 4 temps, sans bloquer la gorge.",
-  "Expirez sur un « sss » pendant 6 temps, puis allongez à 8, 10, 12."]},
- {id:'sss',category:'breath',name:'Le « sss » régulier',intensity:1,duration:60,hoarse:true,offset:0,pattern:null,instructions:[
-  "Inspirez calmement, puis soufflez sur un « sss » le plus régulier possible.",
-  "Le son ne grossit pas et ne faiblit pas : imaginez un fil bien tendu.",
-  "Visez 20 secondes, puis un peu plus à chaque séance."]},
- {id:'pulses',category:'breath',name:'Pulsations « f-f-f »',intensity:2,duration:60,hoarse:false,offset:0,pattern:null,instructions:[
-  "Soufflez de petits « f » courts et toniques.",
-  "Le ventre rebondit à chaque impulsion, la gorge reste détendue.",
-  "4 séries de 8, avec une petite inspiration entre chaque série."]},
- {id:'hum',category:'sovt',name:'Fredonnement « mmm »',intensity:1,duration:75,hoarse:true,offset:0,pattern:{type:'notes',notes:[0,2,4,2,0],dn:0.5},instructions:[
-  "Lèvres fermées, dents légèrement écartées, langue détendue.",
-  "Cherchez une vibration dans les lèvres et le nez.",
-  "Suivez le motif sans pousser : le son reste léger et agréable."]},
- {id:'liptrill',category:'sovt',name:'Bulles des lèvres (lip trills)',intensity:1,duration:90,hoarse:true,offset:0,pattern:{type:'notes',notes:[0,2,4,5,7,5,4,2,0],dn:0.35},instructions:[
-  "Faites vibrer les lèvres comme un « brrr » de bébé, en ajoutant du son.",
-  "Si les lèvres s'arrêtent, soutenez légèrement les joues avec les index.",
-  "C'est le souffle continu qui fait vibrer les lèvres, pas la gorge."]},
- {id:'straw',category:'sovt',name:'Paille et sirène',intensity:1,duration:90,hoarse:true,offset:0,pattern:{type:'glide',notes:[0,7,0],duration:3},instructions:[
-  "Chantez dans une paille, ou lèvres en « ou » très serré.",
-  "Faites une sirène douce du grave vers l'aigu, puis retour.",
-  "Gardez le même confort tout du long : idéal pour lisser les transitions."]},
- {id:'owl',category:'head',name:'Le hibou « hou-hou »',intensity:1,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[12,7,4,0],dn:0.55},instructions:[
-  "Sur un « hou » léger, comme un hibou, partez de la note aiguë et descendez.",
-  "La voix peut être un peu soufflée au début, c'est normal.",
-  "Petit à petit, cherchez un son plus net en gardant la même facilité."]},
- {id:'headSiren',category:'head',name:'Sirène en voix de tête « ou »',intensity:2,duration:75,hoarse:false,offset:3,pattern:{type:'glide',notes:[0,9,0],duration:3.5},instructions:[
-  "Commencez dans le médium sur un « ou » léger.",
-  "Montez en douceur vers l'aigu, sans à-coup.",
-  "Pensez « vers l'avant et vers le haut », mâchoire relâchée."]},
- {id:'ngah',category:'head',name:'« Ng » puis « ah »',intensity:2,duration:75,hoarse:false,offset:2,pattern:{type:'notes',notes:[0,4,7,4,0],dn:0.5},instructions:[
-  "Chantez d'abord sur « ng » (comme la fin de « camping »), le son dans le nez.",
-  "Sur la même note, ouvrez doucement vers « ah » en gardant la résonance haute.",
-  "Cet exercice aide à rendre la voix de tête moins soufflée."]},
- {id:'ngSiren',category:'transition',name:'Sirène sur « ng » à travers la cassure',intensity:2,duration:90,hoarse:false,offset:0,pattern:{type:'glide',notes:[0,12,0],duration:4},instructions:[
-  "Sur « ng », faites une sirène lente qui traverse votre zone de cassure.",
-  "Diminuez un peu le volume en approchant de la cassure : ne poussez pas.",
-  "Le but n'est pas de supprimer la cassure en un jour, mais de l'adoucir."]},
- {id:'geh',category:'transition',name:'Octave sur « gué »',intensity:2,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,12,7,4,0],dn:0.5},instructions:[
-  "Sur « gué » (comme « guépard »), sautez à l'octave puis redescendez.",
-  "La consonne « g » aide les cordes vocales à bien se fermer.",
-  "Gardez la même voyelle en haut et en bas."]},
- {id:'nyeh',category:'transition',name:'Gamme sur « nié »',intensity:2,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,2,4,5,7,9,11,12,11,9,7,5,4,2,0],dn:0.28},instructions:[
-  "Sur « nié », chantez la gamme montante puis descendante.",
-  "Le « n » aide à garder une couleur homogène sur toute la gamme.",
-  "Restez à un volume moyen, surtout au passage."]},
- {id:'arpeggio',category:'high',name:'Arpège « naï »',intensity:2,duration:75,hoarse:false,offset:2,pattern:{type:'notes',notes:[0,4,7,12,7,4,0],dn:0.4},instructions:[
-  "Sur « naï », chantez l'arpège.",
-  "Sur la note du haut, ouvrez un peu plus la bouche, menton détendu.",
-  "Pensez la note aiguë comme un saut léger, pas comme un effort."]},
- {id:'mum',category:'high',name:'« Mum » tonique',intensity:3,duration:60,hoarse:false,offset:4,pattern:{type:'notes',notes:[0,4,7,4,0],dn:0.35},instructions:[
-  "Sur « mum », chantez de façon tonique et brillante, comme un appel joyeux.",
-  "Le son est « mixé » : un peu de poitrine, un peu de tête.",
-  "Arrêtez dès que vous sentez une tension dans la gorge."]},
- {id:'messa',category:'held',name:'Note tenue « messa di voce »',intensity:2,duration:75,hoarse:false,offset:4,pattern:{type:'held',notes:[0],duration:6},instructions:[
-  "Sur « a » ou « o », tenez la note donnée.",
-  "Commencez doucement, faites un léger crescendo, puis revenez au doux.",
-  "Inspiration calme, son stable, sans trembler."]},
- {id:'vowels',category:'held',name:'Note tenue sur les voyelles',intensity:2,duration:60,hoarse:false,offset:2,pattern:{type:'held',notes:[0],duration:6},instructions:[
-  "Tenez une note confortable en passant lentement de « i » à « é », « a », « o », « ou ».",
-  "La hauteur et le volume restent identiques.",
-  "Idéal pour préparer les longues notes des ballades."]},
- {id:'staccato',category:'energy',name:'Staccato « ha-ha-ha »',intensity:3,duration:60,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,4,7,12,7,4,0],dn:0.25},instructions:[
-  "Petits « ha » détachés et toniques, impulsés par le ventre.",
-  "La gorge reste ouverte, comme un rire.",
-  "Réveille le soutien et l'énergie avant de chanter."]},
- {id:'descent',category:'cooldown',name:'Glissandos descendants',intensity:1,duration:45,hoarse:true,offset:0,pattern:{type:'glide',notes:[9,0],duration:2.5},instructions:[
-  "Sur un « ou » doux, glissez de l'aigu vers le grave, comme un soupir.",
-  "Relâchez la mâchoire et les épaules."]},
- {id:'endHum',category:'cooldown',name:'Fredonnement de fin',intensity:1,duration:45,hoarse:true,offset:0,pattern:{type:'notes',notes:[4,2,0],dn:0.7},instructions:[
-  "Terminez par un fredonnement très doux.",
-  "Buvez un verre d'eau à température ambiante.",
-  "Notez votre ressenti dans le journal vocal."]}
+ {id:'relax',category:'body',name:'Body release',intensity:1,duration:60,hoarse:true,offset:0,pattern:null,instructions:[
+  "Gently roll your shoulders backwards, 5 times.",
+  "Tilt your head to the right, then to the left, without forcing.",
+  "Massage your cheeks and jaw with your fingertips, mouth slightly open.",
+  "Yawn freely to open the back of your throat."]},
+ {id:'breath446',category:'breath',name:'4 – 4 – 6 breathing',intensity:1,duration:90,hoarse:true,offset:0,pattern:null,instructions:[
+  "Place your hands on your lower ribs.",
+  "Breathe in through your nose for 4 counts: your ribs widen sideways, your shoulders stay low.",
+  "Hold that openness for 4 counts, without locking your throat.",
+  "Breathe out on an “sss” for 6 counts, then stretch it to 8, 10, 12."]},
+ {id:'sss',category:'breath',name:'The steady “sss”',intensity:1,duration:60,hoarse:true,offset:0,pattern:null,instructions:[
+  "Breathe in calmly, then blow out on the steadiest “sss” you can.",
+  "The sound doesn't grow or fade: picture a tightly stretched thread.",
+  "Aim for 20 seconds, then a little more each session."]},
+ {id:'pulses',category:'breath',name:'“F-f-f” pulses',intensity:2,duration:60,hoarse:false,offset:0,pattern:null,instructions:[
+  "Blow short, energetic “f” sounds.",
+  "Your belly bounces with each pulse, your throat stays relaxed.",
+  "4 sets of 8, with a small breath between sets."]},
+ {id:'hum',category:'sovt',name:'“Mmm” humming',intensity:1,duration:75,hoarse:true,offset:0,pattern:{type:'notes',notes:[0,2,4,2,0],dn:0.5},instructions:[
+  "Lips closed, teeth slightly apart, tongue relaxed.",
+  "Look for a buzz in your lips and nose.",
+  "Follow the pattern without pushing: the sound stays light and pleasant."]},
+ {id:'liptrill',category:'sovt',name:'Lip trills',intensity:1,duration:90,hoarse:true,offset:0,pattern:{type:'notes',notes:[0,2,4,5,7,5,4,2,0],dn:0.35},instructions:[
+  "Make your lips vibrate like a baby's “brrr”, adding voice.",
+  "If your lips stop, gently support your cheeks with your index fingers.",
+  "It's the steady airflow that makes your lips vibrate, not your throat."]},
+ {id:'straw',category:'sovt',name:'Straw siren',intensity:1,duration:90,hoarse:true,offset:0,pattern:{type:'glide',notes:[0,7,0],duration:3},instructions:[
+  "Sing through a straw, or with your lips in a very tight “oo”.",
+  "Do a gentle siren from low to high, then back down.",
+  "Keep the same comfort all the way: ideal for smoothing transitions."]},
+ {id:'owl',category:'head',name:'The owl “hoo-hoo”',intensity:1,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[12,7,4,0],dn:0.55},instructions:[
+  "On a light “hoo”, like an owl, start on the high note and come down.",
+  "Your voice may be a little breathy at first; that's normal.",
+  "Gradually look for a clearer tone while keeping the same ease."]},
+ {id:'headSiren',category:'head',name:'Head-voice siren on “oo”',intensity:2,duration:75,hoarse:false,offset:3,pattern:{type:'glide',notes:[0,9,0],duration:3.5},instructions:[
+  "Start in your middle range on a light “oo”.",
+  "Glide gently up into your high range, without jolts.",
+  "Think “forward and up”, jaw relaxed."]},
+ {id:'ngah',category:'head',name:'“Ng” then “ah”',intensity:2,duration:75,hoarse:false,offset:2,pattern:{type:'notes',notes:[0,4,7,4,0],dn:0.5},instructions:[
+  "First sing on “ng” (as at the end of “sing”), the sound in your nose.",
+  "On the same note, gently open to “ah” while keeping the resonance high.",
+  "This exercise helps make your head voice less breathy."]},
+ {id:'ngSiren',category:'transition',name:'“Ng” siren through the break',intensity:2,duration:90,hoarse:false,offset:0,pattern:{type:'glide',notes:[0,12,0],duration:4},instructions:[
+  "On “ng”, do a slow siren that crosses your break zone.",
+  "Lower the volume slightly as you approach the break: don't push.",
+  "The goal isn't to remove the break in one day, but to smooth it out."]},
+ {id:'geh',category:'transition',name:'Octave on “geh”',intensity:2,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,12,7,4,0],dn:0.5},instructions:[
+  "On “geh” (as in “get”), jump up the octave, then come back down.",
+  "The “g” consonant helps your vocal folds close well.",
+  "Keep the same vowel at the top and the bottom."]},
+ {id:'nyeh',category:'transition',name:'Scale on “nyeh”',intensity:2,duration:75,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,2,4,5,7,9,11,12,11,9,7,5,4,2,0],dn:0.28},instructions:[
+  "On “nyeh”, sing the scale up, then down.",
+  "The “n” helps keep an even tone across the whole scale.",
+  "Stay at a medium volume, especially through your break."]},
+ {id:'arpeggio',category:'high',name:'Arpeggio on “nai”',intensity:2,duration:75,hoarse:false,offset:2,pattern:{type:'notes',notes:[0,4,7,12,7,4,0],dn:0.4},instructions:[
+  "On “nai” (like “nigh”), sing the arpeggio.",
+  "On the top note, open your mouth a little more, chin relaxed.",
+  "Think of the high note as a light jump, not an effort."]},
+ {id:'mum',category:'high',name:'Bright “mum”',intensity:3,duration:60,hoarse:false,offset:4,pattern:{type:'notes',notes:[0,4,7,4,0],dn:0.35},instructions:[
+  "On “mum”, sing brightly and energetically, like a happy call.",
+  "The sound is “mixed”: a little chest, a little head.",
+  "Stop as soon as you feel tension in your throat."]},
+ {id:'messa',category:'held',name:'Held note: “messa di voce”',intensity:2,duration:75,hoarse:false,offset:4,pattern:{type:'held',notes:[0],duration:6},instructions:[
+  "On “ah” or “oh”, hold the given note.",
+  "Start softly, make a slight crescendo, then return to soft.",
+  "Calm breath, steady tone, no wobble."]},
+ {id:'vowels',category:'held',name:'Held note through the vowels',intensity:2,duration:60,hoarse:false,offset:2,pattern:{type:'held',notes:[0],duration:6},instructions:[
+  "Hold a comfortable note while slowly moving from “ee” to “ay”, “ah”, “oh”, “oo”.",
+  "Pitch and volume stay the same.",
+  "Ideal for preparing the long notes in ballads."]},
+ {id:'staccato',category:'energy',name:'Staccato “ha-ha-ha”',intensity:3,duration:60,hoarse:false,offset:0,pattern:{type:'notes',notes:[0,4,7,12,7,4,0],dn:0.25},instructions:[
+  "Short, detached, energetic “ha”s, driven from the belly.",
+  "Your throat stays open, as when laughing.",
+  "Wakes up your support and energy before singing."]},
+ {id:'descent',category:'cooldown',name:'Descending glides',intensity:1,duration:45,hoarse:true,offset:0,pattern:{type:'glide',notes:[9,0],duration:2.5},instructions:[
+  "On a soft “oo”, glide from high to low, like a sigh.",
+  "Relax your jaw and shoulders."]},
+ {id:'endHum',category:'cooldown',name:'Closing hum',intensity:1,duration:45,hoarse:true,offset:0,pattern:{type:'notes',notes:[4,2,0],dn:0.7},instructions:[
+  "Finish with a very soft hum.",
+  "Drink a glass of room-temperature water.",
+  "Note how you feel in your vocal journal."]}
 ];
-// English translations of the exercises: [name, instructions]
-const EXERCISES_EN = {
-  relax:["Body release",["Gently roll your shoulders backwards, 5 times.","Tilt your head to the right, then to the left, without forcing.","Massage your cheeks and jaw with your fingertips, mouth slightly open.","Yawn freely to open the back of your throat."]],
-  breath446:["4 – 4 – 6 breathing",["Place your hands on your lower ribs.","Breathe in through your nose for 4 counts: your ribs widen sideways, your shoulders stay low.","Hold that openness for 4 counts, without locking your throat.","Breathe out on an “sss” for 6 counts, then stretch it to 8, 10, 12."]],
-  sss:["The steady “sss”",["Breathe in calmly, then blow out on the steadiest “sss” you can.","The sound doesn't grow or fade: picture a tightly stretched thread.","Aim for 20 seconds, then a little more each session."]],
-  pulses:["“F-f-f” pulses",["Blow short, energetic “f” sounds.","Your belly bounces with each pulse, your throat stays relaxed.","4 sets of 8, with a small breath between sets."]],
-  hum:["“Mmm” humming",["Lips closed, teeth slightly apart, tongue relaxed.","Look for a buzz in your lips and nose.","Follow the pattern without pushing: the sound stays light and pleasant."]],
-  liptrill:["Lip trills",["Make your lips vibrate like a baby's “brrr”, adding voice.","If your lips stop, gently support your cheeks with your index fingers.","It's the steady airflow that makes your lips vibrate, not your throat."]],
-  straw:["Straw siren",["Sing through a straw, or with your lips in a very tight “oo”.","Do a gentle siren from low to high, then back down.","Keep the same comfort all the way: ideal for smoothing transitions."]],
-  owl:["The owl “hoo-hoo”",["On a light “hoo”, like an owl, start on the high note and come down.","Your voice may be a little breathy at first; that's normal.","Gradually look for a clearer tone while keeping the same ease."]],
-  headSiren:["Head-voice siren on “oo”",["Start in your middle range on a light “oo”.","Glide gently up into your high range, without jolts.","Think “forward and up”, jaw relaxed."]],
-  ngah:["“Ng” then “ah”",["First sing on “ng” (as at the end of “sing”), the sound in your nose.","On the same note, gently open to “ah” while keeping the resonance high.","This exercise helps make your head voice less breathy."]],
-  ngSiren:["“Ng” siren through the break",["On “ng”, do a slow siren that crosses your break zone.","Lower the volume slightly as you approach the break: don't push.","The goal isn't to remove the break in one day, but to smooth it out."]],
-  geh:["Octave on “geh”",["On “geh” (as in “get”), jump up the octave, then come back down.","The “g” consonant helps your vocal folds close well.","Keep the same vowel at the top and the bottom."]],
-  nyeh:["Scale on “nyeh”",["On “nyeh”, sing the scale up, then down.","The “n” helps keep an even tone across the whole scale.","Stay at a medium volume, especially through your break."]],
-  arpeggio:["Arpeggio on “nai”",["On “nai” (like “nigh”), sing the arpeggio.","On the top note, open your mouth a little more, chin relaxed.","Think of the high note as a light jump, not an effort."]],
-  mum:["Bright “mum”",["On “mum”, sing brightly and energetically, like a happy call.","The sound is “mixed”: a little chest, a little head.","Stop as soon as you feel tension in your throat."]],
-  messa:["Held note: “messa di voce”",["On “ah” or “oh”, hold the given note.","Start softly, make a slight crescendo, then return to soft.","Calm breath, steady tone, no wobble."]],
-  vowels:["Held note through the vowels",["Hold a comfortable note while slowly moving from “ee” to “ay”, “ah”, “oh”, “oo”.","Pitch and volume stay the same.","Ideal for preparing the long notes in ballads."]],
-  staccato:["Staccato “ha-ha-ha”",["Short, detached, energetic “ha”s, driven from the belly.","Your throat stays open, as when laughing.","Wakes up your support and energy before singing."]],
-  descent:["Descending glides",["On a soft “oo”, glide from high to low, like a sigh.","Relax your jaw and shoulders."]],
-  endHum:["Closing hum",["Finish with a very soft hum.","Drink a glass of room-temperature water.","Note how you feel in your vocal journal."]]
+// French translations of the exercises: id -> [name, instructions]
+const EXERCISES_FR = {
+  relax:["Détente du corps",["Roulez doucement les épaules vers l'arrière, 5 fois.","Inclinez la tête à droite puis à gauche, sans forcer.","Massez les joues et la mâchoire du bout des doigts, bouche entrouverte.","Bâillez librement pour ouvrir le fond de la gorge."]],
+  breath446:["Respiration 4 – 4 – 6",["Posez les mains sur le bas des côtes.","Inspirez par le nez sur 4 temps : les côtes s'ouvrent sur les côtés, les épaules restent basses.","Gardez cette ouverture 4 temps, sans bloquer la gorge.","Expirez sur un « sss » pendant 6 temps, puis allongez à 8, 10, 12."]],
+  sss:["Le « sss » régulier",["Inspirez calmement, puis soufflez sur un « sss » le plus régulier possible.","Le son ne grossit pas et ne faiblit pas : imaginez un fil bien tendu.","Visez 20 secondes, puis un peu plus à chaque séance."]],
+  pulses:["Pulsations « f-f-f »",["Soufflez de petits « f » courts et toniques.","Le ventre rebondit à chaque impulsion, la gorge reste détendue.","4 séries de 8, avec une petite inspiration entre chaque série."]],
+  hum:["Fredonnement « mmm »",["Lèvres fermées, dents légèrement écartées, langue détendue.","Cherchez une vibration dans les lèvres et le nez.","Suivez le motif sans pousser : le son reste léger et agréable."]],
+  liptrill:["Bulles des lèvres (lip trills)",["Faites vibrer les lèvres comme un « brrr » de bébé, en ajoutant du son.","Si les lèvres s'arrêtent, soutenez légèrement les joues avec les index.","C'est le souffle continu qui fait vibrer les lèvres, pas la gorge."]],
+  straw:["Paille et sirène",["Chantez dans une paille, ou lèvres en « ou » très serré.","Faites une sirène douce du grave vers l'aigu, puis retour.","Gardez le même confort tout du long : idéal pour lisser les transitions."]],
+  owl:["Le hibou « hou-hou »",["Sur un « hou » léger, comme un hibou, partez de la note aiguë et descendez.","La voix peut être un peu soufflée au début, c'est normal.","Petit à petit, cherchez un son plus net en gardant la même facilité."]],
+  headSiren:["Sirène en voix de tête « ou »",["Commencez dans le médium sur un « ou » léger.","Montez en douceur vers l'aigu, sans à-coup.","Pensez « vers l'avant et vers le haut », mâchoire relâchée."]],
+  ngah:["« Ng » puis « ah »",["Chantez d'abord sur « ng » (comme la fin de « camping »), le son dans le nez.","Sur la même note, ouvrez doucement vers « ah » en gardant la résonance haute.","Cet exercice aide à rendre la voix de tête moins soufflée."]],
+  ngSiren:["Sirène sur « ng » à travers la cassure",["Sur « ng », faites une sirène lente qui traverse votre zone de cassure.","Diminuez un peu le volume en approchant de la cassure : ne poussez pas.","Le but n'est pas de supprimer la cassure en un jour, mais de l'adoucir."]],
+  geh:["Octave sur « gué »",["Sur « gué » (comme « guépard »), sautez à l'octave puis redescendez.","La consonne « g » aide les cordes vocales à bien se fermer.","Gardez la même voyelle en haut et en bas."]],
+  nyeh:["Gamme sur « nié »",["Sur « nié », chantez la gamme montante puis descendante.","Le « n » aide à garder une couleur homogène sur toute la gamme.","Restez à un volume moyen, surtout au passage."]],
+  arpeggio:["Arpège « naï »",["Sur « naï », chantez l'arpège.","Sur la note du haut, ouvrez un peu plus la bouche, menton détendu.","Pensez la note aiguë comme un saut léger, pas comme un effort."]],
+  mum:["« Mum » tonique",["Sur « mum », chantez de façon tonique et brillante, comme un appel joyeux.","Le son est « mixé » : un peu de poitrine, un peu de tête.","Arrêtez dès que vous sentez une tension dans la gorge."]],
+  messa:["Note tenue « messa di voce »",["Sur « a » ou « o », tenez la note donnée.","Commencez doucement, faites un léger crescendo, puis revenez au doux.","Inspiration calme, son stable, sans trembler."]],
+  vowels:["Note tenue sur les voyelles",["Tenez une note confortable en passant lentement de « i » à « é », « a », « o », « ou ».","La hauteur et le volume restent identiques.","Idéal pour préparer les longues notes des ballades."]],
+  staccato:["Staccato « ha-ha-ha »",["Petits « ha » détachés et toniques, impulsés par le ventre.","La gorge reste ouverte, comme un rire.","Réveille le soutien et l'énergie avant de chanter."]],
+  descent:["Glissandos descendants",["Sur un « ou » doux, glissez de l'aigu vers le grave, comme un soupir.","Relâchez la mâchoire et les épaules."]],
+  endHum:["Fredonnement de fin",["Terminez par un fredonnement très doux.","Buvez un verre d'eau à température ambiante.","Notez votre ressenti dans le journal vocal."]]
 };
-const nameExercise = e => (language==='en' && EXERCISES_EN[e.id]) ? EXERCISES_EN[e.id][0] : e.name;
-const instructionsExercise = e => (language==='en' && EXERCISES_EN[e.id]) ? EXERCISES_EN[e.id][1] : e.instructions;
+const nameExercise = e => (language==='fr' && EXERCISES_FR[e.id]) ? EXERCISES_FR[e.id][0] : e.name;
+const instructionsExercise = e => (language==='fr' && EXERCISES_FR[e.id]) ? EXERCISES_FR[e.id][1] : e.instructions;
 
 
 /* ---------- Exercises: piano ---------- */
