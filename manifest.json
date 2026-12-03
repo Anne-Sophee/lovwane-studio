@@ -1,8 +1,8 @@
 {
   "name": "Lovwane Studio",
   "short_name": "Lovwane",
-  "description": "Mon studio personnel de chant",
-  "lang": "fr",
+  "description": "My personal singing studio",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
