@@ -33,84 +33,84 @@ const SOURCES = {
   ASHA:  { name:"ASHA – American Speech-Language-Hearing Association", url:"https://www.asha.org/practice-portal/clinical-topics/voice-disorders/" },
   ENT:   { name:"ENT Health – Hoarseness", url:"https://www.enthealth.org/conditions/hoarseness/" }
 };
-// c(source, French text, English text) — null source: in-house tip, no link
-const c = (src, fr, en) => ({ src, fr, en });
+// makeTip(source, English text, French text): English is the source language; null source = in-house tip, no link
+const makeTip = (src, en, fr) => ({ src, en, fr });
 const TIPS = [
   // Breathing and posture
-  c('NIDCD',"Avant de chanter, prenez quelques respirations calmes : une bonne préparation aide à éviter les tensions inutiles.","Before singing, take a few calm breaths: good preparation helps avoid unnecessary tension."),
-  c('NIDCD',"Gardez les épaules détendues pendant l'inspiration : elles n'ont pas besoin de monter pour remplir les poumons.","Keep your shoulders relaxed as you breathe in: they don't need to rise to fill your lungs."),
-  c('NIDCD',"Imaginez que votre cage thoracique reste souple pendant que vous chantez : évitez de bloquer votre respiration.","Imagine your rib cage staying flexible while you sing: avoid holding your breath."),
-  c('ASHA',"Pour travailler votre souffle, essayez de produire un « sss » régulier pendant quelques secondes, sans forcer.","To work on your breath, try making a steady “sss” for a few seconds, without forcing."),
-  c('NIDCD',"Ne cherchez pas à vider complètement vos poumons avant chaque phrase : gardez une respiration confortable.","Don't try to empty your lungs completely before each phrase: keep your breathing comfortable."),
-  c('NIDCD',"Une posture équilibrée facilite le travail vocal : gardez la tête alignée avec le reste du corps.","A balanced posture makes vocal work easier: keep your head aligned with the rest of your body."),
-  c('ASHA',"Relâchez votre nuque avant de chanter : une posture crispée peut favoriser les tensions musculaires.","Relax your neck before singing: a tense posture can encourage muscle tension."),
-  c('NIDCD',"Pour une phrase longue, anticipez votre respiration plutôt que d'attendre d'être à bout de souffle.","For a long phrase, plan your breath rather than waiting until you run out of air."),
-  c('ASHA',"Entraînez-vous à expirer régulièrement sur un « fff » : observez si votre débit d'air reste stable.","Practise breathing out steadily on an “fff”: notice whether your airflow stays even."),
-  c('NIDCD',"Une respiration confortable commence sans précipitation : évitez les inspirations bruyantes et forcées.","Comfortable breathing starts unhurried: avoid noisy, forced breaths in."),
-  c('NIDCD',"Ne bloquez pas votre ventre pendant que vous chantez : laissez votre respiration s'adapter naturellement.","Don't lock your belly while you sing: let your breathing adapt naturally."),
-  c('ASHA',"Essayez de parler puis de chanter une même phrase : cela peut vous aider à retrouver une émission vocale naturelle.","Try speaking, then singing the same phrase: it can help you find a natural way of producing your voice."),
-  c('NIDCD',"Votre posture influence votre confort vocal : évitez de chanter avec la tête constamment projetée vers l'avant.","Your posture affects your vocal comfort: avoid singing with your head constantly pushed forward."),
-  c('ASHA',"Pour travailler votre endurance, commencez par des phrases courtes et augmentez progressivement leur longueur.","To build endurance, start with short phrases and gradually make them longer."),
-  c('NIDCD',"Le souffle ne doit pas devenir une compétition : privilégiez la régularité plutôt que la quantité d'air.","Breath isn't a competition: favour steadiness over the amount of air."),
+  makeTip('NIDCD',"Before singing, take a few calm breaths: good preparation helps avoid unnecessary tension.","Avant de chanter, prenez quelques respirations calmes : une bonne préparation aide à éviter les tensions inutiles."),
+  makeTip('NIDCD',"Keep your shoulders relaxed as you breathe in: they don't need to rise to fill your lungs.","Gardez les épaules détendues pendant l'inspiration : elles n'ont pas besoin de monter pour remplir les poumons."),
+  makeTip('NIDCD',"Imagine your rib cage staying flexible while you sing: avoid holding your breath.","Imaginez que votre cage thoracique reste souple pendant que vous chantez : évitez de bloquer votre respiration."),
+  makeTip('ASHA',"To work on your breath, try making a steady “sss” for a few seconds, without forcing.","Pour travailler votre souffle, essayez de produire un « sss » régulier pendant quelques secondes, sans forcer."),
+  makeTip('NIDCD',"Don't try to empty your lungs completely before each phrase: keep your breathing comfortable.","Ne cherchez pas à vider complètement vos poumons avant chaque phrase : gardez une respiration confortable."),
+  makeTip('NIDCD',"A balanced posture makes vocal work easier: keep your head aligned with the rest of your body.","Une posture équilibrée facilite le travail vocal : gardez la tête alignée avec le reste du corps."),
+  makeTip('ASHA',"Relax your neck before singing: a tense posture can encourage muscle tension.","Relâchez votre nuque avant de chanter : une posture crispée peut favoriser les tensions musculaires."),
+  makeTip('NIDCD',"For a long phrase, plan your breath rather than waiting until you run out of air.","Pour une phrase longue, anticipez votre respiration plutôt que d'attendre d'être à bout de souffle."),
+  makeTip('ASHA',"Practise breathing out steadily on an “fff”: notice whether your airflow stays even.","Entraînez-vous à expirer régulièrement sur un « fff » : observez si votre débit d'air reste stable."),
+  makeTip('NIDCD',"Comfortable breathing starts unhurried: avoid noisy, forced breaths in.","Une respiration confortable commence sans précipitation : évitez les inspirations bruyantes et forcées."),
+  makeTip('NIDCD',"Don't lock your belly while you sing: let your breathing adapt naturally.","Ne bloquez pas votre ventre pendant que vous chantez : laissez votre respiration s'adapter naturellement."),
+  makeTip('ASHA',"Try speaking, then singing the same phrase: it can help you find a natural way of producing your voice.","Essayez de parler puis de chanter une même phrase : cela peut vous aider à retrouver une émission vocale naturelle."),
+  makeTip('NIDCD',"Your posture affects your vocal comfort: avoid singing with your head constantly pushed forward.","Votre posture influence votre confort vocal : évitez de chanter avec la tête constamment projetée vers l'avant."),
+  makeTip('ASHA',"To build endurance, start with short phrases and gradually make them longer.","Pour travailler votre endurance, commencez par des phrases courtes et augmentez progressivement leur longueur."),
+  makeTip('NIDCD',"Breath isn't a competition: favour steadiness over the amount of air.","Le souffle ne doit pas devenir une compétition : privilégiez la régularité plutôt que la quantité d'air."),
   // Warm-up and resonance
-  c('ASHA',"Commencez votre échauffement par un léger bourdonnement sur « mmm » : gardez une sensation confortable.","Start your warm-up with a gentle hum on “mmm”: keep it feeling comfortable."),
-  c('ASHA',"Les vibrations des lèvres, ou « lip trills », permettent de travailler la voix avec une occlusion partielle du conduit vocal.","Lip trills let you work your voice with your vocal tract partly closed."),
-  c('ASHA',"Essayez de faire glisser doucement votre voix du grave vers l'aigu sur « ou » sans chercher à atteindre vos limites.","Try gently sliding your voice from low to high on “oo”, without trying to reach your limits."),
-  c('ASHA',"Le son « ng », comme à la fin du mot « parking », peut servir à explorer différentes sensations de résonance.","The “ng” sound, as at the end of “sing”, can help you explore different resonance sensations."),
-  c('NIDCD',"Un échauffement progressif prépare votre voix aux exigences du chant : évitez de commencer directement par vos notes extrêmes.","A gradual warm-up prepares your voice for the demands of singing: avoid starting straight on your extreme notes."),
-  c('ASHA',"Alternez les sons « m », « n » et « ou » pour explorer différentes sensations de résonance.","Alternate “m”, “n” and “oo” sounds to explore different resonance sensations."),
-  c('ASHA',"Les sirènes vocales permettent de parcourir votre tessiture sans rester bloqué sur une seule note.","Vocal sirens let you travel through your range without getting stuck on one note."),
-  c('ASHA',"Essayez les gammes sur « mi-me-ma-mo-mou » pour associer précision des voyelles et régularité vocale.","Try scales on “mee-meh-mah-moh-moo” to combine precise vowels with an even voice."),
-  c('ASHA',"Une paille peut servir à pratiquer la phonation avec un conduit vocal semi-occlus : commencez doucement et sans douleur.","A straw can be used to practise singing with a semi-occluded vocal tract: start gently and without pain."),
-  c('ASHA',"Un échauffement efficace n'a pas besoin d'être spectaculaire : recherchez avant tout une émission confortable.","An effective warm-up doesn't need to be spectacular: above all, aim for a comfortable sound."),
-  c('ASHA',"Après une séance exigeante, quelques vocalises douces peuvent accompagner un retour progressif au calme.","After a demanding session, a few gentle vocalises can help you wind down gradually."),
-  c('ASHA',"Ne cherchez pas à obtenir immédiatement un son puissant pendant l'échauffement : commencez par une intensité modérée.","Don't aim for a powerful sound straight away during your warm-up: start at a moderate intensity."),
-  c('ASHA',"Variez les vocalises plutôt que de répéter toujours le même exercice : chaque son permet d'explorer une coordination différente.","Vary your vocalises rather than always repeating the same exercise: each sound explores a different coordination."),
-  c('ENT',"Si un exercice provoque une gêne, arrêtez-le et revenez à une émission vocale confortable.","If an exercise causes discomfort, stop it and go back to comfortable singing."),
-  c('ASHA',"La qualité d'un échauffement se mesure aussi à votre confort : chanter plus fort n'est pas forcément chanter mieux.","A warm-up's quality is also measured by your comfort: singing louder isn't necessarily singing better."),
+  makeTip('ASHA',"Start your warm-up with a gentle hum on “mmm”: keep it feeling comfortable.","Commencez votre échauffement par un léger bourdonnement sur « mmm » : gardez une sensation confortable."),
+  makeTip('ASHA',"Lip trills let you work your voice with your vocal tract partly closed.","Les vibrations des lèvres, ou « lip trills », permettent de travailler la voix avec une occlusion partielle du conduit vocal."),
+  makeTip('ASHA',"Try gently sliding your voice from low to high on “oo”, without trying to reach your limits.","Essayez de faire glisser doucement votre voix du grave vers l'aigu sur « ou » sans chercher à atteindre vos limites."),
+  makeTip('ASHA',"The “ng” sound, as at the end of “sing”, can help you explore different resonance sensations.","Le son « ng », comme à la fin du mot « parking », peut servir à explorer différentes sensations de résonance."),
+  makeTip('NIDCD',"A gradual warm-up prepares your voice for the demands of singing: avoid starting straight on your extreme notes.","Un échauffement progressif prépare votre voix aux exigences du chant : évitez de commencer directement par vos notes extrêmes."),
+  makeTip('ASHA',"Alternate “m”, “n” and “oo” sounds to explore different resonance sensations.","Alternez les sons « m », « n » et « ou » pour explorer différentes sensations de résonance."),
+  makeTip('ASHA',"Vocal sirens let you travel through your range without getting stuck on one note.","Les sirènes vocales permettent de parcourir votre tessiture sans rester bloqué sur une seule note."),
+  makeTip('ASHA',"Try scales on “mee-meh-mah-moh-moo” to combine precise vowels with an even voice.","Essayez les gammes sur « mi-me-ma-mo-mou » pour associer précision des voyelles et régularité vocale."),
+  makeTip('ASHA',"A straw can be used to practise singing with a semi-occluded vocal tract: start gently and without pain.","Une paille peut servir à pratiquer la phonation avec un conduit vocal semi-occlus : commencez doucement et sans douleur."),
+  makeTip('ASHA',"An effective warm-up doesn't need to be spectacular: above all, aim for a comfortable sound.","Un échauffement efficace n'a pas besoin d'être spectaculaire : recherchez avant tout une émission confortable."),
+  makeTip('ASHA',"After a demanding session, a few gentle vocalises can help you wind down gradually.","Après une séance exigeante, quelques vocalises douces peuvent accompagner un retour progressif au calme."),
+  makeTip('ASHA',"Don't aim for a powerful sound straight away during your warm-up: start at a moderate intensity.","Ne cherchez pas à obtenir immédiatement un son puissant pendant l'échauffement : commencez par une intensité modérée."),
+  makeTip('ASHA',"Vary your vocalises rather than always repeating the same exercise: each sound explores a different coordination.","Variez les vocalises plutôt que de répéter toujours le même exercice : chaque son permet d'explorer une coordination différente."),
+  makeTip('ENT',"If an exercise causes discomfort, stop it and go back to comfortable singing.","Si un exercice provoque une gêne, arrêtez-le et revenez à une émission vocale confortable."),
+  makeTip('ASHA',"A warm-up's quality is also measured by your comfort: singing louder isn't necessarily singing better.","La qualité d'un échauffement se mesure aussi à votre confort : chanter plus fort n'est pas forcément chanter mieux."),
   // Pitch accuracy, register and technique
-  c('ASHA',"Pour améliorer votre justesse, chantez une note après l'avoir écoutée attentivement, puis comparez les deux sons.","To improve your pitch, sing a note after listening to it carefully, then compare the two sounds."),
-  c('ASHA',"Travaillez les intervalles lentement avant d'augmenter la vitesse : la précision vient avant la rapidité.","Work on intervals slowly before speeding up: accuracy comes before speed."),
-  c('NIDCD',"Lorsque vous travaillez les aigus, essayez de réduire légèrement l'intensité plutôt que de pousser davantage.","When working on high notes, try reducing the intensity slightly rather than pushing harder."),
-  c('ASHA',"Une transition entre deux registres peut être travaillée avec des glissandos doux et progressifs.","A transition between two registers can be worked on with gentle, gradual glides."),
-  c('ASHA',"Ne confondez pas puissance et tension : un son plus fort ne nécessite pas forcément davantage de pression.","Don't confuse power with tension: a louder sound doesn't necessarily need more pressure."),
-  c('ASHA',"Pour stabiliser une note tenue, choisissez une hauteur confortable et observez la régularité de votre son.","To steady a held note, choose a comfortable pitch and listen to how even your sound is."),
-  c('ASHA',"Enregistrez une gamme puis réécoutez-la : vous pourrez repérer les notes imprécises plus facilement.","Record a scale and listen back: you'll spot the inaccurate notes more easily."),
-  c('ASHA',"Travaillez les passages difficiles à tempo lent avant de les replacer dans la chanson complète.","Work on difficult passages at a slow tempo before putting them back into the full song."),
-  c('ASHA',"Pour explorer votre voix de tête, commencez par des sons légers dans une zone confortable.","To explore your head voice, start with light sounds in a comfortable range."),
-  c('ASHA',"Les changements de voyelles peuvent modifier la sensation et la qualité du son : expérimentez sans rigidifier votre mâchoire.","Changing vowels can alter how the sound feels and its quality: experiment without stiffening your jaw."),
-  c('ASHA',"Essayez de chanter une phrase sur une seule voyelle avant d'ajouter les paroles : cela permet de se concentrer sur la ligne mélodique.","Try singing a phrase on a single vowel before adding the lyrics: it lets you focus on the melodic line."),
-  c('ASHA',"Pour améliorer votre vibrato, commencez par stabiliser une note confortable sans chercher à provoquer des oscillations.","To improve your vibrato, start by steadying a comfortable note without trying to force oscillations."),
-  c('ASHA',"La justesse dépend aussi de votre écoute : prenez le temps d'identifier la note de départ avant de chanter.","Pitch also depends on listening: take time to identify the starting note before you sing."),
-  c('ASHA',"Chantez une phrase à plusieurs intensités confortables : cela vous aide à explorer les nuances sans perdre le contrôle.","Sing a phrase at several comfortable volumes: it helps you explore dynamics without losing control."),
-  c('ASHA',"Une voix expressive ne repose pas uniquement sur les notes : le rythme, les nuances et l'articulation comptent aussi.","An expressive voice isn't only about notes: rhythm, dynamics and articulation matter too."),
+  makeTip('ASHA',"To improve your pitch, sing a note after listening to it carefully, then compare the two sounds.","Pour améliorer votre justesse, chantez une note après l'avoir écoutée attentivement, puis comparez les deux sons."),
+  makeTip('ASHA',"Work on intervals slowly before speeding up: accuracy comes before speed.","Travaillez les intervalles lentement avant d'augmenter la vitesse : la précision vient avant la rapidité."),
+  makeTip('NIDCD',"When working on high notes, try reducing the intensity slightly rather than pushing harder.","Lorsque vous travaillez les aigus, essayez de réduire légèrement l'intensité plutôt que de pousser davantage."),
+  makeTip('ASHA',"A transition between two registers can be worked on with gentle, gradual glides.","Une transition entre deux registres peut être travaillée avec des glissandos doux et progressifs."),
+  makeTip('ASHA',"Don't confuse power with tension: a louder sound doesn't necessarily need more pressure.","Ne confondez pas puissance et tension : un son plus fort ne nécessite pas forcément davantage de pression."),
+  makeTip('ASHA',"To steady a held note, choose a comfortable pitch and listen to how even your sound is.","Pour stabiliser une note tenue, choisissez une hauteur confortable et observez la régularité de votre son."),
+  makeTip('ASHA',"Record a scale and listen back: you'll spot the inaccurate notes more easily.","Enregistrez une gamme puis réécoutez-la : vous pourrez repérer les notes imprécises plus facilement."),
+  makeTip('ASHA',"Work on difficult passages at a slow tempo before putting them back into the full song.","Travaillez les passages difficiles à tempo lent avant de les replacer dans la chanson complète."),
+  makeTip('ASHA',"To explore your head voice, start with light sounds in a comfortable range.","Pour explorer votre voix de tête, commencez par des sons légers dans une zone confortable."),
+  makeTip('ASHA',"Changing vowels can alter how the sound feels and its quality: experiment without stiffening your jaw.","Les changements de voyelles peuvent modifier la sensation et la qualité du son : expérimentez sans rigidifier votre mâchoire."),
+  makeTip('ASHA',"Try singing a phrase on a single vowel before adding the lyrics: it lets you focus on the melodic line.","Essayez de chanter une phrase sur une seule voyelle avant d'ajouter les paroles : cela permet de se concentrer sur la ligne mélodique."),
+  makeTip('ASHA',"To improve your vibrato, start by steadying a comfortable note without trying to force oscillations.","Pour améliorer votre vibrato, commencez par stabiliser une note confortable sans chercher à provoquer des oscillations."),
+  makeTip('ASHA',"Pitch also depends on listening: take time to identify the starting note before you sing.","La justesse dépend aussi de votre écoute : prenez le temps d'identifier la note de départ avant de chanter."),
+  makeTip('ASHA',"Sing a phrase at several comfortable volumes: it helps you explore dynamics without losing control.","Chantez une phrase à plusieurs intensités confortables : cela vous aide à explorer les nuances sans perdre le contrôle."),
+  makeTip('ASHA',"An expressive voice isn't only about notes: rhythm, dynamics and articulation matter too.","Une voix expressive ne repose pas uniquement sur les notes : le rythme, les nuances et l'articulation comptent aussi."),
   // Vocal health and habits
-  c('NIDCD',"Buvez régulièrement de l'eau au cours de la journée : une bonne hydratation participe à la santé de votre voix.","Drink water regularly throughout the day: good hydration supports a healthy voice."),
-  c('NIDCD',"Accordez des pauses à votre voix : les périodes de repos permettent de limiter la fatigue liée à une utilisation intensive.","Give your voice breaks: rest periods help limit the fatigue that comes from heavy use."),
-  c('NIDCD',"Évitez de chanter lorsque votre voix est enrouée ou particulièrement fatiguée : elle a besoin de récupérer.","Avoid singing when your voice is hoarse or very tired: it needs to recover."),
-  c('NIDCD',"Crier régulièrement peut solliciter excessivement vos plis vocaux : préservez votre voix en utilisant un volume modéré.","Shouting often can overwork your vocal folds: protect your voice by using a moderate volume."),
-  c('NIDCD',"Parler fort dans un environnement bruyant augmente l'effort vocal : rapprochez-vous de votre interlocuteur si possible.","Talking loudly in a noisy place increases vocal effort: move closer to the person you're talking to if you can."),
-  c('NIDCD',"Évitez de vous racler constamment la gorge : essayez plutôt de boire une gorgée d'eau ou d'avaler doucement.","Avoid constantly clearing your throat: try a sip of water or a gentle swallow instead."),
-  c('NIDCD',"Le sommeil participe à votre récupération physique : une bonne nuit peut aussi favoriser votre confort vocal.","Sleep supports your physical recovery: a good night can also help your vocal comfort."),
-  c('NIDCD',"La fumée de cigarette irrite les plis vocaux : évitez autant que possible le tabagisme et le tabagisme passif.","Cigarette smoke irritates the vocal folds: avoid smoking and second-hand smoke as much as possible."),
-  c('NIDCD',"Un air intérieur très sec peut accentuer l'inconfort : un humidificateur peut être utile lorsque l'environnement le nécessite.","Very dry indoor air can add to discomfort: a humidifier can help when needed."),
-  c('NIDCD',"Lorsque vous êtes malade, adaptez votre pratique vocale : une infection peut rendre votre voix plus vulnérable.","When you're ill, adapt your vocal practice: an infection can make your voice more vulnerable."),
-  c('NIDCD',"Évitez de chuchoter pour économiser votre voix lorsqu'elle est fatiguée : privilégiez plutôt le repos vocal.","Avoid whispering to spare a tired voice: vocal rest is a better choice."),
-  c('NIDCD',"Si vous utilisez beaucoup votre voix dans la journée, répartissez vos périodes de chant et de repos.","If you use your voice a lot during the day, spread out your singing and rest periods."),
-  c('NIDCD',"Une bonne condition physique générale contribue à l'endurance et à la posture nécessaires pour chanter confortablement.","Good general fitness supports the stamina and posture you need to sing comfortably."),
-  c('NIDCD',"Si vous perdez régulièrement vos aigus ou ressentez une douleur en chantant, ne forcez pas et demandez un avis spécialisé.","If you regularly lose your high notes or feel pain when singing, don't force it: get a specialist's opinion."),
-  c('ENT',"Un enrouement persistant mérite une évaluation médicale : ne considérez pas une voix constamment fatiguée comme normale.","Persistent hoarseness deserves a medical check: don't treat a constantly tired voice as normal.")
+  makeTip('NIDCD',"Drink water regularly throughout the day: good hydration supports a healthy voice.","Buvez régulièrement de l'eau au cours de la journée : une bonne hydratation participe à la santé de votre voix."),
+  makeTip('NIDCD',"Give your voice breaks: rest periods help limit the fatigue that comes from heavy use.","Accordez des pauses à votre voix : les périodes de repos permettent de limiter la fatigue liée à une utilisation intensive."),
+  makeTip('NIDCD',"Avoid singing when your voice is hoarse or very tired: it needs to recover.","Évitez de chanter lorsque votre voix est enrouée ou particulièrement fatiguée : elle a besoin de récupérer."),
+  makeTip('NIDCD',"Shouting often can overwork your vocal folds: protect your voice by using a moderate volume.","Crier régulièrement peut solliciter excessivement vos plis vocaux : préservez votre voix en utilisant un volume modéré."),
+  makeTip('NIDCD',"Talking loudly in a noisy place increases vocal effort: move closer to the person you're talking to if you can.","Parler fort dans un environnement bruyant augmente l'effort vocal : rapprochez-vous de votre interlocuteur si possible."),
+  makeTip('NIDCD',"Avoid constantly clearing your throat: try a sip of water or a gentle swallow instead.","Évitez de vous racler constamment la gorge : essayez plutôt de boire une gorgée d'eau ou d'avaler doucement."),
+  makeTip('NIDCD',"Sleep supports your physical recovery: a good night can also help your vocal comfort.","Le sommeil participe à votre récupération physique : une bonne nuit peut aussi favoriser votre confort vocal."),
+  makeTip('NIDCD',"Cigarette smoke irritates the vocal folds: avoid smoking and second-hand smoke as much as possible.","La fumée de cigarette irrite les plis vocaux : évitez autant que possible le tabagisme et le tabagisme passif."),
+  makeTip('NIDCD',"Very dry indoor air can add to discomfort: a humidifier can help when needed.","Un air intérieur très sec peut accentuer l'inconfort : un humidificateur peut être utile lorsque l'environnement le nécessite."),
+  makeTip('NIDCD',"When you're ill, adapt your vocal practice: an infection can make your voice more vulnerable.","Lorsque vous êtes malade, adaptez votre pratique vocale : une infection peut rendre votre voix plus vulnérable."),
+  makeTip('NIDCD',"Avoid whispering to spare a tired voice: vocal rest is a better choice.","Évitez de chuchoter pour économiser votre voix lorsqu'elle est fatiguée : privilégiez plutôt le repos vocal."),
+  makeTip('NIDCD',"If you use your voice a lot during the day, spread out your singing and rest periods.","Si vous utilisez beaucoup votre voix dans la journée, répartissez vos périodes de chant et de repos."),
+  makeTip('NIDCD',"Good general fitness supports the stamina and posture you need to sing comfortably.","Une bonne condition physique générale contribue à l'endurance et à la posture nécessaires pour chanter confortablement."),
+  makeTip('NIDCD',"If you regularly lose your high notes or feel pain when singing, don't force it: get a specialist's opinion.","Si vous perdez régulièrement vos aigus ou ressentez une douleur en chantant, ne forcez pas et demandez un avis spécialisé."),
+  makeTip('ENT',"Persistent hoarseness deserves a medical check: don't treat a constantly tired voice as normal.","Un enrouement persistant mérite une évaluation médicale : ne considérez pas une voix constamment fatiguée comme normale.")
 ];
-let indexTip = null;   // null = tip of the day
+let tipIndex = null;   // null = tip of the day
 const ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 function renderTip(){
-  if(indexTip===null){
+  if(tipIndex===null){
     const d=new Date(), dayOfYear=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
-    indexTip = dayOfYear % TIPS.length;
+    tipIndex = dayOfYear % TIPS.length;
   }
-  const cs = TIPS[indexTip];
-  $('#daily-tip').textContent = cs[language] || cs.fr;
-  const a = $('#tip-source'), s = cs.src && SOURCES[cs.src];
+  const tip = TIPS[tipIndex];
+  $('#daily-tip').textContent = tip[language] || tip.en;
+  const a = $('#tip-source'), s = tip.src && SOURCES[tip.src];
   if(s){
     a.href = s.url;
     a.innerHTML = ICON_LINK+'<span>'+escapeHtml(t('acc.source')+' '+s.name)+'</span>';
@@ -119,7 +119,7 @@ function renderTip(){
   } else {
     a.removeAttribute('href'); a.innerHTML=''; a.classList.add('hidden');
   }
-};
+}
 
 /* ---------- Home ---------- */
 function renderHome(){
@@ -160,11 +160,11 @@ function renderProgress(){
   const max=Math.max(10,...mins);
   $('#progress-bars').innerHTML=days.map((d,i)=>
     '<div class="bar-day"><span>'+(mins[i]||'')+'</span><div class="b" style="height:'+(mins[i]/max*100)+'%"></div><span>'+d.toLocaleDateString(LOC(),{weekday:'short'})+'</span></div>').join('');
-  const elements=[
+  const entries=[
     ...data.sessions.map((s,i)=>({type:'s',i,date:s.date,html:'<b>'+t('sv.echauffement',{n:s.minutes})+'</b><small>'+label('goal',s.goal)+' · '+label('condition',s.condition)+(s.complete?'':t('sv.interrompu'))+'</small>'})),
     ...data.journal.map((j,i)=>({type:'j',i,date:j.date,html:'<b>📖 '+(j.feeling?t('r.'+j.feeling).replace(/^\S+\s/,''):t('sv.note'))+'</b>'+(j.text?'<div>'+escapeHtml(j.text).replace(/\n/g,'<br>')+'</div>':'')}))
   ].sort((a,b)=>new Date(b.date)-new Date(a.date));
-  $('#progress-history').innerHTML = elements.length ? elements.map(x=>
+  $('#progress-history').innerHTML = entries.length ? entries.map(x=>
     '<li><div class="content"><small>'+new Date(x.date).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})+'</small>'+x.html+'</div><button class="remove" data-type="'+x.type+'" data-i="'+x.i+'" aria-label="'+t('sv.supprAria')+'">✕</button></li>').join('')
     : '<li class="muted">'+t('sv.vide')+'</li>';
 }
@@ -201,11 +201,11 @@ const _showView=showView; showView=function(id){ _showView(id); fitTitles(); };
 
 /* ---------- Welcome screen ---------- */
 (function(){
-  const bv=$('#welcome'); if(!bv) return;
+  const welcome=$('#welcome'); if(!welcome) return;
   let done=false;
-  const close=()=>{ if(done) return; done=true; bv.classList.add('exit'); setTimeout(()=>{ bv.remove(); fitTitles(); },850); };
-  setTimeout(close, 3200);               // ≈ 0.9 s fade + 2.3 s display
-  bv.addEventListener('click', close);   // a tap skips it
+  const close=()=>{ if(done) return; done=true; welcome.classList.add('exit'); setTimeout(()=>{ welcome.remove(); fitTitles(); },850); };
+  setTimeout(close, 3200);                  // ≈ 0.9 s fade + 2.3 s display
+  welcome.addEventListener('click', close); // a tap skips it
 })();
 
 /* ---------- Apply the language to the whole interface ---------- */
@@ -231,6 +231,7 @@ function applyLanguage(){
   const active = $('.page.active');
   if(active) renderPage(active.id);
   fitTitles();
+  if(typeof updatePitchTexts==='function') updatePitchTexts();
 }
 async function changeLanguage(l, silent){
   if(!LANGUAGES.includes(l)) return;
@@ -250,8 +251,8 @@ async function renderSettings(){
   $('.settings-button').classList.add('active');
   const allTakes = await DataStore.readCollection('recordings').catch(()=>[]);
   const countTakes = allTakes.length, sizeTakes = allTakes.reduce((s,p)=>s+(p.size||0),0);
-  const est = await DataStore.storageEstimate();
-  const pers = await DataStore.persistent();
+  const estimate = await DataStore.storageEstimate();
+  const persisted = await DataStore.persistent();
   const row = (a,b) => '<li><span>'+a+'</span><span>'+b+'</span></li>';
   $('#settings-info').innerHTML =
     row(t('pa.iSeances'), data.sessions.length) +
@@ -259,8 +260,8 @@ async function renderSettings(){
     row(t('pa.iTenues'), data.heldNotes.length) +
     row(t('pa.iPrises'), countTakes ? countTakes+' · '+fmtMb(sizeTakes) : '0') +
     row(t('pa.iStockage'), DataStore.mode==='indexeddb' ? t('pa.base') : t('pa.secours')) +
-    row(t('pa.iProtege'), pers ? t('pa.oui') : t('pa.pasEncore')) +
-    (est && est.usage!=null ? row(t('pa.iEspace'), fmtMb(est.usage)) : '');
+    row(t('pa.iProtege'), persisted ? t('pa.oui') : t('pa.pasEncore')) +
+    (estimate && estimate.usage!=null ? row(t('pa.iEspace'), fmtMb(estimate.usage)) : '');
   const last = await DataStore.readState('lastBackup').catch(()=>null);
   $('#settings-last').innerHTML = last ? t('pa.derniere',{date:fmtDateTime(last)}) : t('pa.aucune');
   $('#settings-version').textContent = t('pa.version',{v:APP_VERSION});
