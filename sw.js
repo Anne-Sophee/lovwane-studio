@@ -1,14 +1,15 @@
 // Lovwane Studio — service worker
-// Pages : réseau d'abord (les mises à jour s'affichent tout de suite), cache seulement hors connexion.
-// Autres fichiers : réponse immédiate depuis le cache, puis mise à jour en arrière-plan.
-// Changez ce numéro à chaque modification de ce fichier.
-const CACHE = "lovwane-studio-v4";
+// Pages: network first (updates show up right away), cache only when offline.
+// Other files: answered from the cache right away, then updated in the background.
+// Change this number every time you modify this file or any of the cached files.
+const CACHE = "lovwane-studio-v6";
 const FILES = [
   "./",
   "./index.html",
   "./styles.css",
-  "./stockage.js",
+  "./storage.js",
   "./audio.js",
+  "./pitch.js",
   "./warmup.js",
   "./karaoke.js",
   "./app.js",
@@ -41,29 +42,29 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const estPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
 
-  if (estPage) {
-    // Réseau d'abord
+  if (isPage) {
+    // Network first
     event.respondWith(
       fetch(req, { cache: "no-store" })
-        .then(rep => {
-          if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then(c => c.put(req, copie)); }
-          return rep;
+        .then(res => {
+          if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+          return res;
         })
         .catch(() => caches.match(req).then(r => r || caches.match("./index.html")))
     );
     return;
   }
 
-  // Cache d'abord, mise à jour en arrière-plan
+  // Cache first, background update
   event.respondWith(
-    caches.match(req).then(enCache => {
-      const reseau = fetch(req).then(rep => {
-        if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then(c => c.put(req, copie)); }
-        return rep;
-      }).catch(() => enCache);
-      return enCache || reseau;
+    caches.match(req).then(cached => {
+      const network = fetch(req).then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      }).catch(() => cached);
+      return cached || network;
     })
   );
 });
