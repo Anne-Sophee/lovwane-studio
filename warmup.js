@@ -10,10 +10,10 @@ const POOLS = {
 };
 const LABELS_LANG = {
   fr:{
-    style:{gentle:'gentle',progressive:'progressive',energetic:'énergique'},
+    style:{gentle:'doux',progressive:'progressif',energetic:'énergique'},
     condition:{tired:'voix fatiguée',normal:'voix normale',great:'voix en forme',hoarse:'voix enrouée'},
     mode:{written:'instructions écrites',demo:'démonstrations sonores',piano:'accompagnement au piano'},
-    goal:{full:'échauffement complet',high:'high',head:'voix de tête',transitions:'transitions',breath:'breath'}
+    goal:{full:'échauffement complet',high:'aigus',head:'voix de tête',transitions:'transitions',breath:'souffle'}
   },
   en:{
     style:{gentle:'gentle',progressive:'progressive',energetic:'energetic'},
@@ -122,6 +122,16 @@ $('#btn-start').addEventListener('click', startSession);
 
 function baseExercise(e){ return BASE[session.prefs.condition] + e.offset + session.shift; }
 
+// Notes expected by the current exercise, read by pitch.js.
+// null = no session (free mode), [] = no scoring (no pattern, or a siren)
+window.pitchTarget = () => {
+  if(!session || !$('#warmup-play').classList.contains('active')) return null;
+  const e = session.steps[session.idx];
+  if(!e.pattern || e.pattern.type==='glide') return [];
+  const base = session.currentBase ?? baseExercise(e);   // the accompaniment moves the base up and down
+  return e.pattern.notes.map(n => base + n);
+};
+
 function goExercise(i){
   stopSounds();
   session.idx = i; session.token++;
@@ -169,31 +179,33 @@ function startTimer(){
 }
 function renderSound(){
   const e = session.steps[session.idx], z = $('#player-sound'), mode = session.prefs.mode;
+  session.currentBase = null;
   if(!e.pattern){ z.innerHTML = '<span class="muted">'+t('lec.pasDeSon')+'</span>'; return; }
   let html = '';
   if(mode==='piano') html = '<button class="btn btn-primary" id="sound-accomp">'+t('lec.lancerAcc')+'</button>';
   else if(mode==='demo') html = '<button class="btn btn-primary" id="sound-demo">'+t('lec.demo')+'</button>';
   else html = '<button class="btn btn-subtle btn-small" id="sound-demo">'+t('lec.exemple')+'</button>';
-  html += '<div class="transpose"><button id="sound-moins" aria-label="'+t('lec.grave')+'">−</button><span>'+t('lec.depart')+' <span class="note-current" id="sound-note">'+noteName(baseExercise(e))+'</span></span><button id="sound-plus" aria-label="'+t('lec.aigu')+'">+</button></div>';
+  html += '<div class="transpose"><button id="sound-minus" aria-label="'+t('lec.grave')+'">−</button><span>'+t('lec.depart')+' <span class="note-current" id="sound-note">'+noteName(baseExercise(e))+'</span></span><button id="sound-plus" aria-label="'+t('lec.aigu')+'">+</button></div>';
   z.innerHTML = html;
   const accompButton = $('#sound-accomp');
   if(accompButton) accompButton.addEventListener('click', ()=>{
-    if(loopActive){ stopSounds(); accompButton.textContent=t('lec.lancerAcc'); $('#sound-note').textContent=noteName(baseExercise(e)); return; }
+    if(loopActive){ stopSounds(); session.currentBase=null; accompButton.textContent=t('lec.lancerAcc'); $('#sound-note').textContent=noteName(baseExercise(e)); return; }
     accompButton.textContent = t('lec.arreterAcc');
     accompaniment(e.pattern, baseExercise(e), RISE[session.prefs.condition], b=>{
+      if(session) session.currentBase = b;
       if(b===null){ accompButton.textContent=t('lec.relancerAcc'); const sn=$('#sound-note'); if(sn) sn.textContent=noteName(baseExercise(e)); }
       else { const sn=$('#sound-note'); if(sn) sn.textContent=noteName(b); }
     });
   });
   const demo = $('#sound-demo');
   if(demo) demo.addEventListener('click', ()=>{ stopSounds(); playPattern(e.pattern, baseExercise(e), 'voice'); });
-  $('#sound-moins').addEventListener('click', ()=>{ session.shift--; stopSounds(); renderSound(); });
+  $('#sound-minus').addEventListener('click', ()=>{ session.shift--; stopSounds(); renderSound(); });
   $('#sound-plus').addEventListener('click', ()=>{ session.shift++; stopSounds(); renderSound(); });
 }
 $('#player-pause').addEventListener('click', ()=>{
   session.pause = !session.pause;
   $('#player-pause').textContent = session.pause ? '▶' : '⏸';
-  if(session.pause) stopSounds();
+  if(session.pause){ stopSounds(); session.currentBase = null; }
   updateTime();
 });
 $('#player-next').addEventListener('click', ()=>{ if(session.idx < session.steps.length-1) goExercise(session.idx+1); else endSession(true); });
