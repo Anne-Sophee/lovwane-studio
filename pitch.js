@@ -1,5 +1,5 @@
 /* ---------- Exercises: pitch check (vocal tuner) ----------
-   Depends on: $ (stockage.js), audio() and noteName() (audio.js), language (app).
+   Depends on: $ (storage.js), audio() and noteName() (audio.js), language (app).
    Everything lives in an IIFE, so there is no risk of name collisions with other files. */
 (function(){
   // <pure>
