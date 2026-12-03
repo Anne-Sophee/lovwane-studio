@@ -74,8 +74,8 @@ fr:{
   'k.titre':"Studio karaoké", 'k.sousTitre':"Chantez sur votre musique et écoutez-vous.",
   'k.musique':"🎶 Ma musique", 'k.musiqueAide':"Choisissez un fichier audio de votre téléphone (version karaoké ou originale).",
   'k.srcFichier':"📁 Fichier du téléphone", 'k.ytErreur':"Vidéo indisponible", 'k.ytHorsLigne':"YouTube inaccessible (connexion ?)",
-  'k.ytAucune':"Aucune vidéo lisible trouvée : essayez un autre titre ou ajoutez le nom de l'artiste.", 
-  'k.ytNonLisible':"Cette vidéo ne peut pas être lue ici : choisissez-en une autre.", 
+  'k.ytAucune':"Aucune vidéo lisible trouvée : essayez un autre titre ou ajoutez le nom de l'artiste.",
+  'k.ytNonLisible':"Cette vidéo ne peut pas être lue ici : choisissez-en une autre.",
   'k.ytBloquee':"Le propriétaire interdit la lecture de cette vidéo ici : choisissez-en une autre.",
   'k.ytModeTous':"Tous", 'k.ytModeOrig':"🎤 Avec voix", 'k.ytModeKaraoke':"🎹 Karaoké",
   'k.ytSuivante':"Vidéo bloquée par son propriétaire : essai de la suivante…",
@@ -83,7 +83,8 @@ fr:{
   'k.ytAide':"Cherchez une chanson ou collez un lien YouTube, puis touchez une vidéo : les paroles défilent en rythme quand elles sont disponibles.",
   'k.ytPlaceholder':"Titre de la chanson ou lien YouTube", 'k.ytSaisir':"Écrivez le titre d'une chanson ou collez un lien",
   'ly.placeholder':"Artiste - Titre", 'ly.chercher':"Paroles", 'ly.autre':"↻ Autres paroles", 'ly.decalage':"Décalage (+ : paroles plus tôt)",
-  'ly.recherche':"Recherche des paroles…", 'ly.aucune':"Aucune parole synchronisée trouvée : corrigez « Artiste - Titre » puis touchez Paroles.", 'ly.erreur':"Paroles indisponibles (connexion ?)",  'k.vitesse':"Vitesse :", 'k.vitesseAide':"(pour apprendre un passage)", 'k.chargee': v => "Musique chargée : "+v.name,
+  'ly.recherche':"Recherche des paroles…", 'ly.aucune':"Aucune parole synchronisée trouvée : corrigez « Artiste - Titre » puis touchez Paroles.", 'ly.erreur':"Paroles indisponibles (connexion ?)",
+  'k.vitesse':"Vitesse :", 'k.vitesseAide':"(pour apprendre un passage)", 'k.chargee': v => "Musique chargée : "+v.name,
   'k.rec':"🎙️ M'enregistrer",
   'k.recAide':"Avec des écouteurs, seule votre voix est enregistrée. Sans écouteurs, la musique s'entend aussi. Le micro n'est utilisé que pendant l'enregistrement, et vos prises restent sur ce téléphone.",
   'k.avec':"Lancer la musique en même temps",
@@ -192,8 +193,8 @@ en:{
 
   'k.titre':"Karaoke studio", 'k.sousTitre':"Sing along to your music and listen back.",
   'k.musique':"🎶 My music", 'k.musiqueAide':"Choose an audio file from your phone (karaoke or original version).",
-  'k.srcFichier':"📁 File from my phone", 'k.ytErreur':"Video unavailable", 'k.ytHorsLigne':"Can't reach YouTube (connection?)", 
-  'k.ytAucune':"No playable video found: try another title or add the artist's name.", 
+  'k.srcFichier':"📁 File from my phone", 'k.ytErreur':"Video unavailable", 'k.ytHorsLigne':"Can't reach YouTube (connection?)",
+  'k.ytAucune':"No playable video found: try another title or add the artist's name.",
   'k.ytNonLisible':"This video can't be played here: pick another one.",
   'k.ytBloquee':"The owner doesn't allow this video to play here: pick another one.",
   'k.ytModeTous':"All", 'k.ytModeOrig':"🎤 With vocals", 'k.ytModeKaraoke':"🎹 Karaoke",
@@ -202,7 +203,8 @@ en:{
   'k.ytAide':"Search for a song or paste a YouTube link, then tap a video: lyrics scroll in time when available.",
   'k.ytPlaceholder':"Song title or YouTube link", 'k.ytSaisir':"Type a song title or paste a link",
   'ly.placeholder':"Artist - Title", 'ly.chercher':"Lyrics", 'ly.autre':"↻ Other lyrics", 'ly.decalage':"Offset (+ : lyrics earlier)",
-  'ly.recherche':"Looking for lyrics…", 'ly.aucune':"No synced lyrics found: fix “Artist - Title” then tap Lyrics.", 'ly.erreur':"Lyrics unavailable (connection?)",  'k.vitesse':"Speed:", 'k.vitesseAide':"(to learn a passage)", 'k.chargee': v => "Music loaded: "+v.name,
+  'ly.recherche':"Looking for lyrics…", 'ly.aucune':"No synced lyrics found: fix “Artist - Title” then tap Lyrics.", 'ly.erreur':"Lyrics unavailable (connection?)",
+  'k.vitesse':"Speed:", 'k.vitesseAide':"(to learn a passage)", 'k.chargee': v => "Music loaded: "+v.name,
   'k.rec':"🎙️ Record myself",
   'k.recAide':"With headphones, only your voice is recorded. Without them, the music is picked up too. The mic is only used while recording, and your takes stay on this phone.",
   'k.avec':"Play the music at the same time",
@@ -279,47 +281,47 @@ const DataStore = (()=>{
   const STORES=['appState','sessions','journal','heldNotes','recordings','analyses','reports','songs'];
   const KEY_LS='lovwane-studio-v2';
   let db=null, mode='indexeddb';
-    function open(version){
+  function open(version){
     return new Promise((ok,ko)=>{
-      if(!('indexedDB' in window)) return ko(new Error('IndexedDB indisponible'));
+      if(!('indexedDB' in window)) return ko(new Error('IndexedDB unavailable'));
       const req = version ? indexedDB.open(DB_NAME, version) : indexedDB.open(DB_NAME);
       req.onupgradeneeded=()=>{ const d=req.result; STORES.forEach(m=>{ if(!d.objectStoreNames.contains(m)) d.createObjectStore(m,{keyPath:'id'}); }); };
       req.onsuccess=()=>{
         const d=req.result;
-        if(STORES.some(m=>!d.objectStoreNames.contains(m))){      // tables manquantes : on monte la version pour les créer
+        if(STORES.some(m=>!d.objectStoreNames.contains(m))){      // missing stores: bump the version to create them
           const v=d.version+1; d.close(); open(v).then(ok,ko);
         } else ok(d);
       };
       req.onerror=()=>ko(req.error);
-      req.onblocked=()=>ko(new Error('Base bloquée'));
+      req.onblocked=()=>ko(new Error('Database blocked'));
     });
   }
-  function transaction(stores, type, travail){
+  function transaction(stores, type, work){
     return new Promise((ok,ko)=>{
-      const t=db.transaction(stores,type); let resultat;
-      t.oncomplete=()=>ok(resultat); t.onerror=()=>ko(t.error); t.onabort=()=>ko(t.error);
-      resultat=travail(t);
+      const tx=db.transaction(stores,type); let result;
+      tx.oncomplete=()=>ok(result); tx.onerror=()=>ko(tx.error); tx.onabort=()=>ko(tx.error);
+      result=work(tx);
     });
   }
   function request(r){ return new Promise((ok,ko)=>{ r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); }); }
   async function init(){
-    try{ db=await open(); }catch(e){ mode='local'; console.warn('Stockage de secours :', e); }
+    try{ db=await open(); }catch(e){ mode='local'; console.warn('Fallback storage:', e); }
     try{ if(navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) await navigator.storage.persist(); }catch(e){}
     return mode;
   }
   const ready = () => mode==='indexeddb' && db;
   async function readCollection(m){ if(!ready()) return []; return (await request(db.transaction(m).objectStore(m).getAll()))||[]; }
-  async function replace(m, list){ if(!ready()) return; await transaction([m],'readwrite',t=>{ const st=t.objectStore(m); st.clear(); list.forEach(x=>st.put(x)); }); }
-  async function add(m,obj){ if(!ready()) throw new Error('Stockage indisponible'); await transaction([m],'readwrite',t=>{ t.objectStore(m).put(obj); }); }
-  async function remove(m,id){ if(!ready()) return; await transaction([m],'readwrite',t=>{ t.objectStore(m).delete(id); }); }
+  async function replace(m, list){ if(!ready()) return; await transaction([m],'readwrite',tx=>{ const st=tx.objectStore(m); st.clear(); list.forEach(x=>st.put(x)); }); }
+  async function add(m,obj){ if(!ready()) throw new Error('Storage unavailable'); await transaction([m],'readwrite',tx=>{ tx.objectStore(m).put(obj); }); }
+  async function remove(m,id){ if(!ready()) return; await transaction([m],'readwrite',tx=>{ tx.objectStore(m).delete(id); }); }
   async function read(m,id){ if(!ready()) return null; return (await request(db.transaction(m).objectStore(m).get(id)))||null; }
   async function readState(key){ if(!ready()) return null; const r=await request(db.transaction('appState').objectStore('appState').get(key)); return r ? r.value : null; }
-  async function writeState(key,value){ if(!ready()) return; await transaction(['appState'],'readwrite',t=>{ t.objectStore('appState').put({id:key, value}); }); }
+  async function writeState(key,value){ if(!ready()) return; await transaction(['appState'],'readwrite',tx=>{ tx.objectStore('appState').put({id:key, value}); }); }
   async function clearAll(){
-    if(ready()) await transaction(STORES,'readwrite',t=>{ STORES.forEach(m=>t.objectStore(m).clear()); });
+    if(ready()) await transaction(STORES,'readwrite',tx=>{ STORES.forEach(m=>tx.objectStore(m).clear()); });
     try{ localStorage.removeItem(KEY_LS); }catch(e){}
   }
-  function readLegacy(){ try{ const t=localStorage.getItem(KEY_LS); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+  function readLegacy(){ try{ const s=localStorage.getItem(KEY_LS); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
   function writeLegacy(d){ try{ localStorage.setItem(KEY_LS, JSON.stringify(d)); }catch(e){} }
   async function storageEstimate(){ try{ return await navigator.storage.estimate(); }catch(e){ return null; } }
   async function persistent(){ try{ return await navigator.storage.persisted(); }catch(e){ return false; } }
