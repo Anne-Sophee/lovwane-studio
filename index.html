@@ -241,6 +241,20 @@
     <div class="chips" id="library-filters" style="margin:12px 0"></div>
     <div id="library-list"></div>
   </div>
+
+  <div id="pitch-slot-exercises">
+    <div class="card">
+      <h2 id="pitch-title">🎯 Justesse</h2>
+      <p class="muted" id="pitch-help"></p>
+      <div class="pitch-note" id="pitch-note">…</div>
+      <div class="pitch-hz muted" id="pitch-hz"></div>
+      <div class="pitch-gauge"><div class="pitch-needle idle" id="pitch-needle"></div></div>
+      <div class="pitch-scale"><span>−50</span><span>0</span><span>+50</span></div>
+      <div class="pitch-cents" id="pitch-cents"></div>
+      <div class="pitch-status" id="pitch-status"></div>
+      <button class="btn btn-primary btn-large" id="pitch-btn" style="margin-top:12px"></button>
+    </div>
+  </div>
 </section>
 
 <!-- ============ KARAOKE ============ -->
@@ -269,31 +283,31 @@
     <p class="muted" data-i18n="k.ytAide">Cherchez une chanson ou collez un lien YouTube, puis touchez une vidéo : les paroles défilent en rythme quand elles sont disponibles.</p>
     <div style="display:flex;gap:8px;margin-top:10px">
       <input type="text" id="yt-q" class="txt" style="background-color:var(--mauve-tint);font-style:italic;" autocomplete="off" placeholder="Titre de la chanson ou lien YouTube" data-i18n-attr="placeholder:k.ytPlaceholder">
-      <button class="btn btn-primary" id="yt-chercher" aria-label="Chercher">🔎</button>
+      <button class="btn btn-primary" id="yt-search" aria-label="Chercher">🔎</button>
     </div>
     <div class="chips" id="yt-mode" style="margin-top:10px">
       <button class="chip active" data-mode="all" data-i18n="k.ytModeTous">Tous</button>
       <button class="chip" data-mode="orig" data-i18n="k.ytModeOrig">🎤 Avec voix</button>
       <button class="chip" data-mode="karaoke" data-i18n="k.ytModeKaraoke">🎹 Karaoké</button>
     </div>
-    <ul id="yt-resultats" class="yt-list"></ul>
+    <ul id="yt-results" class="yt-list"></ul>
 
     <div id="yt-zone" class="hidden">
-      <div class="yt-frame"><div id="yt-cadre"></div></div>
+      <div class="yt-frame"><div id="yt-player"></div></div>
       <div style="display:flex;gap:8px;margin-top:12px">
         <input type="text" id="ly-q" class="txt" placeholder="Artiste - Titre" data-i18n-attr="placeholder:ly.placeholder">
-        <button class="btn btn-secondary" id="ly-chercher" data-i18n="ly.chercher">Paroles</button>
+        <button class="btn btn-secondary" id="ly-search" data-i18n="ly.chercher">Paroles</button>
       </div>
       <div class="muted" id="ly-status" style="margin-top:6px"></div>
       <div class="lyrics" id="lyrics"></div>
       <div class="ly-offset">
-        <button class="btn btn-secondary btn-small" id="ly-moins">−0,5 s</button>
+        <button class="btn btn-secondary btn-small" id="ly-minus">−0,5 s</button>
         <span class="muted"><span data-i18n="ly.decalage">Décalage</span> : <b id="ly-off">0,0 s</b></span>
         <button class="btn btn-secondary btn-small" id="ly-plus">+0,5 s</button>
       </div>
       <div class="row">
-        <button class="btn btn-subtle btn-small" id="ly-autre" data-i18n="ly.autre">↻ Autres paroles</button>
-        <button class="btn btn-subtle btn-small" id="yt-fermer">✕</button>
+        <button class="btn btn-subtle btn-small" id="ly-other" data-i18n="ly.autre">↻ Autres paroles</button>
+        <button class="btn btn-subtle btn-small" id="yt-close">✕</button>
       </div>
     </div>
   </div>
@@ -317,7 +331,7 @@
   <div class="card hidden" id="karaoke-compare">
     <h2 data-i18n="k.compTitre">⚖️ Comparer deux prises</h2>
     <div class="compare-grid">
-      <button class="compare-col actif" id="compare-a" data-side="a"></button>
+      <button class="compare-col active" id="compare-a" data-side="a"></button>
       <button class="compare-col" id="compare-b" data-side="b"></button>
     </div>
     <input type="range" id="compare-pos" min="0" max="1000" value="0" aria-label="Position">
@@ -436,6 +450,7 @@
 
 <script src="stockage.js"></script>
 <script src="audio.js"></script>
+<script src="pitch.js"></script>
 <script src="warmup.js"></script>
 <script src="karaoke.js"></script>
 <script src="app.js"></script>
