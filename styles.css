@@ -207,7 +207,7 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 .take-actions button[data-action=remove]{background:#f7e4e8;color:#9b3d4f}
 .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 14px}
 .compare-col{text-align:left;border:1.5px solid var(--ivory-dark);background:var(--ivory);border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:var(--text);min-width:0}
-.compare-col.actif{border-color:var(--mauve);background:var(--mauve-tint)}
+.compare-col.active{border-color:var(--mauve);background:var(--mauve-tint)}
 .compare-col b{display:block;font-size:.88rem;color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .compare-col small{display:block;color:var(--text-muted);font-size:.76rem}
 .compare-letter{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--mauve);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;margin-bottom:6px}
@@ -276,3 +276,17 @@ label.case input{accent-color:var(--mauve);width:18px;height:18px}
 .lyrics p{padding:5px 8px;color:var(--slate-light);cursor:pointer;transition:color .2s,font-size .2s}
 .lyrics p.on{color:var(--mauve-dark);font-weight:700;font-size:1.2rem}
 .ly-offset{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+
+/* Justesse */
+.pitch-note{font-family:"Noto Serif",Georgia,serif;font-size:3rem;text-align:center;color:var(--slate);line-height:1.1;margin-top:10px}
+.pitch-hz{text-align:center;min-height:1.3em}
+.pitch-gauge{position:relative;height:14px;border-radius:7px;margin:22px 6px 8px;border:1px solid var(--ivory-dark);
+  background:linear-gradient(90deg,var(--pink-tint),var(--mauve-tint) 35%,#dfeee5 50%,var(--mauve-tint) 65%,var(--pink-tint))}
+.pitch-gauge::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--slate-light)}
+.pitch-needle{position:absolute;top:-6px;left:50%;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--mauve);transition:left .12s,background .2s,opacity .2s}
+.pitch-needle.ok{background:#5f9c7a}
+.pitch-needle.idle{opacity:.3}
+.pitch-scale{display:flex;justify-content:space-between;margin:0 6px;font-size:.75rem;color:var(--text-muted)}
+.pitch-cents{text-align:center;font-size:1.1rem;color:var(--slate);margin-top:8px;min-height:1.4em}
+.pitch-status{text-align:center;font-weight:600;color:var(--mauve-dark);min-height:1.5em;margin-top:4px}
+.pitch-status.ok{color:#3f7d5c}
