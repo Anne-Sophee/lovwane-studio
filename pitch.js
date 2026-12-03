@@ -153,7 +153,16 @@
   window.updatePitchTexts = updateTexts;                 // called from applyLanguage()
 
   el.btn.addEventListener('click', () => run ? stop() : start());
-  window.addEventListener('hashchange', () => { if(location.hash !== '#exercises') stop(); });
+
+  // Move the single pitch card into the slot of the current page
+  const card = el.btn.closest('.card');
+  function placeCard(){
+    const page = location.hash.slice(1);
+    const slot = document.getElementById('pitch-slot-' + page);
+    if(slot && !slot.contains(card)) slot.appendChild(card);
+  }
+  window.addEventListener('hashchange', () => { stop(); placeCard(); });  // mic off on every page change
+  placeCard();   // in case the app opens directly on #warmup
   document.addEventListener('visibilitychange', () => { if(document.hidden) stop(); });
 
   updateTexts();
