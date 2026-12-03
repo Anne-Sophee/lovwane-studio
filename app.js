@@ -222,8 +222,8 @@ function applyLanguage(){
   recButton(!!(rec && rec.state==='recording'));
   if(!rec || rec.state!=='recording') $('#rec-status').textContent='';
   if(pendingTake){ const field=$('#karaoke-name'); showPending(field ? field.value : undefined); }
-  $('#compare-play').textContent = (player(compareActif).paused) ? t('k.ecouter') : t('k.pauseBtn');
-  chooseSide(compareActif, false);
+  $('#compare-play').textContent = (player(compareSide).paused) ? t('k.ecouter') : t('k.pauseBtn');
+  chooseSide(compareSide, false);
   if(prefsProgram) fillPreview();
   updateEnd();
   if(session){ updateTextsExercise(); updateTime(); stopSounds(); renderSound(); }
